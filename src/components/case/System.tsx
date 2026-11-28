@@ -965,7 +965,7 @@ function Docs({
         type="button"
         onClick={onSize}
         aria-label={big ? "Close the expanded design system" : "Expand the design system"}
-        className="absolute top-4 right-4 z-10 hidden min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-[#fbf7f1] px-4 text-[14px] transition-colors duration-200 hover:border-ink/40 md:flex"
+        className={`absolute top-4 right-4 z-10 min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-[#fbf7f1] px-4 text-[14px] transition-colors duration-200 hover:border-ink/40 ${big ? "flex" : "hidden md:flex"}`}
       >
         <svg
           aria-hidden
@@ -1029,7 +1029,7 @@ function Docs({
           ref={main}
           className={`min-w-0 px-4 pt-6 pb-8 @xl:px-8 @3xl:pt-10 ${big ? "overflow-y-auto overscroll-contain" : ""}`}
         >
-          <label className="mb-6 block md:mr-32 @3xl:hidden">
+          <label className={`mb-6 block @3xl:hidden ${big ? "mr-28" : "md:mr-32"}`}>
             <span className="sr-only">Page</span>
             <select
               value={current.id}

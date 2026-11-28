@@ -320,8 +320,8 @@ export function SwitchSpec({ state }: P) {
 export function WheelSpec({ state }: P) {
   const rows = ["10:00", "10:05", "10:10", "10:15", "10:20", "10:25", "10:30", "10:35"];
   const [at, setAt] = useState(state === "early" ? 2 : 4);
-  const shown = rows.slice(Math.max(0, at - 2), at + 3);
-  while (shown.length < 5) shown.unshift("");
+  const shown = [...Array(Math.max(0, 2 - at)).fill(""), ...rows.slice(Math.max(0, at - 2), at + 3)];
+  while (shown.length < 5) shown.push("");
   return (
     <span
       className="relative block w-[136px]"

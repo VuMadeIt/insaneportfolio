@@ -130,6 +130,42 @@ const Bullets = ({ items }: { items: string[] }) => (
 );
 
 /** One component's page, in the Hack Canada docs' order: example, usage, anatomy, practice. */
+/** Shrinks a specimen to the width it is given, so a phone shows all of it instead of clipping. */
+function Fit({ pad, children }: { pad: number; children: ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState({ s: 1, h: 0 });
+  useEffect(() => {
+    const o = outer.current;
+    const n = inner.current;
+    if (!o || !n) return;
+    const measure = () => {
+      const s = Math.min(1, Math.max(0, o.clientWidth - pad) / n.offsetWidth);
+      setFit({ s, h: n.offsetHeight * s });
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(o);
+    ro.observe(n);
+    return () => ro.disconnect();
+  }, [pad]);
+  return (
+    <div
+      ref={outer}
+      className="flex w-full items-start justify-center"
+      style={{ height: fit.h || undefined }}
+    >
+      <div
+        ref={inner}
+        className="w-max shrink-0 origin-top"
+        style={{ transform: fit.s < 1 ? `scale(${fit.s})` : undefined }}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
 function ComponentPage({ i }: { i: number }) {
   const c = COMPONENTS[i]!;
   const [view, setView] = useState(0);
@@ -148,13 +184,19 @@ function ComponentPage({ i }: { i: number }) {
             <div
               key={k}
               inert={view !== k}
-              className={`${EASE} [grid-area:1/1] ${k === 1 ? "w-full max-w-[26em]" : ""} ${
+              className={`${EASE} [grid-area:1/1] ${k === 1 ? "w-full max-w-[26em]" : "w-full"} ${
                 view === k
                   ? "duration-300 ease-[var(--ease-out)]"
                   : "pointer-events-none opacity-0 duration-100"
               }`}
             >
-              {k === 1 ? <CopyCode code={c.code} /> : <c.Spec on={false} />}
+              {k === 1 ? (
+                <CopyCode code={c.code} />
+              ) : (
+                <Fit pad={0}>
+                  <c.Spec on={false} />
+                </Fit>
+              )}
             </div>
           ))}
         </div>
@@ -190,10 +232,10 @@ function ComponentPage({ i }: { i: number }) {
             </span>
           </div>
           <div className="@xl:[zoom:1.5]" style={{ background: grid ? GRID : undefined }}>
-            <div className="grid min-h-[200px] place-items-center px-2 pt-12 pb-16">
-              <div className="@max-md:scale-[0.8] @xl:pr-10">
+            <div className="grid min-h-[200px] grid-cols-[minmax(0,1fr)] place-items-center px-2 pt-12 pb-16">
+              <Fit pad={lines ? 48 : 0}>
                 <c.Spec on={lines} />
-              </div>
+              </Fit>
             </div>
           </div>
         </div>

@@ -747,3 +747,59 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Passion Nails docs window: the salon app's own micro-interactions (its app.css values). */
+@keyframes pn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes pn-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+@keyframes pn-up {
+  from {
+    opacity: 0.4;
+    transform: translateY(40px);
+  }
+}
+@keyframes pn-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes pn-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+.pn-rise {
+  animation: pn-rise 250ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pn-pop {
+  animation: pn-pop 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pn-up {
+  animation: pn-up 250ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pn-enter {
+  animation: pn-enter 450ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pn-shimmer {
+  background: linear-gradient(90deg, #ece0cf, #f8f2ea, #ece0cf) 0 0 / 200% 100%;
+  animation: pn-shimmer 1.2s infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn-rise,
+  .pn-pop,
+  .pn-up,
+  .pn-enter,
+  .pn-shimmer {
+    animation: none;
+  }
+}

@@ -232,7 +232,7 @@ export const passionNails: CaseStudy = {
       label: "Design decision",
       headline: "What the techs tap all day beats Apple's and Google's minimums.",
       body: [
-        "Most of the techs are over 40 and immigrants, and still fairly new to smartphones. So their app gets bigger controls than the customer site: chips went from 40 to 50 px, buttons to 54, and every minute button says [[phút|minutes]], so +5 is never a guess.",
+        "Most of the techs are over 40 and immigrants, and still fairly new to smartphones. So their app gets bigger controls than the customer site: chips went from 40 to 52 px, buttons to 56, and every minute button says [[phút|minutes]], so +5 is never a guess.",
       ],
       visual: {
         kind: "bars",
@@ -262,8 +262,8 @@ export const passionNails: CaseStudy = {
             display: "48",
             tone: "ink",
           },
-          { label: "Staff filter chips", sub: "now", value: 50, display: "50" },
-          { label: "Buttons", sub: "now", value: 54, display: "54" },
+          { label: "Staff filter chips", sub: "now", value: 52, display: "52" },
+          { label: "Buttons", sub: "now", value: 56, display: "56" },
         ],
       },
       caption: "Control heights, from the app's own styles.",
@@ -440,14 +440,14 @@ export const passionNails: CaseStudy = {
           type: "Two faces in both apps. Vietnamese letters come in a 9 KB cut, loaded only where they're needed.",
           shape: "What you read is square. What you tap is round.",
           components: "Every size is a token. In the staff app, nothing you tap is under 48 px.",
-          spacing: "A 4 px grid from 4 to 32. Inside a card, 12; between the fields of a form, 16.",
+          spacing: "Every size is a multiple of 4. Inside a card, 12; between the fields of a form, 16.",
         },
         colours: [
           { name: "Cream", hex: "#f4ebdf", role: "the page" },
           { name: "Card", hex: "#fbf7f1", role: "cards and sheets" },
           { name: "Ink", hex: "#0e0e0e", role: "text and hairlines" },
           { name: "Burgundy", hex: "#87133e", role: "chosen, new, Add" },
-          { name: "Line", hex: "#8c7b68", role: "control edges, 3.4:1" },
+          { name: "Line", hex: "#8c7b68", role: "control edges", against: "Card" },
         ],
         faces: [
           { name: "Zalando Sans Expanded", use: "display", family: "display", sample: "Passion Nails" },
@@ -461,33 +461,19 @@ export const passionNails: CaseStudy = {
         shapes: [
           {
             shape: "square",
-            label: "Cards, sheets, notices",
-            note: "0 px and an ink hairline, like the site's reviews.",
+            label: "Site cards and reviews",
+            note: "0 px and an ink hairline. On the site, what you read is square.",
           },
-          { shape: "pill", label: "Buttons and chips", note: "Fully round. 54 px tall in the staff app." },
-          { shape: "field", label: "Fields and tiles", note: "12 px, for controls too tall to be pills." },
-        ],
-      },
-    },
-    {
-      id: "themes",
-      label: "Design system",
-      headline: "Side by side, the staff app is just bigger.",
-      body: [
-        "The staff theme sets three things: 17 px text, 48 px+ targets, and buttons in sentence case, because capitals crowd Vietnamese tone marks. Everything else comes from the site, down to the reviews' square cards.",
-      ],
-      visual: {
-        kind: "media",
-        media: [
+          { shape: "pill", label: "Buttons and chips", note: "Fully round. 56 px tall in the staff app." },
           {
-            image: `/media/passion-nails/design-themes.webp${PN_MEDIA}`,
-            alt: "The same components in both themes: buttons, a segmented control, time chips, a service card, a field, badges, notices and a card",
-            width: 2240,
-            height: 1690,
+            shape: "field",
+            label: "Fields, tiles and staff cards",
+            note: "12 px, for things too tall to be pills.",
           },
         ],
+        themes:
+          "The staff theme sets three things: 17 px text, 48 px+ targets, and buttons in sentence case, because capitals crowd Vietnamese tone marks. The rest comes from the site.",
       },
-      caption: "Same components, same tokens: the site on the left, the staff app on the right.",
     },
     {
       id: "final",

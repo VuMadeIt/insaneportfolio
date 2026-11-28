@@ -440,8 +440,8 @@ export function monthOf(date: string): string {
   return `${MONTHS[month! - 1]} ${year}`;
 }
 
-/** The home page: Passion Nails, Reboot, Shufflr, then the Hack Canada design system. Ripple stays on /work. */
-export const homeProjects = ["passion-nails", "reboot", "shufflr", "hack-canada"].map((slug) =>
+/** The home page: Passion Nails, the Hack Canada design system, Reboot, then Shufflr. Ripple stays on /work. */
+export const homeProjects = ["passion-nails", "hack-canada", "reboot", "shufflr"].map((slug) =>
   projectBySlug(slug)!,
 );
 
@@ -449,8 +449,8 @@ export const homeProjects = ["passion-nails", "reboot", "shufflr", "hack-canada"
 const pick = (slugs: string[]) => slugs.map((slug) => projectBySlug(slug)!);
 export const wins = pick(["ripple", "shufflr", "we-should-go-to-japan", "reboot", "asper", "solarscore"]);
 export const selected = pick([
-  "hack-canada",
   "passion-nails",
+  "hack-canada",
   "maple-leaf-foods",
   "sweaterify",
   "liam-vu",

@@ -377,13 +377,33 @@ export function Visual({ visual }: { visual: VisualData }) {
       return <Notes v={visual} />;
     case "mosaic":
       return (
-        <div className="columns-2 gap-4 @3xl:columns-3">
-          {visual.media.map((m) => (
-            <div key={m.alt} className="reveal mb-4 break-inside-avoid">
-              <ExhibitMedia media={m} sizes="(min-width: 1400px) 460px, (min-width: 700px) 33vw, 50vw" />
+        // Justified rows: tiles in a row grow by their aspect ratio, so each row is one height and ends flush.
+        <>
+          {([2, 3] as const).map((n) => (
+            <div key={n} className={`grid gap-4 ${n === 3 ? "hidden @3xl:grid" : "@3xl:hidden"}`}>
+              {Array.from({ length: Math.ceil(visual.media.length / n) }, (_, i) => (
+                <div key={i} className="reveal flex gap-4">
+                  {visual.media.slice(i * n, i * n + n).map((m) => {
+                    const ar = m.width / m.height;
+                    return (
+                      <div
+                        key={m.alt}
+                        className="relative min-w-0 overflow-hidden rounded-[12px]"
+                        style={{ flex: `${ar} 1 0`, aspectRatio: `${ar}` }}
+                      >
+                        <ExhibitMedia
+                          media={m}
+                          cover
+                          sizes={n === 3 ? "(min-width: 1400px) 600px, 50vw" : "60vw"}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
           ))}
-        </div>
+        </>
       );
     case "links":
       return (

@@ -36,7 +36,7 @@ function M({
   block?: boolean;
 }) {
   return (
-    <span className={`relative ${block ? "inline-block" : "inline-flex"}`}>
+    <span data-m className={`relative ${block ? "inline-block" : "inline-flex"}`}>
       {children}
       {on && over}
     </span>
@@ -369,7 +369,7 @@ export function CardSpec({ on }: { on: boolean }) {
       }
     >
       <span
-        className="grid w-[312px] rounded-[12px]"
+        className="grid min-h-[108px] w-[312px] rounded-[12px]"
         style={{
           gridTemplateColumns: "80px 8px 1fr",
           gap: 16,
@@ -612,18 +612,18 @@ export function TabBarSpec({ on }: { on: boolean }) {
       }
     >
       <span
-        className="grid w-[288px] grid-cols-3 border-t"
-        style={{ borderColor: C.line, background: C.cream, font: font(600, 14, 1.15) }}
+        className="grid w-[288px] grid-cols-3"
+        style={{ boxShadow: `inset 0 1px ${C.line}`, background: C.cream, font: font(600, 14, 1.15) }}
       >
         <span
-          className="grid min-h-16 content-center justify-items-center gap-1 px-1 py-2"
+          className="grid h-16 content-center justify-items-center gap-1 px-1"
           style={{ color: C.accent }}
         >
           {ic("M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z")}
           Lịch
         </span>
         <span
-          className="grid min-h-16 content-center justify-items-center gap-1 px-1 py-2 font-extrabold"
+          className="grid h-16 content-center justify-items-center gap-1 px-1 font-extrabold"
           style={{ color: C.accent }}
         >
           <span
@@ -634,10 +634,7 @@ export function TabBarSpec({ on }: { on: boolean }) {
           </span>
           Thêm
         </span>
-        <span
-          className="grid min-h-16 content-center justify-items-center gap-1 px-1 py-2"
-          style={{ color: C.muted }}
-        >
+        <span className="grid h-16 content-center justify-items-center gap-1 px-1" style={{ color: C.muted }}>
           {ic(
             "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1",
           )}

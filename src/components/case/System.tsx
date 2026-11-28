@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Visual } from "@/content/caseStudies/types";
+import { PnSpec } from "./PnSpec";
 import { COMPONENTS, SpacingScale } from "./Specimens";
 import { Laws, Motion, Principles, Themes } from "./SystemExtras";
 import {
@@ -27,8 +28,6 @@ const CREAM = "#f4ebdf";
 const ACCENT = "#87133e";
 const MUTED = "#5c5148";
 const EASE = "transition-opacity motion-reduce:transition-none";
-const GRID =
-  "linear-gradient(rgb(242 72 34 / 0.1) 1px, transparent 1px) 0 0 / 4px 4px, linear-gradient(90deg, rgb(242 72 34 / 0.1) 1px, transparent 1px) 0 0 / 4px 4px";
 
 const lum = (hex: string) => {
   const [r, g, b] = [1, 3, 5]
@@ -106,18 +105,6 @@ const H4 = ({ children, at }: { children: ReactNode; at?: (el: HTMLElement | nul
   </h4>
 );
 
-const Check = ({ label, on, set }: { label: string; on: boolean; set: (on: boolean) => void }) => (
-  <label className="flex min-h-10 cursor-pointer items-center gap-2 text-[14px]">
-    <input
-      type="checkbox"
-      checked={on}
-      onChange={(e) => set(e.target.checked)}
-      className="size-4 accent-[#87133e]"
-    />
-    {label}
-  </label>
-);
-
 const Bullets = ({ items }: { items: string[] }) => (
   <ul className="mt-2 grid gap-1" style={{ color: MUTED }}>
     {items.map((m) => (
@@ -177,8 +164,6 @@ function Fit({ pad, children }: { pad: number; children: ReactNode }) {
 function ComponentPage({ i }: { i: number }) {
   const c = COMPONENTS[i]!;
   const [view, setView] = useState(0);
-  const [lines, setLines] = useState(true);
-  const [grid, setGrid] = useState(false);
   const refs = useRef<(HTMLElement | null)[]>([]);
   const parts = ["Preview", "Usage", "Anatomy", "Best practices", "Accessibility"];
   return (
@@ -224,29 +209,11 @@ function ComponentPage({ i }: { i: number }) {
 
         <H4 at={(el) => void (refs.current[2] = el)}>Anatomy</H4>
         <p className="mt-1" style={{ color: MUTED }}>
-          Measured from the staff app at its 17 px root. Turn on the grid to check the 4 px step.
+          Measured from the live component at the staff app&apos;s 17 px root. Press G to show the 4 px grid.
         </p>
-        <div className="@container mt-4 overflow-hidden rounded-[16px] border border-ink/15 bg-[#fbf7f1]">
-          <div className="flex flex-wrap items-center gap-x-4 border-b border-ink/15 px-4">
-            <p className="text-[14px]" style={{ color: MUTED }}>
-              {c.name.toLowerCase()} · measured
-            </p>
-            <span className="hidden rounded-[4px] bg-[#f24822]/10 px-1 text-[14px] text-[#b4350f] @xl:inline">
-              1.5× zoom
-            </span>
-            <span className="ml-auto flex gap-4">
-              <Check label="Measurements" on={lines} set={setLines} />
-              <Check label="Grid" on={grid} set={setGrid} />
-            </span>
-          </div>
-          <div className="@xl:[zoom:1.5]" style={{ background: grid ? GRID : undefined }}>
-            <div className="grid min-h-[200px] grid-cols-[minmax(0,1fr)] place-items-center px-2 pt-12 pb-16">
-              <Fit pad={16}>
-                <c.Spec on={lines} />
-              </Fit>
-            </div>
-          </div>
-        </div>
+        <PnSpec key={i} label={`${c.name.toLowerCase()} · measured live`}>
+          <c.Spec on={false} />
+        </PnSpec>
         <ol className="mt-4 grid">
           {c.parts.map((p, k) => (
             <li key={p} className="grid grid-cols-[32px_1fr] gap-4 border-t border-ink/10 py-2">

@@ -187,22 +187,10 @@ export const hackCanada: CaseStudy = {
         kind: "mosaic",
         media: [
           {
-            image: `${M}/lofi-lighthouse.webp`,
-            alt: "Sketch: a lighthouse whose beam lights up text, with notes on why it fails on phones",
-            width: 1200,
-            height: 786,
-          },
-          {
             image: `${M}/lofi-scroll.webp`,
             alt: "Lo-fi flow: the lighthouse hero winding down a river to the team section",
             width: 900,
             height: 1918,
-          },
-          {
-            image: `${M}/lofi-moodboard.webp`,
-            alt: "Mood board: a pixel art lighthouse at sunset and a pond under a waterfall",
-            width: 816,
-            height: 520,
           },
           {
             image: `${M}/lofi-hero.webp`,
@@ -211,16 +199,28 @@ export const hackCanada: CaseStudy = {
             height: 1194,
           },
           {
-            image: `${M}/lofi-footprints.webp`,
-            alt: "Sketch: words written as beaver footprints in the sand, washed away by waves",
-            width: 1200,
-            height: 810,
-          },
-          {
             image: `${M}/lofi-paper.webp`,
             alt: "Paper sketch: the hero with the lighthouse and Apply, then Meet the team",
             width: 900,
             height: 1583,
+          },
+          {
+            image: `${M}/lofi-lighthouse.webp`,
+            alt: "Sketch: a lighthouse whose beam lights up text, with notes on why it fails on phones",
+            width: 1200,
+            height: 786,
+          },
+          {
+            image: `${M}/lofi-moodboard.webp`,
+            alt: "Mood board: a pixel art lighthouse at sunset and a pond under a waterfall",
+            width: 816,
+            height: 520,
+          },
+          {
+            image: `${M}/lofi-footprints.webp`,
+            alt: "Sketch: words written as beaver footprints in the sand, washed away by waves",
+            width: 1200,
+            height: 810,
           },
         ],
       },

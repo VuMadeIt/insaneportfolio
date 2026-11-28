@@ -46,7 +46,7 @@ function Shot({ media, priority }: { media: Media; priority?: boolean }) {
   );
 }
 
-/** A six-slide pitch to one startup (src/content/pitches.ts), unlisted and not indexed. */
+/** A six-slide pitch to one startup (src/content/pitches/), unlisted and not indexed. */
 export default async function PitchPage({ params }: { params: Promise<{ slug: string }> }) {
   const pitch = pitchBySlug((await params).slug);
   if (!pitch) notFound();

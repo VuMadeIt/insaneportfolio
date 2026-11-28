@@ -26,7 +26,12 @@ export type Pitch = {
   goal: string;
   proof: { headline: string; points: string[]; media: Media };
   problem: { sentence: string; evidence: string[]; media: Media };
-  plan: { name: string; intro: string; steps: { title: string; text: string; why: string }[] };
+  plan: {
+    name: string;
+    intro: string;
+    steps: { title: string; text: string; why: string }[];
+    mockup?: Media;
+  };
   ask: { goal: string; deadline: string; close: string };
 };
 

@@ -22,9 +22,9 @@ export const wygo: Pitch = {
     },
   },
   problem: {
-    sentence: "wygo.world/discover says coming soon. you can only find a community if you're already in one.",
+    sentence: "wygo.world/discover says coming soon. you can find a community, but not what's on this week.",
     evidence: [
-      "socratica alone has hosted 284 events on wygo. you can't find any of them from wygo",
+      "discover sends you to 3 hand-picked communities, not to the events happening near you",
       "hosts bring the people, wygo sells the tickets. that's luma's game, not yours",
       "@wygo.world: 1,834 followers, 63 posts",
     ],
@@ -56,6 +56,13 @@ export const wygo: Pitch = {
         why: "every event becomes the ad for the next one.",
       },
     ],
+    mockup: {
+      src: "/media/for/wygo-discover-mock.webp",
+      alt: "Lofi wireframe: a discover screen listing this week's events, and a recap screen that turns the photo gallery into a story card",
+      width: 1440,
+      height: 900,
+      caption: "lofi mock: discover v0 and the recap card. tap to open full size.",
+    },
   },
   ask: {
     goal: "discover live by week 2. 50 reels tagging @wygo.world. 1,834 followers to 5,000.",

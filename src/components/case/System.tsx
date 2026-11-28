@@ -743,7 +743,7 @@ function Docs({
               ["Fields, tiles, cards", "12"],
               ["Dialogs", "16"],
               ["Sheet top", "20"],
-              ["Buttons, chips", "999"],
+              ["Buttons, chips", "Pill"],
             ]}
           />
           <Table

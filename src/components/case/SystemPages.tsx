@@ -326,7 +326,7 @@ export function Radius() {
           ["12", "Fields, service tiles, list cards, notices, days"],
           ["16", "Confirm dialog, form cards"],
           ["20", "Top of a sheet"],
-          ["999", "Buttons, chips, switches, the time pill"],
+          ["Pill", "Buttons, chips, switches, the time pill"],
         ]}
       />
       <H>Elevation</H>

@@ -50,6 +50,7 @@ export function Zoom({ children, label }: { children: ReactNode; label: string }
         Zoom in
       </button>
       <dialog
+        data-lenis-prevent
         ref={ref}
         aria-label={label}
         onClose={() => setOpen(false)}

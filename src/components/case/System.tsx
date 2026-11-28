@@ -932,6 +932,7 @@ export function System({ v }: { v: Of }) {
         <Docs v={v} at={at} setAt={setAt} big={false} live={!big} onSize={() => setBig(true)} />
       </div>
       <dialog
+        data-lenis-prevent
         ref={ref}
         aria-label="Passion Nails design system"
         onClose={() => setBig(false)}

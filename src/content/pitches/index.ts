@@ -2,6 +2,7 @@ import { blossom } from "./blossom";
 import { brodie } from "./brodie";
 import { wellness } from "./wellness";
 import { corner } from "./corner";
+import { stanley } from "./stanley";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
 import { liftoff } from "./liftoff";
@@ -70,6 +71,7 @@ export const pitches: Pitch[] = [
   brodie,
   wellness,
   corner,
+  stanley,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

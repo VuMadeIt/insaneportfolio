@@ -22,9 +22,9 @@ export const wygo: Pitch = {
     },
   },
   problem: {
-    sentence: "wygo.world/discover says coming soon. you can only find a community if you're already in one.",
+    sentence: "wygo.world/discover says coming soon. you can find a community, but not what's on this week.",
     evidence: [
-      "socratica alone has hosted 284 events on wygo. you can't find any of them from wygo",
+      "discover sends you to 3 hand-picked communities, not to the events happening near you",
       "hosts bring the people, wygo sells the tickets. that's luma's game, not yours",
       "@wygo.world: 1,834 followers, 63 posts",
     ],

@@ -42,7 +42,7 @@ export const wygo: Pitch = {
     steps: [
       {
         title: "discover v0 in 2 weeks",
-        text: "one page of what's on this week in toronto and waterloo, built from events already on wygo.",
+        text: "what's on this week in toronto and waterloo, plus a shuffle (time, budget, vibe) from shufflr, my 1st place design sprint project.",
         why: "fast to ship, and we learn what people tap.",
       },
       {

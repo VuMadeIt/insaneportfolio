@@ -4,6 +4,18 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Visual } from "@/content/caseStudies/types";
 import { COMPONENTS, SpacingScale } from "./Specimens";
 import { Laws, Motion, Principles, Themes } from "./SystemExtras";
+import {
+  Contrast,
+  GettingStarted,
+  Gestalt,
+  Grid,
+  Icons,
+  Radius,
+  RulesGlance,
+  States,
+  Voice,
+  Walkin,
+} from "./SystemPages";
 
 type Of = Extract<Visual, { kind: "system" }>;
 
@@ -313,27 +325,57 @@ function Docs({
       lede: "One system for the booking site and the staff app.",
     },
     {
-      id: "principles",
+      id: "start",
       group: "Start here",
-      title: "Principles",
+      title: "Getting started",
+      lede: "Five steps from a blank screen to one that matches.",
+    },
+    {
+      id: "rules",
+      group: "Start here",
+      title: "Rules at a glance",
+      lede: "The ten rules every screen follows. If one breaks, the screen isn't done.",
+    },
+    {
+      id: "principles",
+      group: "Principles",
+      title: "Design principles",
       lede: "Six ideas that decide every trade-off. When two good options compete, the higher one wins.",
     },
     {
       id: "laws",
-      group: "Start here",
+      group: "Principles",
       title: "UX laws",
       lede: "Findings from psychology and HCI, and what each one changed in the salon's apps. Try the demos.",
     },
     {
-      id: "tokens",
-      group: "Start here",
-      title: "Tokens",
-      lede: "Every colour, corner and gap the two apps share, in one place.",
+      id: "gestalt",
+      group: "Principles",
+      title: "Gestalt",
+      lede: "How the eye groups things, and where each rule shows up in the apps.",
+    },
+    {
+      id: "contrast",
+      group: "Principles",
+      title: "Contrast and hierarchy",
+      lede: "One thing leads on every screen. Weight and fill say which, not size alone.",
     },
     { id: "colour", group: "Foundations", title: "Colour", lede: v.rules.colour },
-    { id: "type", group: "Foundations", title: "Type", lede: v.rules.type },
-    { id: "shape", group: "Foundations", title: "Shape", lede: v.rules.shape },
-    { id: "spacing", group: "Foundations", title: "Spacing", lede: v.rules.spacing },
+    { id: "type", group: "Foundations", title: "Typography", lede: v.rules.type },
+    { id: "spacing", group: "Foundations", title: "Spacing: rule of 4", lede: v.rules.spacing },
+    {
+      id: "grid",
+      group: "Foundations",
+      title: "Grid and layout",
+      lede: "One column on the phone, a timeline sideways, and the tabs under the thumb.",
+    },
+    { id: "shape", group: "Foundations", title: "Radius and elevation", lede: v.rules.shape },
+    {
+      id: "icons",
+      group: "Foundations",
+      title: "Iconography",
+      lede: "One line style, always with a word beside it.",
+    },
     {
       id: "motion",
       group: "Foundations",
@@ -347,6 +389,12 @@ function Docs({
       title: "Accessibility",
       lede: "Big enough to tap, dark enough to read, and every Vietnamese letter in the right font.",
     },
+    {
+      id: "voice",
+      group: "Foundations",
+      title: "Voice and content",
+      lede: "Short, spoken Vietnamese first, in words the techs already use.",
+    },
     ...COMPONENTS.map((c, i) => ({
       id: `c${i}`,
       group: "Components",
@@ -354,6 +402,24 @@ function Docs({
       lede: c.lede,
       usedIn: c.usedIn,
     })),
+    {
+      id: "walkin",
+      group: "Patterns",
+      title: "Add a walk-in",
+      lede: "The flow the techs run most, from the Add tab to a saved booking.",
+    },
+    {
+      id: "states",
+      group: "Patterns",
+      title: "States",
+      lede: "Loading, empty, offline and error, so no screen is ever just blank.",
+    },
+    {
+      id: "tokens",
+      group: "Resources",
+      title: "Tokens",
+      lede: "Every colour, corner and gap the two apps share, in one place.",
+    },
   ];
   const groups = [...new Set(pages.map((p) => p.group))];
   const [q, setQ] = useState("");
@@ -397,13 +463,13 @@ function Docs({
       <span className="flex items-center gap-2">
         <span className="size-12 border border-ink bg-white" />
         <span className="h-12 w-20 rounded-full bg-ink" />
-        <span className="h-12 w-16 rounded-[12px] border-[1.5px] border-[#8c7b68] bg-white" />
+        <span className="h-12 w-16 rounded-[12px] border-2 border-[#8c7b68] bg-white" />
       </span>
     ),
     spacing: (
       <span className="flex items-end gap-2">
         {[4, 8, 12, 16, 24, 32].map((n) => (
-          <span key={n} className="w-4 rounded-[2px] bg-[#87133e]/80" style={{ height: n * 2 }} />
+          <span key={n} className="w-4 rounded-[4px] bg-[#87133e]/80" style={{ height: n * 2 }} />
         ))}
       </span>
     ),
@@ -448,7 +514,7 @@ function Docs({
           <div className="flex flex-wrap justify-center gap-2 pt-4">
             <button
               type="button"
-              onClick={() => go("principles")}
+              onClick={() => go("start")}
               className={`${btn} bg-ink text-[#f4ebdf] transition-transform duration-100 active:scale-[0.98]`}
             >
               Get started
@@ -484,7 +550,7 @@ function Docs({
                   className="group grid w-full gap-2 text-left"
                 >
                   <span className="grid h-[192px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
-                    <span className="@max-md:scale-[0.8]">
+                    <span className="scale-[0.6] @xl:scale-[0.7]">
                       <c.Spec on={false} />
                     </span>
                   </span>
@@ -525,6 +591,15 @@ function Docs({
       </div>
     ),
     principles: <Principles />,
+    start: <GettingStarted go={go} />,
+    rules: <RulesGlance />,
+    gestalt: <Gestalt />,
+    contrast: <Contrast />,
+    grid: <Grid />,
+    icons: <Icons />,
+    voice: <Voice />,
+    walkin: <Walkin />,
+    states: <States />,
     laws: <Laws />,
     motion: <Motion />,
     themes: <Themes />,
@@ -552,12 +627,22 @@ function Docs({
           <Table
             head={["Corner", "Value"]}
             rows={[
-              ["Cards, sheets", "0"],
-              ["Fields, tiles", "12"],
+              ["Site cards", "0"],
+              ["Timeline bookings", "8"],
+              ["Fields, tiles, cards", "12"],
+              ["Dialogs", "16"],
+              ["Sheet top", "20"],
               ["Buttons, chips", "999"],
             ]}
           />
-          <Table head={["Space", "Value"]} rows={[["4 px grid", "4 · 8 · 12 · 16 · 20 · 24 · 32"]]} />
+          <Table
+            head={["Space", "Value"]}
+            rows={[
+              ["Gaps", "4 · 8 · 12 · 16 · 20 · 24 · 32 · 40"],
+              ["Targets", "48 · 52 · 56 · 64"],
+              ["Lines", "1 hairline · 2 edge"],
+            ]}
+          />
           <Table head={["Face", "Use"]} rows={v.faces.map((f) => [f.name, f.use])} />
         </div>
       </div>
@@ -616,7 +701,7 @@ function Docs({
                 className="row-span-2 grid size-14 place-items-center rounded-[8px] text-[18px] font-semibold @xl:row-span-1"
                 style={
                   base
-                    ? { background: base.hex, boxShadow: `inset 0 0 0 1.5px ${c.hex}` }
+                    ? { background: base.hex, boxShadow: `inset 0 0 0 2px ${c.hex}` }
                     : { background: c.hex, color: text, boxShadow: "inset 0 0 0 1px rgb(14 14 14 / 0.12)" }
                 }
               >
@@ -692,40 +777,43 @@ function Docs({
       </>
     ),
     shape: (
-      <ul className="grid gap-4 @xl:grid-cols-3">
-        {v.shapes.map((s) => (
-          <li key={s.shape} className="flex flex-col rounded-[16px] border border-ink/15 bg-[#fbf7f1] p-4">
-            <div className="flex h-24 items-center">
-              {s.shape === "square" ? (
-                <span className="flex w-full flex-col gap-0.5 border border-ink bg-white px-3.5 py-3 text-[14px] leading-[1.3]">
-                  <b>11:00am Maria Santos</b>
-                  <span style={{ color: MUTED }}>Pedicure & Manicure Shellac</span>
-                </span>
-              ) : s.shape === "pill" ? (
-                <span className="inline-flex gap-2">
-                  <span className="whitespace-nowrap rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-[#f4ebdf]">
-                    Gọi
+      <>
+        <ul className="grid gap-4 @xl:grid-cols-3">
+          {v.shapes.map((s) => (
+            <li key={s.shape} className="flex flex-col rounded-[16px] border border-ink/15 bg-[#fbf7f1] p-4">
+              <div className="flex h-24 items-center">
+                {s.shape === "square" ? (
+                  <span className="flex w-full flex-col gap-0.5 border border-ink bg-white px-3.5 py-3 text-[14px] leading-[1.3]">
+                    <b>11:00am Maria Santos</b>
+                    <span style={{ color: MUTED }}>Pedicure & Manicure Shellac</span>
                   </span>
-                  <span className="whitespace-nowrap rounded-full border border-ink px-5 py-3 text-[15px] font-semibold">
-                    +5 phút
+                ) : s.shape === "pill" ? (
+                  <span className="inline-flex gap-2">
+                    <span className="whitespace-nowrap rounded-full bg-ink px-5 py-3 text-[15px] font-semibold text-[#f4ebdf]">
+                      Gọi
+                    </span>
+                    <span className="whitespace-nowrap rounded-full border border-ink px-5 py-3 text-[15px] font-semibold">
+                      +5 phút
+                    </span>
                   </span>
-                </span>
-              ) : (
-                <span
-                  className="w-full rounded-[12px] border-[1.5px] border-[#8c7b68] bg-white px-3.5 py-3 text-[15px]"
-                  style={{ color: MUTED }}
-                >
-                  Khách walk-in
-                </span>
-              )}
-            </div>
-            <p className="mt-4 font-semibold">{s.label}</p>
-            <p className="mt-1 text-[14px]" style={{ color: MUTED }}>
-              {s.note}
-            </p>
-          </li>
-        ))}
-      </ul>
+                ) : (
+                  <span
+                    className="w-full rounded-[12px] border-2 border-[#8c7b68] bg-white px-3.5 py-3 text-[15px]"
+                    style={{ color: MUTED }}
+                  >
+                    Khách walk-in
+                  </span>
+                )}
+              </div>
+              <p className="mt-4 font-semibold">{s.label}</p>
+              <p className="mt-1 text-[14px]" style={{ color: MUTED }}>
+                {s.note}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <Radius />
+      </>
     ),
     spacing: (
       <div className="rounded-[16px] border border-ink/15 bg-[#fbf7f1] px-6 py-6">
@@ -803,7 +891,7 @@ function Docs({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search pages"
-              className="h-10 w-full rounded-full border-[1.5px] border-[#8c7b68] bg-[#fbf7f1] pr-4 pl-10 text-[16px] placeholder:text-[#5c5148]"
+              className="h-10 w-full rounded-full border-2 border-[#8c7b68] bg-[#fbf7f1] pr-4 pl-10 text-[16px] placeholder:text-[#5c5148]"
             />
           </label>
           {groups.map((g) => {
@@ -835,7 +923,7 @@ function Docs({
             <select
               value={current.id}
               onChange={(e) => go(e.target.value)}
-              className="h-12 w-full rounded-full border-[1.5px] border-[#8c7b68] bg-[#fbf7f1] px-4 text-[16px]"
+              className="h-12 w-full rounded-full border-2 border-[#8c7b68] bg-[#fbf7f1] px-4 text-[16px]"
             >
               {groups.map((g) => (
                 <optgroup key={g} label={g}>

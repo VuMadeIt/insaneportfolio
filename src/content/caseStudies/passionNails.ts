@@ -461,11 +461,15 @@ export const passionNails: CaseStudy = {
         shapes: [
           {
             shape: "square",
-            label: "Cards, sheets, notices",
-            note: "0 px and an ink hairline, like the site's reviews.",
+            label: "Site cards and reviews",
+            note: "0 px and an ink hairline. On the site, what you read is square.",
           },
           { shape: "pill", label: "Buttons and chips", note: "Fully round. 56 px tall in the staff app." },
-          { shape: "field", label: "Fields and tiles", note: "12 px, for controls too tall to be pills." },
+          {
+            shape: "field",
+            label: "Fields, tiles and staff cards",
+            note: "12 px, for things too tall to be pills.",
+          },
         ],
         themes:
           "The staff theme sets three things: 17 px text, 48 px+ targets, and buttons in sentence case, because capitals crowd Vietnamese tone marks. The rest comes from the site.",

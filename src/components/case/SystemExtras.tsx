@@ -122,7 +122,7 @@ function FittsDemo() {
     <div className="flex flex-wrap items-end justify-center gap-6">
       {[
         { h: 36, t: "First build", s: "36 px" },
-        { h: 54, t: "Now", s: "54 px" },
+        { h: 56, t: "Now", s: "56 px" },
       ].map((b) => (
         <div key={b.h} className="grid justify-items-center gap-2">
           <button
@@ -159,7 +159,7 @@ function HickDemo() {
           <span
             key={t}
             className={`${pill} h-10 px-4 text-[14px]`}
-            style={i === 0 ? { background: CARD, boxShadow: `inset 0 0 0 1.5px ${INK}` } : { color: MUTED }}
+            style={i === 0 ? { background: CARD, boxShadow: `inset 0 0 0 2px ${INK}` } : { color: MUTED }}
           >
             {t}
           </span>
@@ -218,7 +218,7 @@ function RestorffDemo() {
           type="button"
           aria-pressed={on === t}
           onClick={() => setOn(t)}
-          className={`${pill} h-12 min-w-[88px] border-[1.5px] px-4 text-[16px] font-semibold tabular-nums transition-colors duration-150 active:scale-95`}
+          className={`${pill} h-12 min-w-[88px] border-2 px-4 text-[16px] font-semibold tabular-nums transition-colors duration-150 active:scale-95`}
           style={
             on === t
               ? { background: ACCENT, borderColor: ACCENT, color: CREAM }
@@ -236,7 +236,7 @@ const LAWS: { t: string; rule: string; here: string; demo?: ReactNode; source: s
   {
     t: "Fitts's law",
     rule: "Big, close targets are faster to hit.",
-    here: "The staff Today button grew from 36 to 54 px, and the chips from 40 to 50.",
+    here: "The staff buttons grew to 56 px, and the chips from 40 to 52.",
     demo: <FittsDemo />,
     source: "Paul Fitts, 1954",
   },
@@ -329,8 +329,8 @@ function Btn({ t, label, ghost, small }: { t: T; label: string; ghost?: boolean;
     <span
       className={`${pill} border border-ink`}
       style={{
-        height: small ? big(t, 40, 46) : big(t, 48, 54),
-        padding: `0 ${small ? 16 : big(t, 24, 27)}px`,
+        height: small ? big(t, 40, 48) : big(t, 48, 56),
+        padding: `0 ${small ? 16 : big(t, 20, 28)}px`,
         background: ghost ? "transparent" : INK,
         color: ghost ? INK : CREAM,
         font: t === "site" ? `400 13px/1 ${DISPLAY}` : "600 17px/1 'PN Text', Arial",
@@ -371,9 +371,9 @@ const ROWS: { name: string; draw: (t: T) => ReactNode }[] = [
             className={`${pill} font-semibold`}
             style={{
               height: big(t, 40, 46),
-              padding: "0 18px",
+              padding: "0 16px",
               fontSize: big(t, 16, 17),
-              ...(i === 0 ? { background: CARD, boxShadow: `inset 0 0 0 1.5px ${INK}` } : { color: MUTED }),
+              ...(i === 0 ? { background: CARD, boxShadow: `inset 0 0 0 2px ${INK}` } : { color: MUTED }),
             }}
           >
             {x}
@@ -389,11 +389,11 @@ const ROWS: { name: string; draw: (t: T) => ReactNode }[] = [
         {["5:15pm", "5:30pm", "5:45pm"].map((x, i) => (
           <span
             key={x}
-            className={`${pill} border-[1.5px] font-semibold tabular-nums`}
+            className={`${pill} border-2 font-semibold tabular-nums`}
             style={{
-              height: big(t, 46, 50),
+              height: big(t, 48, 52),
               minWidth: 88,
-              padding: "0 14px",
+              padding: "0 16px",
               fontSize: big(t, 15, 17),
               ...(i === 0
                 ? { background: ACCENT, borderColor: ACCENT, color: CREAM }
@@ -412,7 +412,7 @@ const ROWS: { name: string; draw: (t: T) => ReactNode }[] = [
     name: "Service tile",
     draw: (t) => (
       <span
-        className="flex w-full items-center gap-4 rounded-[12px] border-[1.5px] px-4"
+        className="flex w-full items-center gap-4 rounded-[12px] border-2 px-4"
         style={{ minHeight: big(t, 64, 72), borderColor: ACCENT, background: SOFT, fontSize: big(t, 16, 17) }}
       >
         <span className="grid">
@@ -437,8 +437,8 @@ const ROWS: { name: string; draw: (t: T) => ReactNode }[] = [
       <span className="grid w-full gap-2" style={{ fontSize: big(t, 16, 17) }}>
         <b className="font-semibold">Name</b>
         <span
-          className="flex items-center rounded-[12px] border-[1.5px] px-4"
-          style={{ height: big(t, 48, 50), borderColor: LINE, background: CARD }}
+          className="flex items-center rounded-[12px] border-2 px-4"
+          style={{ height: big(t, 52, 52), borderColor: LINE, background: CARD }}
         >
           Maria Santos
         </span>
@@ -612,7 +612,7 @@ function Choice() {
       type="button"
       aria-pressed={on}
       onClick={() => setOn(!on)}
-      className={`flex min-h-16 w-full max-w-[280px] items-center gap-4 rounded-[12px] border-[1.5px] px-4 text-left transition-[border-color,background-color,transform] duration-150 active:scale-[0.99] ${EASE}`}
+      className={`flex min-h-16 w-full max-w-[280px] items-center gap-4 rounded-[12px] border-2 px-4 text-left transition-[border-color,background-color,transform] duration-150 active:scale-[0.99] ${EASE}`}
       style={on ? { borderColor: ACCENT, background: SOFT } : { borderColor: LINE, background: CARD }}
     >
       <span className="grid">
@@ -622,7 +622,7 @@ function Choice() {
         </span>
       </span>
       <span
-        className="ml-auto grid size-[26px] place-items-center rounded-full border-[1.5px] transition-colors duration-150"
+        className="ml-auto grid size-[26px] place-items-center rounded-full border-2 transition-colors duration-150"
         style={on ? { background: ACCENT, borderColor: ACCENT } : { borderColor: LINE }}
       >
         {on && (
@@ -657,7 +657,7 @@ function DayList() {
             type="button"
             aria-pressed={d === x}
             onClick={() => setD(x)}
-            className={`${pill} h-10 border-[1.5px] px-4 text-[14px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-95 ${EASE}`}
+            className={`${pill} h-10 border-2 px-4 text-[14px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-95 ${EASE}`}
             style={d === x ? { background: INK, borderColor: INK, color: CREAM } : { borderColor: LINE }}
           >
             {x}
@@ -731,7 +731,7 @@ export function Motion() {
             </button>
             <button
               type="button"
-              className={`${press} border-[1.5px] active:scale-95`}
+              className={`${press} border-2 active:scale-95`}
               style={{ borderColor: LINE, background: CARD }}
             >
               +5 phút
@@ -809,7 +809,7 @@ export function Motion() {
           <a
             href="#"
             onClick={(e) => e.preventDefault()}
-            className={`bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_1.5px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-[250ms] hover:bg-[length:100%_1.5px] ${EASE}`}
+            className={`bg-[linear-gradient(currentColor,currentColor)] bg-[length:0_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-[250ms] hover:bg-[length:100%_2px] ${EASE}`}
           >
             See our prices
           </a>

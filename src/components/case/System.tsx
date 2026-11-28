@@ -830,7 +830,7 @@ function Docs({
           ref={main}
           className={`min-w-0 px-4 pt-6 pb-8 @xl:px-8 @3xl:pt-10 ${big ? "overflow-y-auto overscroll-contain" : ""}`}
         >
-          <label className="mb-6 block @3xl:hidden">
+          <label className="mb-6 block md:mr-32 @3xl:hidden">
             <span className="sr-only">Page</span>
             <select
               value={current.id}

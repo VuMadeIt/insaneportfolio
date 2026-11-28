@@ -48,7 +48,7 @@ export const glif: Pitch = {
       {
         title: "remix this ad",
         text: "each posted ad gets a glif link that opens the same plan, creator and style, ready for your product.",
-        why: "your explore cards already have one-click remix. ads should too.",
+        why: "glif field already has one-click remix. ads should too.",
       },
       {
         title: "me vs your ai creator, 3 reels a week",

@@ -660,8 +660,8 @@ function Docs({
                   onClick={() => go(`c${i}`)}
                   className="group grid w-full gap-2 text-left"
                 >
-                  <span className="grid h-[192px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
-                    <span className="pointer-events-none scale-[0.6] @xl:scale-[0.7]" inert>
+                  <span className="grid h-[160px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
+                    <span className="pointer-events-none scale-[0.7] @xl:scale-[0.85]" inert>
                       <c.Spec state={c.states?.[0]?.[1]} />
                     </span>
                   </span>

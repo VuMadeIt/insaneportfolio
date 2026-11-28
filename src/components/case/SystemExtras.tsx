@@ -92,10 +92,10 @@ export function Principles() {
           <p className="text-[14px]" style={{ color: ACCENT }}>
             Principle {String(i + 1).padStart(2, "0")}
           </p>
-          <h4 className="text-[24px] leading-8 uppercase" style={{ fontFamily: DISPLAY }}>
+          <h4 className="text-[20px] leading-7 font-bold tracking-tight" style={{ fontFamily: DISPLAY }}>
             {p.t}
           </h4>
-          <p className="text-[18px] leading-8">{p.lead}</p>
+          <p className="text-[16px] leading-6">{p.lead}</p>
           <ul className="grid gap-1">
             {p.means.map((m) => (
               <li key={m} className="flex gap-2" style={{ color: MUTED }}>
@@ -622,7 +622,7 @@ function Choice() {
         </span>
       </span>
       <span
-        className="ml-auto grid size-[26px] place-items-center rounded-full border-2 transition-colors duration-150"
+        className="ml-auto grid size-6 place-items-center rounded-full border-2 transition-colors duration-150"
         style={on ? { background: ACCENT, borderColor: ACCENT } : { borderColor: LINE }}
       >
         {on && (

@@ -11,7 +11,7 @@ const ACCENT = "#87133e";
 const MUTED = "#5c5148";
 
 const H = ({ children }: { children: ReactNode }) => (
-  <h4 className="mt-10 text-[24px] leading-8 font-semibold first:mt-0">{children}</h4>
+  <h4 className="mt-12 text-[20px] leading-7 font-bold tracking-tight first:mt-0">{children}</h4>
 );
 const P = ({ children }: { children: ReactNode }) => (
   <p className="mt-2 max-w-[40em] text-[16px] leading-6" style={{ color: MUTED }}>

@@ -24,7 +24,7 @@ export const wygo: Pitch = {
   problem: {
     sentence: "wygo.world/discover says coming soon. you can only find a community if you're already in one.",
     evidence: [
-      "socratica has 715 followers on wygo. all of them found it somewhere else first",
+      "socratica alone has hosted 284 events on wygo. you can't find any of them from wygo",
       "hosts bring the people, wygo sells the tickets. that's luma's game, not yours",
       "@wygo.world: 1,834 followers, 63 posts",
     ],
@@ -46,8 +46,8 @@ export const wygo: Pitch = {
         why: "fast to ship, and we learn what people tap.",
       },
       {
-        title: "go outside reels, weekly",
-        text: "every week i film a different wygo community for 30 seconds and end on discover.",
+        title: "go outside reels, 3 a week",
+        text: "i already film chess, soccer and climbing with strangers. 3 a week on my account, each one tags the wygo community and ends on discover.",
         why: "the host reposts it, so every reel lands in two audiences.",
       },
       {
@@ -58,7 +58,7 @@ export const wygo: Pitch = {
     ],
   },
   ask: {
-    goal: "discover live by week 2. 12 reels. @wygo.world from 1,834 to 5,000.",
+    goal: "discover live by week 2. 50 reels tagging @wygo.world. 1,834 followers to 5,000.",
     deadline: "summer 2027, 16 weeks, as your design engineer intern.",
     close: "give me 16 weeks. i'm gonna cook.",
   },

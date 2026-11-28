@@ -5,7 +5,7 @@ export const tempo: Pitch = {
   company: "Tempo",
   url: "https://www.tempo.new",
   title: "how would i help tempo become the first tool every design engineer opens?",
-  goal: "you're building for design engineers. i'm one. i design in code every day.",
+  goal: "you hired design engineering interns last summer. i want to be one for summer 2027. i design in code every day.",
   proof: {
     headline: "i already design with code.",
     points: [
@@ -58,7 +58,7 @@ export const tempo: Pitch = {
     ],
   },
   ask: {
-    goal: "positioning fixed in week 1. 12 built in tempo videos. 1 starter kit.",
+    goal: "positioning fixed in week 1. 16 built in tempo videos, 1 a week. 1 starter kit.",
     deadline: "summer 2027, 16 weeks, as your design engineer intern.",
     close: "give me 16 weeks. i'm gonna cook.",
   },

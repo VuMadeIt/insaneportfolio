@@ -1,6 +1,9 @@
+import { blossom } from "./blossom";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
+import { liftoff } from "./liftoff";
 import { liquid } from "./liquid";
+import { orbits } from "./orbits";
 import { pre } from "./pre";
 import { tempo } from "./tempo";
 import { viggle } from "./viggle";
@@ -44,6 +47,18 @@ export const numbers: { value: string; text: string; href: string }[] = [
   { value: "$14M+", text: "a year through the maple leaf foods penalty app i pm'd", href: "/work" },
 ];
 
-export const pitches: Pitch[] = [wygo, tempo, wander, viggle, ideogram, pre, dottie, liquid];
+export const pitches: Pitch[] = [
+  wygo,
+  tempo,
+  wander,
+  viggle,
+  ideogram,
+  pre,
+  dottie,
+  liquid,
+  liftoff,
+  orbits,
+  blossom,
+];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

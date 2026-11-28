@@ -167,7 +167,14 @@ export type Spec = {
   name: string;
   lede: string;
   Spec: (p: { on: boolean }) => ReactNode;
-  rows: [string, string][];
+  /** Property, value, and the salon's token for it (blank when it isn't one). */
+  rows: [string, string, string][];
+  use: string[];
+  skip: string[];
+  /** The parts the measured specimen labels, in reading order. */
+  parts: string[];
+  doText: string;
+  dontText: string;
   /** The specimen's values written out as CSS. */
   code: string;
   /** Who can't use it if it's wrong, and what the size or line does about it. */
@@ -184,12 +191,17 @@ export const COMPONENTS: Spec[] = [
     lede: "Fully round, and 54 px tall in the staff app, so nothing you tap is under 48.",
     Spec: ButtonSpec,
     rows: [
-      ["Height", "54"],
-      ["Sides", "27 (1.6em)"],
-      ["Radius", "999"],
-      ["Type", "Hanken Grotesk 17 · 600"],
-      ["Colour", "Ink fill, Cream text"],
+      ["Height", "54", ""],
+      ["Sides", "27 (1.6em)", ""],
+      ["Radius", "999", ""],
+      ["Type", "Hanken Grotesk 17 · 600", "--font-body"],
+      ["Colour", "Ink fill, Cream text", "--ink, --bg"],
     ],
+    use: ["To save, book or confirm something.", "For the one main action on a screen, in ink."],
+    skip: ["To go to another page. Use a link.", "To pick one of a few options. Use chips."],
+    parts: ["Label", "Fill", "Side padding"],
+    doText: "One ink button per screen, with a ghost one beside it for the way back.",
+    dontText: "Two ink buttons side by side. Nobody can tell which one saves.",
     code: `height: 54px;\npadding: 0 1.6em;\nborder-radius: 999px;\nbackground: #0e0e0e;\ncolor: #f4ebdf;\nfont: 600 17px "Hanken Grotesk";`,
     a11y: "54 px tall, over the 48 px minimum for anything you tap.",
   },
@@ -199,12 +211,17 @@ export const COMPONENTS: Spec[] = [
     lede: "A staff member with her colour dot, round because you tap it.",
     Spec: ChipSpec,
     rows: [
-      ["Height", "50"],
-      ["Sides", "18"],
-      ["Dot to name", "8"],
-      ["Stroke", "1.5 · Line"],
-      ["Type", "Hanken Grotesk 17 · 600"],
+      ["Height", "50", ""],
+      ["Sides", "18", ""],
+      ["Dot to name", "8", "spacing-2"],
+      ["Stroke", "1.5 · Line", "--line"],
+      ["Type", "Hanken Grotesk 17 · 600", "--font-body"],
     ],
+    use: ["To pick a tech, a time or a filter.", "When the choices fit on one or two rows."],
+    skip: ["For a yes or no. Use a switch.", "For one main action. Use a button."],
+    parts: ["Colour dot", "Name", "Edge"],
+    doText: "Put the name beside every colour dot.",
+    dontText: "Tell techs apart by colour alone.",
     code: `height: 50px;\npadding: 0 18px;\ngap: 8px;\nborder: 1.5px solid #8c7b68;\nborder-radius: 999px;\nfont: 600 17px "Hanken Grotesk";`,
     a11y: "The name sits beside the colour dot, so no one is told apart by colour alone.",
   },
@@ -214,12 +231,17 @@ export const COMPONENTS: Spec[] = [
     lede: "12 px corners, for controls too tall to be pills.",
     Spec: FieldSpec,
     rows: [
-      ["Height", "50"],
-      ["Sides", "14"],
-      ["Radius", "12"],
-      ["Stroke", "1.5 · Line"],
-      ["Type", "Hanken Grotesk 17 · 400"],
+      ["Height", "50", ""],
+      ["Sides", "14", ""],
+      ["Radius", "12", ""],
+      ["Stroke", "1.5 · Line", "--line"],
+      ["Type", "Hanken Grotesk 17 · 400", "--font-body"],
     ],
+    use: ["To type a name, a phone number or a note."],
+    skip: ["To pick from set options. Use chips."],
+    parts: ["Text", "Edge", "Corner"],
+    doText: "Keep the label above the field, where it stays while you type.",
+    dontText: "Use the hint inside the field as its only label.",
     code: `height: 50px;\npadding: 0 14px;\nborder: 1.5px solid #8c7b68;\nborder-radius: 12px;\nfont: 400 17px "Hanken Grotesk";`,
     a11y: "50 px tall, and its Line edge is checked against Card.",
   },
@@ -229,12 +251,17 @@ export const COMPONENTS: Spec[] = [
     lede: "Square with an ink hairline, like the site's reviews, because you read it.",
     Spec: CardSpec,
     rows: [
-      ["Padding", "12"],
-      ["Columns", "64 time · 6 staff colour"],
-      ["Gap", "12"],
-      ["Stroke", "1 · Ink"],
-      ["Radius", "0"],
+      ["Padding", "12", "spacing-3"],
+      ["Columns", "64 time · 6 staff colour", ""],
+      ["Gap", "12", "spacing-3"],
+      ["Stroke", "1 · Ink", "--ink"],
+      ["Radius", "0", ""],
     ],
+    use: ["To show one booking in the Day and By tech views."],
+    skip: ["For something you pick. Use a chip or a tile."],
+    parts: ["Time", "Staff colour", "Customer, service and tech", "Hairline"],
+    doText: "Put the time first, so a glance down the column reads the day.",
+    dontText: "Round the corners. Round means tap.",
     code: `display: grid;\ngrid-template-columns: 64px 6px 1fr;\ngap: 12px;\npadding: 12px;\nborder: 1px solid #0e0e0e;\nborder-radius: 0;`,
     a11y: "Read, not tapped, so it can stay square. Time comes first for a glance.",
   },

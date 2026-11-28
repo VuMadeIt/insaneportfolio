@@ -139,6 +139,8 @@ export type Visual =
       /** One Vietnamese phrase, set in the Latin cut alone and then with the Vietnamese cut. */
       proof: { text: string; before: string; after: string };
       shapes: { shape: "square" | "pill" | "field"; label: string; note: string }[];
+      /** What the staff theme changes from the site's. */
+      themes: string;
     }
   /** The same screens in two or three states (before and after, two languages), cross-faded by a switch. */
   | {

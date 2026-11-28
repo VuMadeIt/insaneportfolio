@@ -467,27 +467,9 @@ export const passionNails: CaseStudy = {
           { shape: "pill", label: "Buttons and chips", note: "Fully round. 54 px tall in the staff app." },
           { shape: "field", label: "Fields and tiles", note: "12 px, for controls too tall to be pills." },
         ],
+        themes:
+          "The staff theme sets three things: 17 px text, 48 px+ targets, and buttons in sentence case, because capitals crowd Vietnamese tone marks. The rest comes from the site.",
       },
-    },
-    {
-      id: "themes",
-      label: "Design system",
-      headline: "Side by side, the staff app is just bigger.",
-      body: [
-        "The staff theme sets three things: 17 px text, 48 px+ targets, and buttons in sentence case, because capitals crowd Vietnamese tone marks. Everything else comes from the site, down to the reviews' square cards.",
-      ],
-      visual: {
-        kind: "media",
-        media: [
-          {
-            image: `/media/passion-nails/design-themes.webp${PN_MEDIA}`,
-            alt: "The same components in both themes: buttons, a segmented control, time chips, a service card, a field, badges, notices and a card",
-            width: 2240,
-            height: 1690,
-          },
-        ],
-      },
-      caption: "Same components, same tokens: the site on the left, the staff app on the right.",
     },
     {
       id: "final",

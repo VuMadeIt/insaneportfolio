@@ -28,7 +28,7 @@ const ratio = (a: string, b: string) => {
 const grade = (r: number, edge: boolean) =>
   r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? (edge ? "AA for edges" : "AA large") : "Fails";
 
-type Page = { id: string; group: string; title: string; lede: string };
+type Page = { id: string; group: string; title: string; lede: string; usedIn?: string };
 
 /** Tabs that look like the docs' own: text with an ink underline under the chosen one. */
 function Tabs({ value, onChange }: { value: number; onChange: (i: number) => void }) {
@@ -193,7 +193,13 @@ export function System({ v }: { v: Of }) {
       title: "Accessibility",
       lede: "Big enough to tap, dark enough to read, and every Vietnamese letter in the right font.",
     },
-    ...COMPONENTS.map((c, i) => ({ id: `c${i}`, group: "Components", title: c.name, lede: c.lede })),
+    ...COMPONENTS.map((c, i) => ({
+      id: `c${i}`,
+      group: "Components",
+      title: c.name,
+      lede: c.lede,
+      usedIn: c.usedIn,
+    })),
   ];
   const groups = [...new Set(pages.map((p) => p.group))];
   const [at, setAt] = useState(0);
@@ -565,6 +571,12 @@ export function System({ v }: { v: Of }) {
               <p className="mt-2 max-w-[36em] text-[16px]" style={{ color: MUTED }}>
                 {p.lede}
               </p>
+              {p.usedIn && (
+                <dl className="mt-2 flex items-center gap-2 text-[14px]">
+                  <dt style={{ color: MUTED }}>Used in</dt>
+                  <dd>{p.usedIn}</dd>
+                </dl>
+              )}
               <div className="mt-8">{body[p.id]}</div>
             </section>
           ))}

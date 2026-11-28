@@ -172,12 +172,15 @@ export type Spec = {
   code: string;
   /** Who can't use it if it's wrong, and what the size or line does about it. */
   a11y: string;
+  /** The staff app screens it appears on. */
+  usedIn: string;
 };
 
 /** Each staff-app component with its measured values, one docs page each. */
 export const COMPONENTS: Spec[] = [
   {
     name: "Button",
+    usedIn: "Add walk-in, Appointment",
     lede: "Fully round, and 54 px tall in the staff app, so nothing you tap is under 48.",
     Spec: ButtonSpec,
     rows: [
@@ -192,6 +195,7 @@ export const COMPONENTS: Spec[] = [
   },
   {
     name: "Chip",
+    usedIn: "Day, Add walk-in",
     lede: "A staff member with her colour dot, round because you tap it.",
     Spec: ChipSpec,
     rows: [
@@ -206,6 +210,7 @@ export const COMPONENTS: Spec[] = [
   },
   {
     name: "Field",
+    usedIn: "Add walk-in",
     lede: "12 px corners, for controls too tall to be pills.",
     Spec: FieldSpec,
     rows: [
@@ -220,6 +225,7 @@ export const COMPONENTS: Spec[] = [
   },
   {
     name: "Appointment card",
+    usedIn: "Day, By tech",
     lede: "Square with an ink hairline, like the site's reviews, because you read it.",
     Spec: CardSpec,
     rows: [

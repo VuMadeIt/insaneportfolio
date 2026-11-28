@@ -27,18 +27,27 @@ function Label({ n, text }: { n: number; text: string }) {
   );
 }
 
-function Shot({ media, priority }: { media: Media; priority?: boolean }) {
+function Shot({ media, priority, zoom }: { media: Media; priority?: boolean; zoom?: boolean }) {
+  const img = (
+    <Image
+      src={media.src}
+      alt={media.alt}
+      width={media.width}
+      height={media.height}
+      sizes="(min-width: 768px) 45vw, 100vw"
+      className="h-auto w-full rounded-md border border-rule"
+      priority={priority}
+    />
+  );
   return (
     <figure className="reveal">
-      <Image
-        src={media.src}
-        alt={media.alt}
-        width={media.width}
-        height={media.height}
-        sizes="(min-width: 768px) 45vw, 100vw"
-        className="h-auto w-full rounded-md border border-rule"
-        priority={priority}
-      />
+      {zoom ? (
+        <a href={media.src} target="_blank" rel="noreferrer" aria-label={`open ${media.alt} full size`}>
+          {img}
+        </a>
+      ) : (
+        img
+      )}
       {media.caption && (
         <figcaption className="mt-3 text-[15px] leading-[1.5] text-muted">{media.caption}</figcaption>
       )}
@@ -110,6 +119,11 @@ export default async function PitchPage({ params }: { params: Promise<{ slug: st
             </li>
           ))}
         </ol>
+        {pitch.plan.mockup && (
+          <div className="mt-12">
+            <Shot media={pitch.plan.mockup} zoom />
+          </div>
+        )}
       </section>
 
       <section aria-label="proof i can do it" className={slide}>

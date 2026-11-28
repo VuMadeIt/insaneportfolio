@@ -29,9 +29,14 @@ const PRESS =
 type P = { on?: boolean; state?: string };
 
 /** English for the case study, Vietnamese when the page's language tabs say so, like the app. */
-function useT() {
+export function useT() {
   const vi = useScreenLang() === "vi";
   return (en: string, v: string) => (vi ? v : en);
+}
+
+/** A line of staff-app copy in the page's screen language. */
+export function Say({ en, vi }: { en: string; vi: string }) {
+  return <>{useT()(en, vi)}</>;
 }
 
 const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (

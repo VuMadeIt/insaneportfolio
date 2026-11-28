@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Say } from "./Specimens";
 
 /** The Passion Nails docs pages that follow Hack Canada's: start here, principles, foundations, patterns. */
 const INK = "#0e0e0e";
@@ -236,18 +237,22 @@ export function Contrast() {
   return (
     <>
       <Box className="grid gap-2">
-        <p className="text-[24px] leading-8 font-extrabold">Hôm nay</p>
-        <p className="text-[20px] leading-6 font-bold">Thêm lịch hẹn</p>
+        <p className="text-[24px] leading-8 font-extrabold">
+          <Say en="Today" vi="Hôm nay" />
+        </p>
+        <p className="text-[20px] leading-6 font-bold">
+          <Say en="Add booking" vi="Thêm lịch hẹn" />
+        </p>
         <p className="text-[17px] leading-6">10:00am Linh Tran, Pedicure</p>
         <p className="text-[14px] leading-6" style={{ color: MUTED }}>
-          45 phút · June
+          <Say en="45 min · June" vi="45 phút · June" />
         </p>
         <span className="mt-2 flex gap-2">
           <span className="inline-flex h-14 items-center rounded-full bg-ink px-7 text-[17px] font-semibold text-[#f4ebdf]">
-            Có, lưu
+            <Say en="Yes, save" vi="Có, lưu" />
           </span>
           <span className="inline-flex h-14 items-center rounded-full border border-ink px-7 text-[17px] font-semibold">
-            Quay lại
+            <Say en="Back" vi="Quay lại" />
           </span>
         </span>
       </Box>
@@ -440,10 +445,12 @@ export function States() {
       <li>
         <Box>
           <span className="grid gap-2 rounded-[12px] p-5" style={{ background: ALT }}>
-            <b>Không còn giờ trống</b>
+            <b>
+              <Say en="No free times left" vi="Không còn giờ trống" />
+            </b>
             <span className="flex gap-3">
               <span className="inline-flex h-10 items-center rounded-full border border-ink px-4 text-[14px]">
-                Ngày mai
+                <Say en="Tomorrow" vi="Ngày mai" />
               </span>
             </span>
           </span>
@@ -463,7 +470,7 @@ export function States() {
       <li>
         <Box>
           <span className="block rounded-[12px] bg-[#fdecea] p-4 text-[16px] text-[#b42318]">
-            Số điện thoại chưa đúng.
+            <Say en="That phone number isn't right." vi="Số điện thoại chưa đúng." />
           </span>
         </Box>
         <p className="mt-2 font-semibold">Error</p>

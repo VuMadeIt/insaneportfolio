@@ -140,7 +140,15 @@ function Fit({ pad, children }: { pad: number; children: ReactNode }) {
     const n = inner.current;
     if (!o || !n) return;
     const measure = () => {
-      const s = Math.min(1, Math.max(0, o.clientWidth - pad) / n.offsetWidth);
+      // Measurement labels hang outside the specimen, so fit the box plus its widest overhang on both sides.
+      const box = n.getBoundingClientRect();
+      const k = box.width / n.offsetWidth || 1;
+      let over = 0;
+      for (const el of n.querySelectorAll("*")) {
+        const r = el.getBoundingClientRect();
+        over = Math.max(over, (box.left - r.left) / k, (r.right - box.right) / k);
+      }
+      const s = Math.min(1, Math.max(0, o.clientWidth - pad) / (n.offsetWidth + 2 * over));
       setFit({ s, h: n.offsetHeight * s });
     };
     measure();
@@ -233,7 +241,7 @@ function ComponentPage({ i }: { i: number }) {
           </div>
           <div className="@xl:[zoom:1.5]" style={{ background: grid ? GRID : undefined }}>
             <div className="grid min-h-[200px] grid-cols-[minmax(0,1fr)] place-items-center px-2 pt-12 pb-16">
-              <Fit pad={lines ? 48 : 0}>
+              <Fit pad={16}>
                 <c.Spec on={lines} />
               </Fit>
             </div>

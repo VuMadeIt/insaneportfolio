@@ -5,7 +5,7 @@ export const blossom: Pitch = {
   company: "Blossom",
   url: "https://www.blossomsocial.com",
   title: "how would i help blossom turn real portfolios into the content?",
-  goal: "800k members and $7b linked. the proof is in the portfolios, so the portfolios should be the posts.",
+  goal: "850k members and $7b linked. the proof is in the portfolios, so the portfolios should be the posts.",
   proof: {
     headline: "i make the content blossom needs.",
     points: [
@@ -26,7 +26,7 @@ export const blossom: Pitch = {
     evidence: [
       '47.3k views: "credit cards always paid off! check out my full portfolio for free on blossom"',
       "median 1.3k views on your latest posts, about 1 post every 2 weeks",
-      "23.7k tiktok followers, next to 800k members in the app",
+      "23.7k tiktok followers, next to 850k members in the app",
     ],
     media: {
       src: "/media/for/blossom-tiktok.webp",
@@ -53,7 +53,7 @@ export const blossom: Pitch = {
       {
         title: "members post too",
         text: "a reel template so your top members post their own portfolio clips and tag blossom.",
-        why: "800k members is a bigger channel than any one account.",
+        why: "850k members is a bigger channel than any one account.",
       },
     ],
   },

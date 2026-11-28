@@ -150,7 +150,7 @@ function HickDemo() {
   const [k, setK] = useState(0);
   return (
     <div className="grid justify-items-center gap-4">
-      <div key={k} className="pn-rise flex gap-1 rounded-full p-1" style={{ background: ALT }}>
+      <div key={k} className="pn-rise flex flex-wrap justify-center gap-1 rounded-[24px] p-1" style={{ background: ALT }}>
         {sets[k]!.map((t, i) => (
           <span
             key={t}

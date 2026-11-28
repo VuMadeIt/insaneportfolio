@@ -1,5 +1,6 @@
 "use client";
 
+import { PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
@@ -104,16 +105,25 @@ function Precompile({ ready, onDone }: { ready: boolean; onDone: () => void }) {
 export default function Stage({ onFirstFrame }: { onFirstFrame?: () => void }) {
   const [ready, setReady] = useState(false);
   const done = useCallback(() => setReady(true), []);
+  const top = lite ? 1.5 : 2;
+  const [dpr, setDpr] = useState(top);
   return (
     <Canvas
       className="!absolute inset-0"
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      dpr={[1, lite ? 1.5 : 2]}
+      dpr={[1, dpr]}
       frameloop={ready ? "demand" : "never"}
       shadows
       camera={{ fov: FOV, near: 0.05, far: 20 }}
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
     >
+      {/* A slow GPU renders at 1x while the cradle moves, then gets the sharp pixels back. */}
+      <PerformanceMonitor
+        flipflops={3}
+        onDecline={() => setDpr(1)}
+        onIncline={() => setDpr(top)}
+        onFallback={() => setDpr(1)}
+      />
       <Rig />
       <Exposure />
       <RenderHook />

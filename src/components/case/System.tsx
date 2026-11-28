@@ -654,22 +654,23 @@ function Docs({
           </div>
           <ul className="grid gap-x-4 gap-y-6 @xl:grid-cols-2">
             {COMPONENTS.map((c, i) => (
-              <li key={c.name}>
+              <li key={c.name} className="group relative grid gap-2">
+                {/* The card's button sits over the specimen, since buttons can't hold the specimen's own. */}
                 <button
                   type="button"
                   onClick={() => go(`c${i}`)}
-                  className="group grid w-full gap-2 text-left"
-                >
-                  <span className="grid h-[160px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
-                    <span className="pointer-events-none scale-[0.7] @xl:scale-[0.85]" inert>
-                      <c.Spec state={c.states?.[0]?.[1]} />
-                    </span>
+                  aria-label={c.name}
+                  className="absolute inset-0 z-10 rounded-[16px]"
+                />
+                <span className="grid h-[160px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
+                  <span className="pointer-events-none scale-[0.7] @xl:scale-[0.85]" inert>
+                    <c.Spec state={c.states?.[0]?.[1]} />
                   </span>
-                  <span className="flex justify-between gap-4 text-[14px]">
-                    <span className="font-semibold group-hover:underline">{c.name}</span>
-                    <span style={{ color: MUTED }}>{c.usedIn}</span>
-                  </span>
-                </button>
+                </span>
+                <span className="flex justify-between gap-4 text-[14px]">
+                  <span className="font-semibold group-hover:underline">{c.name}</span>
+                  <span style={{ color: MUTED }}>{c.usedIn}</span>
+                </span>
               </li>
             ))}
           </ul>

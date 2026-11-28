@@ -201,6 +201,15 @@ export function PnSpec({ children, label }: { children: ReactNode; label: string
         <label className="ml-auto flex shrink-0 cursor-pointer items-center gap-2 text-[14px] text-[#5c5148]">
           <input
             type="checkbox"
+            checked={grid}
+            onChange={(e) => setGrid(e.target.checked)}
+            className="accent-[#d1373d]"
+          />
+          <span className="sr-only @md:not-sr-only">Grid</span>
+        </label>
+        <label className="flex shrink-0 cursor-pointer items-center gap-2 text-[14px] text-[#5c5148]">
+          <input
+            type="checkbox"
             checked={on}
             onChange={(e) => setOn(e.target.checked)}
             className="accent-[#d1373d]"

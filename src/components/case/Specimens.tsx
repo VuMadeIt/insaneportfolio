@@ -302,8 +302,9 @@ export function SwitchSpec({ on }: { on: boolean }) {
     >
       <span className="inline-flex items-center gap-4" style={{ font: font(600, 17, 1.3) }}>
         Thợ nào cũng được
-        <span className="relative h-7 w-12 rounded-full" style={{ background: C.accent }}>
+        <span data-spec="track" className="relative h-7 w-12 rounded-full" style={{ background: C.accent }}>
           <span
+            data-spec="knob"
             className="absolute top-1 left-1 size-5 translate-x-5 rounded-full"
             style={{ background: C.card, boxShadow: "0 1px 4px rgb(0 0 0 / 0.25)" }}
           />
@@ -329,6 +330,7 @@ export function WheelSpec({ on }: { on: boolean }) {
     >
       <span className="relative block w-[136px]">
         <span
+          data-spec="selection"
           className="absolute inset-x-0 top-[112px] h-14 rounded-[12px]"
           style={{ border: `2px solid ${C.ink}`, background: C.card }}
         />

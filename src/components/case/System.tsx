@@ -663,7 +663,7 @@ function Docs({
                   type="button"
                   onClick={() => go(`c${i}`)}
                   aria-label={c.name}
-                  className="absolute inset-0 z-10 rounded-[16px]"
+                  className="absolute inset-0 z-[1] rounded-[16px]"
                 />
                 <span className="grid h-[160px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
                   <span className="pointer-events-none scale-[0.7] @xl:scale-[0.85]" inert>
@@ -1133,7 +1133,7 @@ export function System({ v }: { v: Of }) {
           the whole thing a tap away in Expand. Inline it never scrolls on its own. */}
       <div className="relative max-h-[640px] overflow-hidden rounded-[16px] md:max-h-[720px] md:[zoom:0.8]">
         <Docs v={v} at={at} setAt={setAt} big={false} live={!big} onSize={() => setBig(true)} />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex h-40 items-end justify-center bg-gradient-to-b from-transparent to-[#f4ebdf] pb-8">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-40 items-end justify-center bg-gradient-to-b from-transparent to-[#f4ebdf] pb-8">
           <button
             type="button"
             onClick={() => setBig(true)}

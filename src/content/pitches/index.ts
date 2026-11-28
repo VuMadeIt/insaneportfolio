@@ -7,6 +7,7 @@ import { sideshift } from "./sideshift";
 import { bevyl } from "./bevyl";
 import { beli } from "./beli";
 import { partiful } from "./partiful";
+import { captions } from "./captions";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
 import { liftoff } from "./liftoff";
@@ -80,6 +81,7 @@ export const pitches: Pitch[] = [
   bevyl,
   beli,
   partiful,
+  captions,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

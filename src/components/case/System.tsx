@@ -164,7 +164,7 @@ function ComponentPage({ i }: { i: number }) {
         <p className="mt-1" style={{ color: MUTED }}>
           Measured from the staff app at its 17 px root. Turn on the grid to check the 4 px step.
         </p>
-        <div className="mt-4 overflow-hidden rounded-[16px] border border-ink/15 bg-[#fbf7f1]">
+        <div className="@container mt-4 overflow-hidden rounded-[16px] border border-ink/15 bg-[#fbf7f1]">
           <div className="flex flex-wrap items-center gap-x-4 border-b border-ink/15 px-4">
             <p className="text-[14px]" style={{ color: MUTED }}>
               {c.name.toLowerCase()} · measured

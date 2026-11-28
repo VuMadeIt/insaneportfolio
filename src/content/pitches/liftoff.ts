@@ -48,12 +48,12 @@ export const liftoff: Pitch = {
       {
         title: "the rank up clip",
         text: "every verified pr exports a 9:16 clip with the rank up animation and the mascot on top, ready for tiktok.",
-        why: "your 3 biggest tiktoks (4.4m views) were real people doing a real bench.",
+        why: "your 2 biggest tiktoks (3.3m views) were bench press replies to real lifters.",
       },
       {
         title: "reels from the gym floor",
         text: "i film strangers trying to rank up one lift, 3 a week.",
-        why: "real lifts beat edits. your 2026 posts mostly sit under 8k views.",
+        why: "real lifts beat edits. your 2026 posts top out around 10k views.",
       },
     ],
   },

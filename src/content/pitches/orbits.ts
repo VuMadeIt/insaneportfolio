@@ -22,10 +22,10 @@ export const orbits: Pitch = {
     },
   },
   problem: {
-    sentence: "bit is cute, useful, and almost nobody has seen it yet.",
+    sentence: "414k people watched the launch video. 56 have rated the app.",
     evidence: [
-      "56 app store ratings, 4.6 stars",
-      "166 followers on x, 10 posts",
+      "launch video on x: 414k views, sep 21",
+      "app store: 56 ratings, 4.6 stars",
       '"i wish it was on desktop so i could put it on my computer too!!" app store, sep 8',
     ],
     media: {
@@ -38,7 +38,7 @@ export const orbits: Pitch = {
   },
   plan: {
     name: "bit in the chat",
-    intro: "every family chat bit joins is 4 people who could have orbits.",
+    intro: "every family chat bit joins is full of people who could have orbits.",
     steps: [
       {
         title: "the chat is the invite",

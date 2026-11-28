@@ -118,12 +118,7 @@ export default function Stage({ onFirstFrame }: { onFirstFrame?: () => void }) {
       onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
     >
       {/* A slow GPU renders at 1x while the cradle moves, then gets the sharp pixels back. */}
-      <PerformanceMonitor
-        flipflops={3}
-        onDecline={() => setDpr(1)}
-        onIncline={() => setDpr(top)}
-        onFallback={() => setDpr(1)}
-      />
+      <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(top)} />
       <Rig />
       <Exposure />
       <RenderHook />

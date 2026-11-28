@@ -5,7 +5,7 @@ import { Segmented } from "./Segmented";
 
 /** The language the staff screens are shown in, shared by every figure on the page. */
 export type Lang = "vi" | "en";
-let current: Lang = "vi";
+let current: Lang = "en";
 const subs = new Set<() => void>();
 const set = (l: Lang) => {
   current = l;
@@ -17,7 +17,7 @@ export const useScreenLang = () =>
   useSyncExternalStore(
     subscribe,
     () => current,
-    () => "vi" as Lang,
+    () => "en" as Lang,
   );
 
 /** The English twin of a screen when English is on and it has one. */
@@ -27,8 +27,8 @@ export function usePick<T extends { en?: Omit<T, "en"> }>(m: T): Omit<T, "en"> {
 }
 
 const OPTIONS: [Lang, string][] = [
-  ["vi", "Tiếng Việt"],
   ["en", "English"],
+  ["vi", "Tiếng Việt"],
 ];
 
 /** Tiếng Việt / English tabs over a figure of staff screens; one tap switches every figure. */

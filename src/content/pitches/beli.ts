@@ -25,9 +25,9 @@ export const beli: Pitch = {
     sentence:
       "new users have to text 4 friends to get in. the link those friends get is a page with two download buttons.",
     evidence: [
-      '"app locked me out unless i sent an sms invite to four contacts" app store review, 2026',
+      '"app locked me out unless i sent an sms invite to four contacts" app store review, aug 23',
       "a real beliapp.co invite opens to the logo and 2 store buttons. no name, no list, no taste",
-      "931k follow @beli_eats on instagram, for the lists",
+      "931k follow @beli_eats on instagram",
     ],
     media: {
       src: "/media/for/beli-invite.webp",

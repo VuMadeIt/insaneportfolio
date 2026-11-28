@@ -318,8 +318,11 @@ function ComponentPage({ i, go }: { i: number; go?: (id: string) => void }) {
                   <span className="absolute top-2 left-4 text-[12px] leading-4" style={{ color: MUTED }}>
                     {label}
                   </span>
+                  {/* Each example is pinned to its label, so it's shown, not played with. */}
                   <Fit pad={0}>
-                    <c.Spec state={st} />
+                    <span inert>
+                      <c.Spec state={st} />
+                    </span>
                   </Fit>
                 </div>
               ))}

@@ -232,7 +232,7 @@ export const passionNails: CaseStudy = {
       label: "Design decision",
       headline: "What the techs tap all day beats Apple's and Google's minimums.",
       body: [
-        "Most of the techs are over 40 and immigrants, and still fairly new to smartphones. So their app gets bigger controls than the customer site: chips went from 40 to 50 px, buttons to 54, and every minute button says [[phút|minutes]], so +5 is never a guess.",
+        "Most of the techs are over 40 and immigrants, and still fairly new to smartphones. So their app gets bigger controls than the customer site: chips went from 40 to 52 px, buttons to 56, and every minute button says [[phút|minutes]], so +5 is never a guess.",
       ],
       visual: {
         kind: "bars",
@@ -262,8 +262,8 @@ export const passionNails: CaseStudy = {
             display: "48",
             tone: "ink",
           },
-          { label: "Staff filter chips", sub: "now", value: 50, display: "50" },
-          { label: "Buttons", sub: "now", value: 54, display: "54" },
+          { label: "Staff filter chips", sub: "now", value: 52, display: "52" },
+          { label: "Buttons", sub: "now", value: 56, display: "56" },
         ],
       },
       caption: "Control heights, from the app's own styles.",
@@ -440,7 +440,7 @@ export const passionNails: CaseStudy = {
           type: "Two faces in both apps. Vietnamese letters come in a 9 KB cut, loaded only where they're needed.",
           shape: "What you read is square. What you tap is round.",
           components: "Every size is a token. In the staff app, nothing you tap is under 48 px.",
-          spacing: "A 4 px grid from 4 to 32. Inside a card, 12; between the fields of a form, 16.",
+          spacing: "Every size is a multiple of 4. Inside a card, 12; between the fields of a form, 16.",
         },
         colours: [
           { name: "Cream", hex: "#f4ebdf", role: "the page" },
@@ -464,7 +464,7 @@ export const passionNails: CaseStudy = {
             label: "Cards, sheets, notices",
             note: "0 px and an ink hairline, like the site's reviews.",
           },
-          { shape: "pill", label: "Buttons and chips", note: "Fully round. 54 px tall in the staff app." },
+          { shape: "pill", label: "Buttons and chips", note: "Fully round. 56 px tall in the staff app." },
           { shape: "field", label: "Fields and tiles", note: "12 px, for controls too tall to be pills." },
         ],
         themes:

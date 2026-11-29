@@ -22,10 +22,10 @@ export const lora: Pitch = {
     },
   },
   problem: {
-    sentence: "you make your whole chart on the web, then get the app starts you from zero.",
+    sentence: "you make your whole chart on the web, then get the app opens a plain download page.",
     evidence: [
       "birthchart.getlora.com asks for name, email, birth date, time and city, then draws the full chart",
-      "get the app opens a plain download page. nothing about the chart you just made",
+      "the get the app link only carries utm tags. nothing about the chart you just made",
       '"telling friends to download the app so i can add them to my orbit" app store review, oct 2',
     ],
     media: {
@@ -43,7 +43,7 @@ export const lora: Pitch = {
       {
         title: "the chart comes with you",
         text: "get the app carries the chart you made. you open lora and it's already there, with your big three on the first screen.",
-        why: "they already typed their birth time. don't make them do it twice.",
+        why: "the chart they just made is the best reason to open the app.",
       },
       {
         title: '"compare with me" link',

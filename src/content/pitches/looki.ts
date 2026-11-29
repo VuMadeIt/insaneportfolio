@@ -43,7 +43,7 @@ export const looki: Pitch = {
       {
         title: "keep or skip, before it renders",
         text: "in the morning, looki shows the 12 clips it picked. swipe keep or skip, add one it missed, then it cuts the vlog.",
-        why: "a review says it picks the wrong moments. let them pick.",
+        why: "comics got editing in journal on nov 5. the vlog is next, and a review says it picks the wrong moments.",
       },
       {
         title: "the first 5 minutes",

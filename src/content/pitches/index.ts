@@ -21,6 +21,7 @@ import { looki } from "./looki";
 import { clockout } from "./clockout";
 import { flique } from "./flique";
 import { rivet } from "./rivet";
+import { inyo } from "./inyo";
 import { cosmos } from "./cosmos";
 import { boardy } from "./boardy";
 import { flora } from "./flora";
@@ -116,6 +117,7 @@ export const pitches: Pitch[] = [
   clockout,
   flique,
   rivet,
+  inyo,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

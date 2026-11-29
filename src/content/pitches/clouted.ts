@@ -48,7 +48,7 @@ export const clouted: Pitch = {
       {
         title: "live campaigns, no login",
         text: "a public board on makeclout.com with each live campaign: the artist, clip length and platform. sign up to join.",
-        why: '"clip illenium" is a better reason to sign up than a login screen.',
+        why: "a real campaign is a better reason to sign up than a login screen.",
       },
       {
         title: "me on @cloutedhq, 3 reels a week",

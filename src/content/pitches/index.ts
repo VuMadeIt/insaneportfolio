@@ -11,6 +11,7 @@ import { captions } from "./captions";
 import { glif } from "./glif";
 import { clouted } from "./clouted";
 import { jellyjelly } from "./jellyjelly";
+import { mosaic } from "./mosaic";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
 import { liftoff } from "./liftoff";
@@ -88,6 +89,7 @@ export const pitches: Pitch[] = [
   glif,
   clouted,
   jellyjelly,
+  mosaic,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

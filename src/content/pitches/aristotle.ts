@@ -25,7 +25,7 @@ export const aristotle: Pitch = {
     sentence: "aristotle is a tutor you talk to. a student taps through 10 questions and never hears it.",
     evidence: [
       "i went through try it for free as a student: name, grade, subject, exam nerves, pace, hobbies, and 4 more",
-      "then 3 loading screens, then create your account. no voice anywhere before the wall",
+      "then 2 loading screens, then create your account. no voice anywhere before the wall",
       "@hey_aristotle on tiktok: 72 followers. learn out loud, with nobody hearing it",
     ],
     media: {

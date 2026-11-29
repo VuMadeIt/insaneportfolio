@@ -21,6 +21,7 @@ import { looki } from "./looki";
 import { clockout } from "./clockout";
 import { flique } from "./flique";
 import { rivet } from "./rivet";
+import { island } from "./island";
 import { inyo } from "./inyo";
 import { aristotle } from "./aristotle";
 import { datedrop } from "./datedrop";
@@ -124,6 +125,7 @@ export const pitches: Pitch[] = [
   aristotle,
   datedrop,
   botfood,
+  island,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

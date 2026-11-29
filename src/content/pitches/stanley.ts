@@ -25,7 +25,7 @@ export const stanley: Pitch = {
     sentence: "stanley texts you about your last reel. then it drafts text.",
     evidence: [
       'getstanley.ai/how-it-works: "saw your last reel. the hook was great. want me to draft two more like it?"',
-      'the faq: "text posts remain the core of what stanley does." its instagram rituals review a reel or turn it into a threads post. none make one',
+      'the faq says "text posts remain the core of what stanley does." 11 of the last 12 posts on @stanleybystan are reels',
       "studio already takes clips from your phone, but only through a qr code in an editor open on a computer. neither site links to the other",
     ],
     media: {

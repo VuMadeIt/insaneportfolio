@@ -9,6 +9,7 @@ import { beli } from "./beli";
 import { partiful } from "./partiful";
 import { captions } from "./captions";
 import { glif } from "./glif";
+import { clouted } from "./clouted";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
 import { liftoff } from "./liftoff";
@@ -84,6 +85,7 @@ export const pitches: Pitch[] = [
   partiful,
   captions,
   glif,
+  clouted,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

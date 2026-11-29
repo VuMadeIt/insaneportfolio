@@ -22,18 +22,18 @@ export const tempo: Pitch = {
     },
   },
   problem: {
-    sentence: "tempo.new tells 3 different stories. someone who gets the link can't tell what tempo is.",
+    sentence: "i downloaded tempo. from the browser tab to the app, it told me 6 different things.",
     evidence: [
-      'the browser tab: "the ide for the whole team"',
-      'the link preview: "ai software factory for product teams"',
-      'the page itself: "design with code"',
+      'tab: "the ide for the whole team". link preview: "ai software factory for product teams"',
+      'hero: "design with code". footer: "the design tool for design engineers"',
+      'the app: "design. code. ship. all in one place." the docs: "the ai software factory"',
     ],
     media: {
-      src: "/media/for/tempo-home.webp",
-      alt: "The tempo.new home page: design with code",
-      width: 1440,
-      height: 900,
-      caption: "tempo.new, nov 28. the hero is the right story.",
+      src: "/media/for/tempo-stories.webp",
+      alt: "The tempo.new hero, design with code, next to the Tempo desktop app's first screen, Design. Code. Ship. All in one place.",
+      width: 1600,
+      height: 620,
+      caption: "tempo.new and the tempo app, nov 29. the hero is the right story.",
     },
   },
   plan: {
@@ -42,23 +42,30 @@ export const tempo: Pitch = {
     steps: [
       {
         title: "one line everywhere, in week 1",
-        text: "title, link preview, og image and the yc page all say design with code.",
+        text: "tab, link preview, docs, app welcome and the yc page all say design with code.",
         why: "a shared link is most people's first look at tempo.",
+      },
+      {
+        title: "ship the designers page",
+        text: "your sitemap says /solutions/designers is written but unrouted. i'd finish it in tempo and ship it.",
+        why: "the hero talks to designers. right now that url shows the home page.",
       },
       {
         title: "built in tempo, weekly",
         text: "every week i rebuild a ui people know in tempo, by hand, and post the 30 second recording.",
         why: 'it proves your best line: "control every pixel by hand (not with ai), because sometimes taste is hard to prompt."',
       },
-      {
-        title: "the design engineer starter",
-        text: "a public repo and guide that takes a real react site from figma habits to tempo.",
-        why: "for the new grad designers you're already hiring.",
-      },
     ],
+    mockup: {
+      src: "/media/for/tempo-one-mock.webp",
+      alt: "Lofi wireframe: a link preview before and after, a designers landing page, and a weekly built in tempo video",
+      width: 1440,
+      height: 900,
+      caption: "lofi mock: one story. tap to open full size.",
+    },
   },
   ask: {
-    goal: "positioning fixed in week 1. 16 built in tempo videos, 1 a week. 1 starter kit.",
+    goal: "one story by week 1. the designers page by week 3. 16 built in tempo videos, 1 a week.",
     deadline: "summer 2027, 16 weeks, as your design engineer intern.",
     close: "give me 16 weeks. i'm gonna cook.",
   },

@@ -4,8 +4,8 @@ export const stanley: Pitch = {
   slug: "stanley",
   company: "Stanley",
   url: "https://studio.getstanley.ai",
-  title: "how would i get stanley to cut the reel it texts you about?",
-  goal: "your line: built for anyone who films great videos and then lets them die in their camera roll.",
+  title: "how would i turn stanley's best posts into reels cut in studio?",
+  goal: "your line: you create. he keeps you posting.",
   proof: {
     headline: "i've built for imessage, and i'm in your build in public tracks.",
     points: [
@@ -22,33 +22,33 @@ export const stanley: Pitch = {
     },
   },
   problem: {
-    sentence: "stanley texts you about your last reel. it can't cut the next one.",
+    sentence: "stanley texts you about your last reel. then it drafts text.",
     evidence: [
-      'getstanley.ai: "hey! i\'m stanley, saw your last reel". no link to studio anywhere on it',
-      "studio.getstanley.ai is its own site, with its own sign up",
-      "so the clips go to one stanley, and the posts come from another",
+      'getstanley.ai/how-it-works: "saw your last reel. the hook was great. want me to draft two more like it?"',
+      'the faq says "text posts remain the core of what stanley does." 11 of the last 12 posts on @stanleybystan are reels',
+      "studio is a separate site with its own sign up, and its iphone app is a testflight beta. neither site links to the other",
     ],
     media: {
-      src: "/media/for/stanley-imessage.webp",
-      alt: "getstanley.ai, Stanley in iMessage",
+      src: "/media/for/stanley-reel-text.webp",
+      alt: "getstanley.ai how it works: Stanley in iMessage saying saw your last reel, want me to draft two more like it",
       width: 1280,
-      height: 900,
-      caption: "getstanley.ai, nov 28",
+      height: 600,
+      caption: "getstanley.ai/how-it-works, nov 29",
     },
   },
   plan: {
-    name: "send stanley the clips",
-    intro: "the thread is already where creators talk to stanley. the footage should go there too.",
+    name: "your best post, as a reel",
+    intro: "stanley knows which posts work. studio can cut the video. one text joins them.",
     steps: [
       {
-        title: "clips in the thread",
-        text: "drop raw clips into the imessage thread, studio cuts them, and the cut comes back in the same thread.",
-        why: "no new site, no new login, no timeline.",
+        title: "the upload link, by text",
+        text: "stanley texts a phone upload link for a new studio project, so clips go from the camera roll to studio with no computer, no qr code and no beta app.",
+        why: "the clips are on the phone, and so is stanley.",
       },
       {
-        title: "the cut and the post ship together",
-        text: "every studio cut lands in stanley's content calendar with a caption already drafted.",
-        why: "the reel and the post about it go out the same day.",
+        title: "your best post, as a reel",
+        text: "when a post beats your average, stanley sends a 30 second script. you film 2 takes, studio cuts them, and the cut comes back in the thread to post.",
+        why: "reels to threads, in reverse. stanley already knows what performs.",
       },
       {
         title: "build in public reels, 3 a week",
@@ -56,9 +56,16 @@ export const stanley: Pitch = {
         why: "you sponsor build in public. i'll be the proof it works.",
       },
     ],
+    mockup: {
+      src: "/media/for/stanley-reel-mock.webp",
+      alt: "Lofi wireframe: today Stanley in iMessage drafts text and Studio is a separate site with an iPhone beta, next to a thread where Stanley offers to turn a top post into a reel, sends a phone upload link and returns a finished 28 second cut to post",
+      width: 1440,
+      height: 900,
+      caption: "lofi mock: your best post, as a reel. tap to open full size.",
+    },
   },
   ask: {
-    goal: "clips in the thread by week 6. 48 reels cut in studio.",
+    goal: "the upload link by week 2. post to reel by week 8. 48 reels cut in studio.",
     deadline: "summer 2027, 16 weeks, as your design engineer intern.",
     close: "give me 16 weeks. i'm gonna cook.",
   },

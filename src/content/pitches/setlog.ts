@@ -42,7 +42,7 @@ export const setlog: Pitch = {
     steps: [
       {
         title: "the end card",
-        text: "when a room's daily vlog gets shared, it ends on a card: join our room, with the names and the link.",
+        text: "people already export the day log and post it to reels. every export ends on a card: join our room, with the names and the link.",
         why: "mia said the format was a pain to coordinate and edit. setlog fixed that. the end card spreads it.",
       },
       {

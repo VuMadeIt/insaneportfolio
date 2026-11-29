@@ -30,7 +30,7 @@ export const botfood: Pitch = {
     ],
     media: {
       src: "/media/for/botfood-site.webp",
-      alt: "ralhf.ai on a phone: the Contexxt Maxxing hero, the plan a trip example drawn as icons, and the feedthebots Instagram profile with 2 followers",
+      alt: "ralhf.ai on a phone: the Contexxt Maxxing hero, the plan a trip example drawn as icons, and the feedthebots TikTok profile with 6 followers",
       width: 1194,
       height: 844,
       caption: "ralhf.ai and @feedthebots on a phone, nov 28",

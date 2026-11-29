@@ -18,6 +18,7 @@ import { degrees } from "./degrees";
 import { series } from "./series";
 import { looki } from "./looki";
 import { boardy } from "./boardy";
+import { flora } from "./flora";
 import { dottie } from "./dottie";
 import { ideogram } from "./ideogram";
 import { liftoff } from "./liftoff";
@@ -102,6 +103,7 @@ export const pitches: Pitch[] = [
   series,
   looki,
   boardy,
+  flora,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

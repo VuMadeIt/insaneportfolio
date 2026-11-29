@@ -53,7 +53,7 @@ export const series: Pitch = {
       {
         title: "series picks who i meet, 3 reels a week",
         text: "i ask series for an intro, then meet the person on camera. chess, soccer, climbing. posted tagging @series.so.",
-        why: "your tiktok has 527 followers. an intro that ends in real life is the video.",
+        why: "your tiktok has 527 followers and its bio link is a 404. an intro that ends in real life is the video.",
       },
     ],
   },

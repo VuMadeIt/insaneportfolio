@@ -106,7 +106,10 @@ const RULES: [string, string][] = [
   ["Targets", "Nothing you tap in the staff app is under 48 px. Main buttons are 56."],
   ["Colour", "Ink is the main button. Burgundy means picked, now, or Add. Red only means an error."],
   ["One main action", "One ink button per screen. Back is a ghost button beside it."],
-  ["Shape", "What you tap is round. Fields and tiles are 12 px. What you read is square, with an ink hairline."],
+  [
+    "Shape",
+    "What you tap is round. Fields and tiles are 12 px. What you read is square, with an ink hairline.",
+  ],
   ["Type", "Two faces, Zalando Sans Expanded and Hanken Grotesk. Staff buttons are in sentence case."],
   ["Language", "Vietnamese first, in the Northern register. Minutes are written out: +5 phút."],
   ["Motion", "Only transform and opacity, 150 to 450 ms. Reduce motion turns it all off."],

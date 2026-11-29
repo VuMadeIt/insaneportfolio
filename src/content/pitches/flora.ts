@@ -7,7 +7,7 @@ export const flora: Pitch = {
   title: "how would i get more people to see how flora work gets made?",
   goal: "your line: see it made, then make it.",
   proof: {
-    headline: "i build interactive canvases, and i film reels.",
+    headline: "i build in react three fiber, and i film reels.",
     points: [
       "my portfolio runs live physics in react three fiber, the same stack as flora",
       "at parrot (yc f25) i built onboarding for polly, flow design to production",

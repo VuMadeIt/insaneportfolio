@@ -26,7 +26,7 @@ export const clouted: Pitch = {
       "i signed up as a clipper. the tutorial's example pays $3,000 per 1m views. every live campaign pays $750 to $1,000.",
     evidence: [
       "campus drivers has 506 sample clips. none show their views or what they earned",
-      'makeclout.com says clippers "typically earn $1,000 to $5,000" a month. at $0.75 per 1k, $1,000 is 1.33m views',
+      'makeclout.com: "clippers typically earn $1,000-$5,000 per month." at $0.75 per 1k, $1,000 is 1.33m views',
       "your illenium case study: 30m views from about 1,000 clips. 30k views a clip is $22.50 on today's board",
     ],
     media: {

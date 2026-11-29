@@ -25,7 +25,7 @@ export const boardy: Pitch = {
     sentence: "i tapped owen's boardy link. the page never says owen sent me.",
     evidence: [
       "whatsapp.boardy.ai/owen, from his linkedin: a whatsapp qr page. owen's name is only in the prefilled text",
-      'your 2.0 launch, sep 23: "exclusively available on imessage"',
+      'andrew on 2.0 (eo, sep 28): imessage was "the whole point of the launch"',
       'boardy.ai/booking: "put your public link in your bio." people will tap it like i tapped owen\'s',
     ],
     media: {

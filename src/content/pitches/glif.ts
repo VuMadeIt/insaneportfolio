@@ -4,8 +4,8 @@ export const glif: Pitch = {
   slug: "glif",
   company: "Glif",
   url: "https://glif.app",
-  title: "how would i put glif on tiktok?",
-  goal: "your line: one prompt, every creative ai tool.",
+  title: "how would i get a new glif account from 50 free credits to a first ad?",
+  goal: 'your line: "you approve the plan before anything renders."',
   proof: {
     headline: "i build the app part, and i film.",
     points: [
@@ -22,43 +22,52 @@ export const glif: Pitch = {
     },
   },
   problem: {
-    sentence: "glif makes tiktok style ads. the tiktok on glif.app has 37 followers.",
+    sentence:
+      "i made a ugc hook test on a new account. glif said i had 22 credits left. the sidebar said 13.",
     evidence: [
-      'ugc studio: "product videos with real ai creators, shot like ugc". 176 creators to pick from',
-      "@heyglif on tiktok, linked in your footer: 37 followers, 2 likes",
-      'instagram calls glif "the ad agency in your pocket". 7,221 follow it there',
+      'ugc studio\'s button says "208 credits per take". new accounts start with 50',
+      'the 28 credit hook test only showed up after i asked for "a cheaper option"',
+      "about 9 of the 37 credits i used went to chat turns, and glif's own count left them out",
     ],
     media: {
-      src: "/media/for/glif-tiktok.webp",
-      alt: "The @heyglif TikTok profile with 37 followers and 2 likes",
-      width: 1000,
-      height: 200,
-      caption: "tiktok.com/@heyglif, nov 28",
+      src: "/media/for/glif-balance.webp",
+      alt: "Glif chat after a 5 second UGC hook test saying you have roughly 22 left, while the banner and sidebar show 13 credits remaining",
+      width: 1280,
+      height: 1097,
+      caption: "my new glif account, nov 29",
     },
   },
   plan: {
-    name: "post the ugc",
-    intro: "the best ad for ugc studio is a ugc studio ad people actually see.",
+    name: "start with what 50 buys",
+    intro:
+      "glif already plans before it renders. make the first plan one a new account can afford, and count every credit.",
     steps: [
       {
-        title: "1 ad a day on @heyglif",
-        text: "every day, one ugc studio ad for a real product, with the prompt in the caption.",
-        why: "the account shows the product working, every day, for free.",
+        title: "one balance",
+        text: "the agent quotes the same number as the sidebar, and each approve shows the chat cost next to the model cost.",
+        why: "right before the upgrade ask is the worst time to be off by 9.",
       },
       {
-        title: "remix this ad",
-        text: "each posted ad gets a glif link that opens the same plan, creator and style, ready for your product.",
-        why: "glif field already has one-click remix. ads should too.",
+        title: "the hook test first",
+        text: 'on a new account, ugc studio leads with the 5 second hook test, about 37 credits with chat, not 208 per take. the test ends on "make this 15s".',
+        why: "someone who hears their ad talk wants the long one. that's the upgrade.",
       },
       {
         title: "me vs your ai creator, 3 reels a week",
-        text: "i film an ad for a product myself, glif makes the same ad, and people guess which is real.",
+        text: "i film an ad for a product myself, glif makes the same one, and people guess which is real. on @heyglif too, which has 37 tiktok followers.",
         why: '"which one is ai?" is the comment section you want.',
       },
     ],
+    mockup: {
+      src: "/media/for/glif-free-mock.webp",
+      alt: "Lofi wireframe: today UGC Studio shows 208 credits per take to a 50 credit account and the chat miscounts the balance, next to a new account flow that leads with a 37 credit hook test, one balance, and a make this 15s upgrade",
+      width: 1440,
+      height: 900,
+      caption: "lofi mock: start with what 50 buys. tap to open full size.",
+    },
   },
   ask: {
-    goal: "a daily ad on @heyglif from week 1. remix links by week 6. 48 reels.",
+    goal: "one balance by week 2. the hook test first by week 6. 48 reels.",
     deadline: "summer 2027, 16 weeks, as your design engineer intern.",
     close: "give me 16 weeks. i'm gonna cook.",
   },

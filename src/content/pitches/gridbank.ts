@@ -28,6 +28,13 @@ export const gridbank: Pitch = {
       '"i wish there were more analytics" and the creator level "keeps saying coming soon" review, dec 20',
       '"really hard to track what content you\'ve upload[ed]" review, aug 26',
     ],
+    media: {
+      src: "/media/for/gridbank-creator.webp",
+      alt: "A GridBank creator page with 539 clips and no download counts",
+      width: 980,
+      height: 540,
+      caption: "a creator page on gridbank.io: 539 clips, no downloads shown",
+    },
   },
   plan: {
     name: "what sold",

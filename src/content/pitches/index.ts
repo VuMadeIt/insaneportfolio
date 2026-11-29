@@ -23,6 +23,7 @@ import { flique } from "./flique";
 import { rivet } from "./rivet";
 import { island } from "./island";
 import { twotwotwo } from "./twotwotwo";
+import { bambi } from "./bambi";
 import { inyo } from "./inyo";
 import { aristotle } from "./aristotle";
 import { datedrop } from "./datedrop";
@@ -128,6 +129,7 @@ export const pitches: Pitch[] = [
   botfood,
   island,
   twotwotwo,
+  bambi,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

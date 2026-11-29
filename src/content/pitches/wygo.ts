@@ -38,12 +38,12 @@ export const wygo: Pitch = {
   },
   plan: {
     name: "a home for going",
-    intro: "your host dashboard is great. members need a home too.",
+    intro: "keep the push to host. just show it after someone has been.",
     steps: [
       {
         title: "a home for going, in 2 weeks",
         text: "ask going or hosting at signup. members land on this week near you: all, tonight, weekend, plus a shuffle from shufflr, my 1st place design sprint project.",
-        why: "hosts keep their dashboard. new members stop landing on CA$0.",
+        why: 'after 2 events, a "host your own" card shows up there. the nudge lands when it makes sense.',
       },
       {
         title: "search the future first",

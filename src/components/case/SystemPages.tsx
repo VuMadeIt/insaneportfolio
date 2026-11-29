@@ -106,7 +106,7 @@ const RULES: [string, string][] = [
   ["Targets", "Nothing you tap in the staff app is under 48 px. Main buttons are 56."],
   ["Colour", "Ink is the main button. Burgundy means picked, now, or Add. Red only means an error."],
   ["One main action", "One ink button per screen. Back is a ghost button beside it."],
-  ["Shape", "What you tap is round. Fields and tiles are 12 px. On the site, what you read is square."],
+  ["Shape", "What you tap is round. Fields and tiles are 12 px. What you read is square, with an ink hairline."],
   ["Type", "Two faces, Zalando Sans Expanded and Hanken Grotesk. Staff buttons are in sentence case."],
   ["Language", "Vietnamese first, in the Northern register. Minutes are written out: +5 phút."],
   ["Motion", "Only transform and opacity, 150 to 450 ms. Reduce motion turns it all off."],
@@ -157,7 +157,7 @@ const GESTALT: { t: string; rule: string; here: string; art: ReactNode }[] = [
   {
     t: "Similarity",
     rule: "Things that look alike seem to work alike.",
-    here: "Everything you tap is round, so a square card never looks like a button on the site.",
+    here: "Everything you tap is round, so a square card never looks like a button.",
     art: (
       <span className="flex items-center gap-2">
         <span className="h-8 w-16 rounded-full bg-ink" />
@@ -304,7 +304,7 @@ export function Grid() {
         head={["Region", "Value"]}
         rows={[
           ["Staff page", "Up to 760 wide · 16 sides · 20 top · 40 bottom · gap 16"],
-          ["Form card", "16 padding · gap 16 · radius 16"],
+          ["Form card", "16 padding · gap 16 · square, ink hairline"],
           ["Timeline", "56 gutter · columns at least 120 · scrolls sideways past 4 techs"],
           ["Tab bar", "64 tall, under the thumb"],
           ["Sideways", "A 64 rail on the phone's bottom edge, so the day keeps its height"],
@@ -321,11 +321,8 @@ export function Radius() {
       <Rows
         head={["Corner", "Where"]}
         rows={[
-          ["0", "Site cards and reviews: things you read"],
-          ["8", "Timeline bookings"],
-          ["12", "Fields, service tiles, list cards, notices, days"],
-          ["16", "Confirm dialog, form cards"],
-          ["20", "Top of a sheet"],
+          ["0", "What you read: cards, bookings, notices, sheets, dialogs, reviews. Ink hairline."],
+          ["12", "Fields, service tiles, days"],
           ["Pill", "Buttons, chips, switches, the time pill"],
         ]}
       />

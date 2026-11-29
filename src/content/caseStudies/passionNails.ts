@@ -470,13 +470,13 @@ export const passionNails: CaseStudy = {
         shapes: [
           {
             shape: "square",
-            label: "Site cards and reviews",
-            note: "0 px and an ink hairline. On the site, what you read is square.",
+            label: "Cards, sheets and reviews",
+            note: "0 px and an ink hairline, on the site and in the staff app.",
           },
           { shape: "pill", label: "Buttons and chips", note: "Fully round. 56 px tall in the staff app." },
           {
             shape: "field",
-            label: "Fields, tiles and staff cards",
+            label: "Fields and tiles",
             note: "12 px, for things too tall to be pills.",
           },
         ],

@@ -37,14 +37,14 @@
     "full": true
   },
   "now-sheet": {
-    "top": "#8d8881",
-    "bottom": "#8d8881",
+    "top": "#8e8982",
+    "bottom": "#8e8982",
     "dark": true,
     "full": true
   },
   "now-sheet-en": {
-    "top": "#8d8881",
-    "bottom": "#8d8881",
+    "top": "#8e8982",
+    "bottom": "#8e8982",
     "dark": true,
     "full": true
   },
@@ -55,20 +55,20 @@
     "full": true
   },
   "now-add": {
-    "top": "#8d8881",
-    "bottom": "#8d8881",
+    "top": "#8e8982",
+    "bottom": "#8e8982",
     "dark": true,
     "full": true
   },
   "now-add-wheels": {
-    "top": "#8d8881",
-    "bottom": "#8d8881",
+    "top": "#8e8982",
+    "bottom": "#8e8982",
     "dark": true,
     "full": true
   },
   "now-sure": {
-    "top": "#7f7a74",
-    "bottom": "#7f7a74",
+    "top": "#7f7b74",
+    "bottom": "#7f7b74",
     "dark": true,
     "full": true
   },

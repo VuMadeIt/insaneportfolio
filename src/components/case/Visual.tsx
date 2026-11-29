@@ -418,7 +418,8 @@ export function Visual({ visual }: { visual: VisualData }) {
                     rel="noreferrer"
                     tabIndex={-1}
                     aria-hidden
-                    className="block overflow-hidden"
+                    // Inset, so the card's corners never cut into the screenshot's own edge.
+                    className="m-2 mb-0 block overflow-hidden rounded-[8px]"
                   >
                     <Image
                       src={l.image.src}

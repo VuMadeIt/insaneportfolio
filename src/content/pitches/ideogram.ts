@@ -24,7 +24,7 @@ export const ideogram: Pitch = {
   problem: {
     sentence: "i signed up and typed a poster. it cost 3 cents to make. ideogram asked for $10 first.",
     evidence: [
-      'your docs: "new accounts without a creator badge start with zero free credits, regardless of sign-in method."',
+      'your docs: accounts made before nov 26 keep 30 free credits a week. "new accounts without a creator badge start with zero"',
       "1 image quoted 3.00 credits, the default 4 quoted 12.00. the smallest pack is 1,000 credits for $10",
       "3 popups before my first image: $10 on landing, the 4.6 launch, then $10 again with a stock portrait",
     ],
@@ -43,7 +43,7 @@ export const ideogram: Pitch = {
       {
         title: "one poster on the house",
         text: "a new account's first prompt makes 1 image at 1K with a small watermark. at 3 credits, it costs you 3 cents.",
-        why: "the best demo of ideogram is the line they just typed.",
+        why: "you cut 30 a week on nov 26. 3 still show off the type.",
       },
       {
         title: "the ask shows their poster",

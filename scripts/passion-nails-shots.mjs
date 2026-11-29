@@ -80,6 +80,8 @@ const DAY =
   process.env.DAY ?? new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto" }).format(new Date());
 async function staff(base, { lang = "vi", size = UPRIGHT } = {}) {
   const page = await phone(size);
+  // Upright, Safari keeps the status bar's band too, so the app never slides under the clock.
+  if (size === UPRIGHT) await safari(page);
   await page.context().clock.setFixedTime(new Date(`${DAY}T10:20:00-05:00`));
   await page.goto(`${base}/staff/login`);
   await settle(page, 400);
@@ -474,7 +476,7 @@ if (STEPS.has("media")) {
       "-c:v",
       "libx264",
       "-crf",
-      "23",
+      "17",
       "-preset",
       "slow",
       "-movflags",
@@ -488,7 +490,7 @@ if (STEPS.has("media")) {
       "-vf",
       `scale=${wide ? 1704 : 786}:-2`,
       "-quality",
-      "84",
+      "90",
       `${OUT}/${name}.webp`,
     );
     if (!wide) measureFull(name, `${dir}/f0000.jpg`, name === "customer" ? 40 : 60);

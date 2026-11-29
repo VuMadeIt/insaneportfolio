@@ -38,6 +38,11 @@ const shot = (name: string, alt: string, label?: string) => {
   };
   return { ...one(name), ...english(name, one) };
 };
+/** The same as `shot`, without its English twin: the figure is about the Vietnamese itself. */
+const vi = (name: string, alt: string) => {
+  const { src, ...rest } = phone(name, alt);
+  return { image: src, ...rest };
+};
 /** A screen film with its controls, framed like its screens; `sideways` for the landscape one. */
 const film = (name: string, alt: string, sideways = false) => {
   const one = (n: string) => ({
@@ -55,13 +60,13 @@ export const passionNails: CaseStudy = {
   accent: "#87133e",
   accentSoft: "#f1dbe2",
   summary:
-    "Passion Nails is my mom's nail salon in East York, Toronto. I designed and built its booking site and a staff app in Vietnamese, and the salon has run on them every day since November 9.",
+    "Passion Nails is my mom's nail salon in East York, Toronto. I designed and built its booking site and a staff app in Vietnamese, and the salon runs on them every day.",
   claim:
     "I took my mom's salon off the phone with a booking site and a Vietnamese staff app the techs can run without her.",
   meta: {
     role: "Design engineer: research, design, design system, build, launch",
     team: "Me, with my mom June (the owner) and the techs Kim, Dina and Alex",
-    timeline: "November 2026, live since November 9",
+    timeline: "November 2026",
     scope: "Booking site, Vietnamese staff app, design system, texts and push",
     outcome: "Used daily; about 4 hours a week back for my mom",
   },
@@ -161,8 +166,12 @@ export const passionNails: CaseStudy = {
       ],
       visual: {
         kind: "media",
+        // Pinned to Vietnamese: the trap is the Vietnamese word, glossed in the caption.
         media: [
-          shot("night-hours", "The first build's opening hours: today's date with Closed already ticked"),
+          vi(
+            "night-hours",
+            "The first build's opening hours in Vietnamese: today's date with Closed already ticked",
+          ),
         ],
       },
       caption: "[[Đóng cửa|Closed]], ticked by default.",
@@ -277,9 +286,9 @@ export const passionNails: CaseStudy = {
       ],
       visual: {
         kind: "media",
-        media: [film("staff", "A tech adds a walk-in pedicure for a free technician, in Vietnamese")],
+        media: [film("staff", "A tech adds a walk-in pedicure for a free technician")],
       },
-      caption: "Adding a walk-in, in Vietnamese.",
+      caption: "Adding a walk-in.",
     },
     {
       id: "nav",

@@ -393,7 +393,7 @@ function Screen({ m, width, title }: { m: Shot; width: string; title?: string })
           ? "(min-width: 768px) 320px, 45vw"
           : "(min-width: 1400px) 1300px, 100vw"
       }
-      className={`block h-auto w-full ${m.frame ? "" : "rounded-[clamp(12px,2.4cqi,28px)]"}`}
+      className={`block h-auto w-full ${m.frame ? "" : "rounded-[clamp(8px,1.2cqi,12px)]"}`}
     />
   );
   return (

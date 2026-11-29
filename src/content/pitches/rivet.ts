@@ -32,7 +32,7 @@ export const rivet: Pitch = {
     media: {
       src: "/media/for/rivet-store.webp",
       alt: "Rivet App Store screenshots: Matches, handpicked by community, and 100% verified profiles",
-      width: 652,
+      width: 454,
       height: 480,
       caption: "rivet's app store screenshots, nov 29",
     },

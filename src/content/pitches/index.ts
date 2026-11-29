@@ -24,6 +24,7 @@ import { rivet } from "./rivet";
 import { inyo } from "./inyo";
 import { aristotle } from "./aristotle";
 import { datedrop } from "./datedrop";
+import { botfood } from "./botfood";
 import { cosmos } from "./cosmos";
 import { boardy } from "./boardy";
 import { flora } from "./flora";
@@ -122,6 +123,7 @@ export const pitches: Pitch[] = [
   inyo,
   aristotle,
   datedrop,
+  botfood,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

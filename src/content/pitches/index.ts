@@ -22,6 +22,7 @@ import { clockout } from "./clockout";
 import { flique } from "./flique";
 import { rivet } from "./rivet";
 import { island } from "./island";
+import { twotwotwo } from "./twotwotwo";
 import { inyo } from "./inyo";
 import { aristotle } from "./aristotle";
 import { datedrop } from "./datedrop";
@@ -126,6 +127,7 @@ export const pitches: Pitch[] = [
   datedrop,
   botfood,
   island,
+  twotwotwo,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

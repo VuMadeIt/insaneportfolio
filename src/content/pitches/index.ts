@@ -2,6 +2,7 @@ import { blossom } from "./blossom";
 import { brodie } from "./brodie";
 import { wellness } from "./wellness";
 import { corner } from "./corner";
+import { setlog } from "./setlog";
 import { stanley } from "./stanley";
 import { sideshift } from "./sideshift";
 import { bevyl } from "./bevyl";
@@ -108,6 +109,7 @@ export const pitches: Pitch[] = [
   flora,
   phia,
   cosmos,
+  setlog,
 ];
 
 export const pitchBySlug = (slug: string) => pitches.find((p) => p.slug === slug);

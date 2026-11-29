@@ -30,10 +30,10 @@ export const aristotle: Pitch = {
     ],
     media: {
       src: "/media/for/aristotle-onboard.webp",
-      alt: "Aristotle's onboarding: parent or student, a motivation question, an exam nerves question, and the create your account screen",
-      width: 1596,
+      alt: "Aristotle's onboarding: the first screen, parent or student, and the last screen, create your account",
+      width: 792,
       height: 844,
-      caption: "try it for free on a phone, nov 29. the last screen is the account wall",
+      caption: "first and last screens of try it for free, nov 29. 10 questions in between",
     },
   },
   plan: {

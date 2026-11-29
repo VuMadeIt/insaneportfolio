@@ -1,5 +1,6 @@
 "use client";
 
+import { Say } from "./Specimens";
 import { type ReactNode, useState } from "react";
 
 /**
@@ -92,10 +93,10 @@ export function Principles() {
           <p className="text-[14px]" style={{ color: ACCENT }}>
             Principle {String(i + 1).padStart(2, "0")}
           </p>
-          <h4 className="text-[24px] leading-8 uppercase" style={{ fontFamily: DISPLAY }}>
+          <h4 className="text-[20px] leading-7 font-bold tracking-tight" style={{ fontFamily: DISPLAY }}>
             {p.t}
           </h4>
-          <p className="text-[18px] leading-8">{p.lead}</p>
+          <p className="text-[16px] leading-6">{p.lead}</p>
           <ul className="grid gap-1">
             {p.means.map((m) => (
               <li key={m} className="flex gap-2" style={{ color: MUTED }}>
@@ -622,7 +623,7 @@ function Choice() {
         </span>
       </span>
       <span
-        className="ml-auto grid size-[26px] place-items-center rounded-full border-2 transition-colors duration-150"
+        className="ml-auto grid size-6 place-items-center rounded-full border-2 transition-colors duration-150"
         style={on ? { background: ACCENT, borderColor: ACCENT } : { borderColor: LINE }}
       >
         {on && (
@@ -644,10 +645,10 @@ function Choice() {
 
 function DayList() {
   const days = {
-    "Thứ 2": ["10:00am Linh Tran", "11:30am Maria Santos"],
-    "Thứ 3": ["9:30am Anna Le", "1:00pm Kim Ngo", "3:15pm Joy Park"],
+    Mon: ["10:00am Linh Tran", "11:30am Maria Santos"],
+    Tue: ["9:30am Anna Le", "1:00pm Kim Ngo", "3:15pm Joy Park"],
   };
-  const [d, setD] = useState<keyof typeof days>("Thứ 2");
+  const [d, setD] = useState<keyof typeof days>("Mon");
   return (
     <div className="grid w-full max-w-[260px] gap-2">
       <div className="flex gap-2">
@@ -660,7 +661,7 @@ function DayList() {
             className={`${pill} h-10 border-2 px-4 text-[14px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-95 ${EASE}`}
             style={d === x ? { background: INK, borderColor: INK, color: CREAM } : { borderColor: LINE }}
           >
-            {x}
+            <Say en={x} vi={x === "Mon" ? "Thứ 2" : "Thứ 3"} />
           </button>
         ))}
       </div>
@@ -727,14 +728,14 @@ export function Motion() {
               className={`${press} active:scale-[0.98]`}
               style={{ background: INK, color: CREAM }}
             >
-              Lưu
+              <Say en="Save" vi="Lưu" />
             </button>
             <button
               type="button"
               className={`${press} border-2 active:scale-95`}
               style={{ borderColor: LINE, background: CARD }}
             >
-              +5 phút
+              <Say en="+5 min" vi="+5 phút" />
             </button>
           </span>
         </Tile>
@@ -825,7 +826,7 @@ export function Motion() {
         </Muted>
         <dl className="mt-4">
           {[
-            ["Trigger", "Tapping Lưu on a walk-in"],
+            ["Trigger", "Tapping Save on a walk-in"],
             ["Rules", "Check the tech is free at that time"],
             ["Feedback", "If not, a confirm pops in: Back, or Yes, save"],
             ["Loops and modes", "Next time, who's free shows before you save"],

@@ -209,19 +209,19 @@ export const passionNails: CaseStudy = {
         label: "Language",
         options: [
           {
-            label: "Tiếng Việt",
-            note: "[[Khách đến muộn|Customer running late]], +5 [[phút|minutes]], and [[T2|Monday]] to [[CN|Sunday]] for the days.",
-            images: [
-              phone("now-day", "Today's appointments in Vietnamese"),
-              phone("now-sheet", "An appointment in Vietnamese with labelled minute buttons"),
-            ],
-          },
-          {
             label: "English",
-            note: "The same screens in English. Service names never change.",
+            note: "The staff app in English, its second language. Service names never change.",
             images: [
               phone("now-day-en", "Today's appointments in English"),
               phone("now-sheet-en", "An appointment in English with labelled minute buttons"),
+            ],
+          },
+          {
+            label: "Tiếng Việt",
+            note: "What the techs see by default: [[Khách đến muộn|Customer running late]], +5 [[phút|minutes]], and [[T2|Monday]] to [[CN|Sunday]] for the days.",
+            images: [
+              phone("now-day", "Today's appointments in Vietnamese"),
+              phone("now-sheet", "An appointment in Vietnamese with labelled minute buttons"),
             ],
           },
         ],

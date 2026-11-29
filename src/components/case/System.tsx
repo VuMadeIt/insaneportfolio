@@ -99,14 +99,31 @@ function CopyCode({ code }: { code: string }) {
   );
 }
 
-const H4 = ({ children, at }: { children: ReactNode; at?: (el: HTMLElement | null) => void }) => (
-  <h4 ref={at} className="mt-10 scroll-mt-24 text-[24px] leading-8 font-semibold first:mt-0">
-    {children}
-  </h4>
+/** A docs section the way Hack Canada's are: a 20 px bold title, an optional muted intro, 24 px down to the content. */
+const Section = ({
+  title,
+  intro,
+  at,
+  children,
+}: {
+  title: string;
+  intro?: ReactNode;
+  at?: (el: HTMLElement | null) => void;
+  children: ReactNode;
+}) => (
+  <section ref={at} className="scroll-mt-6 pt-12 first:pt-0">
+    <h3 className="text-[20px] leading-7 font-bold tracking-tight">{title}</h3>
+    {intro && (
+      <p className="max-w-prose pt-2 text-[16px] leading-6" style={{ color: MUTED }}>
+        {intro}
+      </p>
+    )}
+    <div className="pt-6">{children}</div>
+  </section>
 );
 
 const Bullets = ({ items }: { items: string[] }) => (
-  <ul className="mt-2 grid gap-1" style={{ color: MUTED }}>
+  <ul className="grid gap-1 pt-2 text-[14px] leading-6" style={{ color: MUTED }}>
     {items.map((m) => (
       <li key={m} className="flex gap-2">
         <span aria-hidden>-</span>
@@ -116,7 +133,56 @@ const Bullets = ({ items }: { items: string[] }) => (
   </ul>
 );
 
-/** One component's page, in the Hack Canada docs' order: example, usage, anatomy, practice. */
+/** Hack Canada's docs table: a hairline box with 16 px corners and a tinted header row. */
+function DocTable({ head, rows, mono = [] }: { head: string[]; rows: ReactNode[][]; mono?: number[] }) {
+  return (
+    <div className="overflow-x-auto rounded-[16px] border border-ink/15">
+      <table className="w-full text-left text-[14px] leading-6">
+        <thead className="bg-[#ece0cf]/60">
+          <tr>
+            {head.map((h, k) => (
+              <th key={k} className="px-4 py-2 text-[12px] leading-4 font-semibold" style={{ color: MUTED }}>
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i} className="border-t border-ink/10">
+              {r.map((cell, k) => (
+                <td
+                  key={k}
+                  className={`px-4 py-2 align-top ${mono.includes(k) ? "font-mono text-[12px] tabular-nums" : ""}`}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const Badge = ({ label, tone }: { label: string; tone: "do" | "dont" | "plain" | "accent" }) => {
+  const [fg, bg] = {
+    do: ["#14532d", "#e3f4ea"],
+    dont: ["#8a1c12", "#fdecea"],
+    plain: [MUTED, "#ece0cf"],
+    accent: [ACCENT, "#f1dcdc"],
+  }[tone];
+  return (
+    <span
+      className="inline-flex h-6 items-center rounded-full px-2 text-[12px] leading-4 font-semibold whitespace-nowrap"
+      style={{ color: fg, background: bg }}
+    >
+      {label}
+    </span>
+  );
+};
+
 /** Shrinks a specimen to the width it is given, so a phone shows all of it instead of clipping. */
 function Fit({ pad, children }: { pad: number; children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
@@ -161,121 +227,149 @@ function Fit({ pad, children }: { pad: number; children: ReactNode }) {
   );
 }
 
-function ComponentPage({ i }: { i: number }) {
+const SECTIONS = ["Usage", "Anatomy", "Best practices", "Examples", "Accessibility", "Related"];
+
+/** One component's page, in the Hack Canada docs' order: example, usage, anatomy, practice, states. */
+function ComponentPage({ i, go }: { i: number; go?: (id: string) => void }) {
   const c = COMPONENTS[i]!;
   const [view, setView] = useState(0);
   const refs = useRef<(HTMLElement | null)[]>([]);
-  const parts = ["Preview", "Usage", "Anatomy", "Best practices", "Accessibility"];
+  const related = COMPONENTS.map((x, k) => [x, k] as const)
+    .filter(([x, k]) => x.kind === c.kind && k !== i)
+    .slice(0, 3);
   return (
     <div className="grid gap-10 @5xl:grid-cols-[minmax(0,1fr)_160px]">
       <div className="min-w-0">
-        <div ref={(el) => void (refs.current[0] = el)} className="scroll-mt-24">
-          <Tabs tabs={["Preview", "Code"]} value={view} onChange={setView} />
-        </div>
-        <div className="mt-4 grid min-h-[232px] grid-cols-[minmax(0,1fr)] place-items-center overflow-hidden rounded-[16px] border border-ink/15 bg-[#fbf7f1] px-2 py-12 @xl:px-6">
-          {[0, 1].map((k) => (
-            <div
-              key={k}
-              inert={view !== k}
-              className={`${EASE} [grid-area:1/1] ${k === 1 ? "w-full max-w-[26em]" : "w-full"} ${
-                view === k
-                  ? "duration-300 ease-[var(--ease-out)]"
-                  : "pointer-events-none opacity-0 duration-100"
-              }`}
-            >
-              {k === 1 ? (
-                <CopyCode code={c.code} />
-              ) : (
-                <Fit pad={0}>
-                  <c.Spec on={false} />
-                </Fit>
-              )}
-            </div>
-          ))}
-        </div>
-
-        <H4 at={(el) => void (refs.current[1] = el)}>Usage</H4>
-        <div className="mt-4 grid gap-6 @xl:grid-cols-2">
-          {[
-            ["Use it for", c.use],
-            ["Skip it for", c.skip],
-          ].map(([t, items]) => (
-            <div key={t as string}>
-              <p className="font-semibold">{t}</p>
-              <Bullets items={items as string[]} />
-            </div>
-          ))}
-        </div>
-
-        <H4 at={(el) => void (refs.current[2] = el)}>Anatomy</H4>
-        <p className="mt-1" style={{ color: MUTED }}>
-          Measured from the live component at the staff app&apos;s 17 px root. Press G to show the 4 px grid.
-        </p>
-        <PnSpec key={i} label={`${c.name.toLowerCase()} · measured live`}>
-          <c.Spec on={false} />
-        </PnSpec>
-        <ol className="mt-4 grid">
-          {c.parts.map((p, k) => (
-            <li key={p} className="grid grid-cols-[32px_1fr] gap-4 border-t border-ink/10 py-2">
-              <span className="tabular-nums" style={{ color: MUTED }}>
-                {k + 1}
-              </span>
-              {p}
-            </li>
-          ))}
-        </ol>
-        <table className="mt-6 w-full text-left text-[16px]">
-          <thead>
-            <tr style={{ color: MUTED }}>
-              {["Property", "Value", "Token"].map((h) => (
-                <th key={h} className="pb-2 text-[14px] font-normal">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {c.rows.map(([k, v, t]) => (
-              <tr key={k} className="border-t border-ink/10">
-                <td className="py-2 pr-4" style={{ color: MUTED }}>
-                  {k}
-                </td>
-                <td className="py-2 pr-4 tabular-nums">{v}</td>
-                <td className="py-2 font-mono text-[14px]">{t}</td>
-              </tr>
+        <Tabs tabs={["Preview", "Code"]} value={view} onChange={setView} />
+        <div className="mt-6 overflow-hidden rounded-[16px] border border-ink/15">
+          <div className="grid min-h-[224px] grid-cols-[minmax(0,1fr)] place-items-center bg-[#fbf7f1] bg-[radial-gradient(circle,rgb(14_14_14/0.08)_1px,transparent_1px)] [background-size:16px_16px] px-4 py-10">
+            {[0, 1].map((k) => (
+              <div
+                key={k}
+                inert={view !== k}
+                className={`${EASE} [grid-area:1/1] ${k === 1 ? "w-full max-w-[28em]" : "w-full"} ${
+                  view === k
+                    ? "duration-300 ease-[var(--ease-out)]"
+                    : "pointer-events-none opacity-0 duration-100"
+                }`}
+              >
+                {k === 1 ? (
+                  <CopyCode code={c.code} />
+                ) : (
+                  <Fit pad={0}>
+                    <c.Spec />
+                  </Fit>
+                )}
+              </div>
             ))}
-          </tbody>
-        </table>
+          </div>
+        </div>
 
-        <H4 at={(el) => void (refs.current[3] = el)}>Best practices</H4>
-        <dl className="mt-4 grid gap-4 @xl:grid-cols-2">
-          {[
-            ["Do", c.doText, "#18794e", "#e3f1e8"],
-            ["Don't", c.dontText, "#b42318", "#fbe4e2"],
-          ].map(([k, v, fg, bg]) => (
-            <div key={k} className="rounded-[16px] border border-ink/15 bg-[#fbf7f1] p-4">
-              <dt>
-                <span
-                  className="rounded-full px-2 text-[14px] font-semibold"
-                  style={{ color: fg, background: bg }}
+        <Section title="Usage" at={(el) => void (refs.current[0] = el)}>
+          <div className="grid gap-6 @xl:grid-cols-2">
+            {[
+              ["Use it for", c.use],
+              ["Skip it for", c.skip],
+            ].map(([t, items]) => (
+              <div key={t as string}>
+                <p className="text-[16px] leading-6 font-bold">{t}</p>
+                <Bullets items={items as string[]} />
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section
+          title="Anatomy"
+          intro="Measured from the live component at the staff app's 17 px root. Press G to show the 4 px grid."
+          at={(el) => void (refs.current[1] = el)}
+        >
+          <PnSpec key={i} label={`${c.name.toLowerCase()} · measured live`}>
+            <c.Spec state={c.states?.[0]?.[1]} />
+          </PnSpec>
+          <div className="grid gap-4 pt-4">
+            <DocTable head={["#", "Part"]} rows={c.parts.map((p, k) => [String(k + 1), p])} mono={[0]} />
+            <DocTable head={["Property", "Value", "Token"]} rows={c.rows.map((r) => [...r])} mono={[1, 2]} />
+          </div>
+        </Section>
+
+        <Section title="Best practices" at={(el) => void (refs.current[2] = el)}>
+          <DocTable
+            head={["", "Guideline"]}
+            rows={[
+              [<Badge key="d" label="Do" tone="do" />, c.doText],
+              [<Badge key="n" label="Don't" tone="dont" />, c.dontText],
+            ]}
+          />
+        </Section>
+
+        {c.states && (
+          <Section
+            title="Examples"
+            intro="Every state the app shows, pinned so you can compare them."
+            at={(el) => void (refs.current[3] = el)}
+          >
+            <div className="grid gap-px overflow-hidden rounded-[16px] border border-ink/15 bg-ink/15 @xl:grid-cols-2">
+              {c.states.map(([label, st]) => (
+                <div
+                  key={st}
+                  className="relative grid min-h-[128px] place-items-center bg-[#fbf7f1] px-4 pt-10 pb-6"
                 >
-                  {k}
-                </span>
-              </dt>
-              <dd className="mt-2">{v}</dd>
+                  <span className="absolute top-2 left-4 text-[12px] leading-4" style={{ color: MUTED }}>
+                    {label}
+                  </span>
+                  {/* Each example is pinned to its label, so it's shown, not played with. */}
+                  <Fit pad={0}>
+                    <span inert>
+                      <c.Spec state={st} />
+                    </span>
+                  </Fit>
+                </div>
+              ))}
+              {c.states.length % 2 === 1 && <div aria-hidden className="hidden bg-[#fbf7f1] @xl:block" />}
             </div>
-          ))}
-        </dl>
+          </Section>
+        )}
 
-        <H4 at={(el) => void (refs.current[4] = el)}>Accessibility</H4>
-        <p className="mt-2" style={{ color: MUTED }}>
-          {c.a11y}
-        </p>
+        <Section title="Accessibility" at={(el) => void (refs.current[4] = el)}>
+          <p className="text-[16px] leading-6" style={{ color: MUTED }}>
+            {c.a11y}
+          </p>
+        </Section>
+
+        {related.length > 0 && (
+          <Section title="Related" at={(el) => void (refs.current[5] = el)}>
+            <div className="grid gap-4 @xl:grid-cols-3">
+              {related.map(([x, k]) => (
+                <button
+                  key={x.name}
+                  type="button"
+                  onClick={() => go?.(`c${k}`)}
+                  className="group grid overflow-hidden rounded-[16px] border border-ink/15 text-left transition-colors duration-200 hover:border-ink/40"
+                >
+                  <span
+                    className="pointer-events-none grid h-24 place-items-center overflow-hidden bg-[#fbf7f1] px-2"
+                    inert
+                  >
+                    <span className="origin-center scale-[0.6]">
+                      <x.Spec state={x.states?.[0]?.[1]} />
+                    </span>
+                  </span>
+                  <span className="border-t border-ink/15 px-4 py-2 text-[14px] leading-6 font-semibold">
+                    {x.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </Section>
+        )}
       </div>
       <nav aria-label="On this page" className="sticky top-4 hidden self-start @5xl:block">
-        <p className="text-[14px] font-semibold">On this page</p>
-        <ul className="mt-2 grid gap-2 text-[14px]" style={{ color: MUTED }}>
-          {parts.map((t, k) => (
+        <p className="text-[12px] leading-4 font-semibold" style={{ color: MUTED }}>
+          On this page
+        </p>
+        <ul className="mt-2 grid gap-1 text-[14px] leading-6" style={{ color: MUTED }}>
+          {SECTIONS.map((t, k) => (
             <li key={t}>
               <button
                 type="button"
@@ -508,24 +602,27 @@ function Docs({
 
   const body: Record<string, ReactNode> = {
     overview: (
-      <div className="grid gap-16">
+      <div className="grid gap-12 @xl:gap-16">
         <div className="grid justify-items-center gap-2 pt-4 text-center">
           <button
             type="button"
             onClick={() => go("themes")}
-            className="inline-flex min-h-8 items-center gap-2 rounded-full border border-ink/15 px-4 text-[14px] transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="hidden min-h-8 items-center gap-2 rounded-full border border-ink/15 px-4 text-[14px] transition-colors @xl:inline-flex duration-200 hover:border-ink/40 hover:text-ink"
             style={{ color: MUTED }}
           >
             New: the site and the staff app, row by row
             <Arrow />
           </button>
           <h3
-            className="pt-2 text-[32px] leading-10 uppercase @xl:text-[48px] @xl:leading-[56px]"
+            className="pt-2 text-[32px] leading-10 font-bold tracking-tight @xl:text-[56px] @xl:leading-[64px]"
             style={{ fontFamily: FACE.display }}
           >
             Passion Nails&rsquo; library
           </h3>
-          <p className="max-w-[30em] text-[18px] leading-8" style={{ color: MUTED }}>
+          <p
+            className="max-w-[30em] text-[16px] leading-6 @xl:text-[18px] @xl:leading-7"
+            style={{ color: MUTED }}
+          >
             {COMPONENTS.length} components, tokens and motion, shared by the booking site and the staff app.
           </p>
           <div className="flex flex-wrap justify-center gap-2 pt-4">
@@ -560,22 +657,23 @@ function Docs({
           </div>
           <ul className="grid gap-x-4 gap-y-6 @xl:grid-cols-2">
             {COMPONENTS.map((c, i) => (
-              <li key={c.name}>
+              <li key={c.name} className="group relative grid gap-2">
+                {/* The card's button sits over the specimen, since buttons can't hold the specimen's own. */}
                 <button
                   type="button"
                   onClick={() => go(`c${i}`)}
-                  className="group grid w-full gap-2 text-left"
-                >
-                  <span className="grid h-[192px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
-                    <span className="scale-[0.6] @xl:scale-[0.7]">
-                      <c.Spec on={false} />
-                    </span>
+                  aria-label={c.name}
+                  className="absolute inset-0 z-[1] rounded-[16px]"
+                />
+                <span className="grid h-[160px] place-items-center overflow-hidden rounded-[16px] bg-[#ece0cf]/60 transition-colors duration-200 group-hover:bg-[#ece0cf]">
+                  <span className="pointer-events-none scale-[0.7] @xl:scale-[0.85]" inert>
+                    <c.Spec state={c.states?.[0]?.[1]} />
                   </span>
-                  <span className="flex justify-between gap-4 text-[14px]">
-                    <span className="font-semibold group-hover:underline">{c.name}</span>
-                    <span style={{ color: MUTED }}>{c.usedIn}</span>
-                  </span>
-                </button>
+                </span>
+                <span className="flex justify-between gap-4 text-[14px]">
+                  <span className="font-semibold group-hover:underline">{c.name}</span>
+                  <span style={{ color: MUTED }}>{c.usedIn}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -649,7 +747,7 @@ function Docs({
               ["Fields, tiles, cards", "12"],
               ["Dialogs", "16"],
               ["Sheet top", "20"],
-              ["Buttons, chips", "999"],
+              ["Buttons, chips", "Pill"],
             ]}
           />
           <Table
@@ -838,7 +936,7 @@ function Docs({
       </div>
     ),
   };
-  COMPONENTS.forEach((_, i) => (body[`c${i}`] = <ComponentPage i={i} />));
+  COMPONENTS.forEach((_, i) => (body[`c${i}`] = <ComponentPage i={i} go={go} />));
 
   const navItem = (p: Page) => {
     const on = p.id === current.id;
@@ -848,8 +946,8 @@ function Docs({
           type="button"
           aria-current={on ? "page" : undefined}
           onClick={() => go(p.id)}
-          className={`flex min-h-10 w-full items-center rounded-[8px] px-2 text-left text-[16px] transition-colors duration-200 ${
-            on ? "bg-[#ebe0d2] font-semibold" : "hover:bg-[#ebe0d2]/60"
+          className={`flex min-h-8 w-full items-center rounded-[8px] px-2 text-left text-[14px] leading-6 transition-colors duration-200 ${
+            on ? "bg-[#ebe0d2] font-semibold" : "text-[#5c5148] hover:bg-[#ebe0d2]/60 hover:text-ink"
           }`}
         >
           {p.title}
@@ -871,7 +969,7 @@ function Docs({
         type="button"
         onClick={onSize}
         aria-label={big ? "Close the expanded design system" : "Expand the design system"}
-        className="absolute top-4 right-4 z-10 hidden min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-[#fbf7f1] px-4 text-[14px] transition-colors duration-200 hover:border-ink/40 md:flex"
+        className={`absolute top-4 right-4 z-10 min-h-10 items-center gap-2 rounded-full border border-ink/15 bg-[#fbf7f1] px-4 text-[14px] transition-colors duration-200 hover:border-ink/40 ${big ? "flex" : "hidden md:flex"}`}
       >
         <svg
           aria-hidden
@@ -908,7 +1006,7 @@ function Docs({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search pages"
-              className="h-10 w-full rounded-full border-2 border-[#8c7b68] bg-[#fbf7f1] pr-4 pl-10 text-[16px] placeholder:text-[#5c5148]"
+              className="h-10 w-full rounded-[8px] border border-ink/15 bg-[#fbf7f1] pr-4 pl-10 text-[14px] placeholder:text-[#5c5148]"
             />
           </label>
           {groups.map((g) => {
@@ -916,7 +1014,7 @@ function Docs({
             return (
               list.length > 0 && (
                 <div key={g} className="mb-4 last:mb-0">
-                  <p className="px-2 pb-1 text-[14px]" style={{ color: MUTED }}>
+                  <p className="px-2 pb-1 text-[12px] leading-4 font-semibold" style={{ color: MUTED }}>
                     {g}
                   </p>
                   <ul>{list.map(navItem)}</ul>
@@ -935,12 +1033,12 @@ function Docs({
           ref={main}
           className={`min-w-0 px-4 pt-6 pb-8 @xl:px-8 @3xl:pt-10 ${big ? "overflow-y-auto overscroll-contain" : ""}`}
         >
-          <label className="mb-6 block md:mr-32 @3xl:hidden">
+          <label className={`mb-6 block @3xl:hidden ${big ? "mr-28" : "md:mr-32"}`}>
             <span className="sr-only">Page</span>
             <select
               value={current.id}
               onChange={(e) => go(e.target.value)}
-              className="h-12 w-full rounded-full border-2 border-[#8c7b68] bg-[#fbf7f1] px-4 text-[16px]"
+              className="h-10 w-full rounded-[8px] border border-ink/15 bg-[#fbf7f1] px-2 text-[14px]"
             >
               {groups.map((g) => (
                 <optgroup key={g} label={g}>
@@ -965,26 +1063,24 @@ function Docs({
               <div ref={top} className="scroll-mt-24">
                 {p.id !== "overview" && (
                   <>
-                    <p className="flex flex-wrap gap-2 text-[14px]">
-                      <span className="rounded-full bg-[#87133e]/10 px-2" style={{ color: ACCENT }}>
-                        {p.group}
-                      </span>
-                      <span className="rounded-full bg-ink/5 px-2" style={{ color: MUTED }}>
-                        {p.group === "Components" ? "Staff app" : "Both apps"}
-                      </span>
+                    <p className="flex flex-wrap gap-2">
+                      <Badge label={p.group} tone="accent" />
+                      <Badge label={p.group === "Components" ? "Staff app" : "Both apps"} tone="plain" />
                     </p>
                     <h3
-                      className="mt-2 pr-32 text-[24px] leading-8 uppercase @xl:text-[32px] @xl:leading-10"
+                      className="pt-4 pr-32 text-[32px] leading-10 font-bold tracking-tight @xl:text-[40px] @xl:leading-12"
                       style={{ fontFamily: FACE.display }}
                     >
                       {p.title}
                     </h3>
-                    <p className="mt-2 max-w-[36em] text-[16px]" style={{ color: MUTED }}>
+                    <p className="max-w-[36em] pt-2 text-[18px] leading-7" style={{ color: MUTED }}>
                       {p.lede}
                     </p>
                     {p.usedIn && (
-                      <dl className="mt-2 flex items-center gap-2 text-[14px]">
-                        <dt style={{ color: MUTED }}>Used in</dt>
+                      <dl className="flex flex-wrap items-center gap-2 pt-4 text-[14px] leading-6">
+                        <dt className="font-mono text-[12px]" style={{ color: MUTED }}>
+                          Used in
+                        </dt>
                         <dd>{p.usedIn}</dd>
                       </dl>
                     )}
@@ -1033,8 +1129,19 @@ export function System({ v }: { v: Of }) {
   }, [big]);
   return (
     <>
-      <div className="md:[zoom:0.8]">
+      {/* Like a shot of a live site in a portfolio: the window's top, cut at one screen with a fade, and
+          the whole thing a tap away in Expand. Inline it never scrolls on its own. */}
+      <div className="relative max-h-[640px] overflow-hidden rounded-[16px] md:max-h-[720px] md:[zoom:0.8]">
         <Docs v={v} at={at} setAt={setAt} big={false} live={!big} onSize={() => setBig(true)} />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex h-40 items-end justify-center bg-gradient-to-b from-transparent to-[#f4ebdf] pb-8">
+          <button
+            type="button"
+            onClick={() => setBig(true)}
+            className="pointer-events-auto inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 text-[16px] font-semibold text-[#f4ebdf] shadow-[0_8px_24px_-8px_rgb(14_14_14/0.5)] transition-transform duration-100 active:scale-[0.98]"
+          >
+            Open the full docs <Arrow />
+          </button>
+        </div>
       </div>
       <dialog
         data-lenis-prevent

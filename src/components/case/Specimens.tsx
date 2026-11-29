@@ -1,10 +1,13 @@
-import type { ReactNode } from "react";
-import { HLine, Pad, Tag, VLine } from "./Redlines";
+"use client";
+
+import { type ReactNode, useState } from "react";
+import { useScreenLang } from "./screenLang";
 
 /**
- * The staff app's components at true size (its 17 px root), each drawn plain or measured. Every
- * value is the salon's own, read from its styles, and every one is a multiple of 4 (1 px is for
- * hairlines only, 2 px for the edges of what you tap).
+ * The staff app's components at true size (its 17 px root), live: tap them and they change the way
+ * they do in the app. Every value is the salon's own, read from its styles, and every one is a
+ * multiple of 4 (1 px is for hairlines only, 2 px for the edges of what you tap). `state` pins one
+ * state for the Examples grid; without it the specimen is interactive.
  */
 const TEXT = "'PN Text', Arial, sans-serif";
 const C = {
@@ -20,630 +23,591 @@ const C = {
   june: "#e8456b",
   kim: "#2f6fd6",
 };
-const below = (px = 10) => `calc(100% + ${px}px)`;
-const ROUND = "999px";
 const font = (w: number, px = 17, lh = 1.15) => `${w} ${px}px/${lh} ${TEXT}`;
+const PRESS =
+  "transition-[transform,background-color,border-color,color] duration-200 ease-out active:scale-[0.98] motion-reduce:transition-none";
+type P = { on?: boolean; state?: string };
 
-function M({
-  on,
-  children,
-  over,
-  block,
+/** English for the case study, Vietnamese when the page's language tabs say so, like the app. */
+export function useT() {
+  const vi = useScreenLang() === "vi";
+  return (en: string, v: string) => (vi ? v : en);
+}
+
+/** A line of staff-app copy in the page's screen language. */
+export function Say({ en, vi }: { en: string; vi: string }) {
+  return <>{useT()(en, vi)}</>;
+}
+
+const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
+  <svg
+    aria-hidden
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path d={d} strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+export function ButtonSpec({ state }: P) {
+  const t = useT();
+  const [saved, setSaved] = useState(false);
+  const ghost = state === "ghost";
+  const off = state === "disabled";
+  return (
+    <button
+      type="button"
+      disabled={off}
+      onClick={() => {
+        setSaved(true);
+        setTimeout(() => setSaved(false), 1200);
+      }}
+      className={`inline-flex items-center whitespace-nowrap rounded-full ${PRESS} disabled:opacity-35`}
+      style={{
+        height: 56,
+        padding: "0 28px",
+        background: ghost ? "transparent" : C.ink,
+        color: ghost ? C.ink : C.cream,
+        boxShadow: ghost ? `inset 0 0 0 1px ${C.ink}` : undefined,
+        font: font(600),
+      }}
+    >
+      {ghost ? t("Back", "Quay lại") : saved ? t("Saved", "Đã lưu") : t("Yes, save", "Có, lưu")}
+    </button>
+  );
+}
+
+function Chip({
+  name,
+  dot,
+  picked,
+  onClick,
+  off,
 }: {
-  on: boolean;
-  children: ReactNode;
-  over: ReactNode;
-  block?: boolean;
+  name: string;
+  dot: string;
+  picked: boolean;
+  onClick?: () => void;
+  off?: boolean;
 }) {
   return (
-    <span data-m className={`relative ${block ? "inline-block" : "inline-flex"}`}>
-      {children}
-      {on && over}
+    <button
+      type="button"
+      aria-pressed={picked}
+      disabled={off}
+      onClick={onClick}
+      className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full ${PRESS} disabled:line-through disabled:opacity-35`}
+      style={{
+        height: 52,
+        padding: "0 16px",
+        border: `2px solid ${picked ? C.accent : C.line}`,
+        background: picked ? C.accent : C.card,
+        color: picked ? C.cream : C.ink,
+        font: font(600, 17, 1),
+      }}
+    >
+      <span
+        className="size-2 rounded-full"
+        style={{ background: picked ? C.cream : dot, boxShadow: picked ? `0 0 0 2px ${dot}` : undefined }}
+      />
+      {name}
+    </button>
+  );
+}
+
+export function ChipSpec({ state }: P) {
+  const [on, setOn] = useState(false);
+  if (state) return <Chip name="June" dot={C.june} picked={state === "picked"} off={state === "disabled"} />;
+  return <Chip name="June" dot={C.june} picked={on} onClick={() => setOn((v) => !v)} />;
+}
+
+export function SegmentedSpec({ state }: P) {
+  const t = useT();
+  const [at, setAt] = useState(state === "list" ? 0 : 1);
+  const items = [
+    [t("List", "Danh sách"), "M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"],
+    [t("By staff", "Theo thợ"), "M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"],
+  ];
+  return (
+    <span
+      role="radiogroup"
+      aria-label={t("View", "Xem")}
+      className="inline-flex rounded-full p-1"
+      style={{ background: C.alt, font: font(600, 17, 1) }}
+    >
+      {items.map(([label, d], i) => (
+        <button
+          key={d}
+          type="button"
+          role="radio"
+          aria-checked={at === i}
+          onClick={() => setAt(i)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") setAt((v) => 1 - v);
+          }}
+          className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full ${PRESS}`}
+          style={{
+            height: 48,
+            padding: "0 16px",
+            color: at === i ? C.ink : C.muted,
+            background: at === i ? C.card : "transparent",
+            boxShadow: at === i ? "0 1px 4px rgb(0 0 0 / 0.1)" : undefined,
+          }}
+        >
+          <Icon d={d!} />
+          {label}
+        </button>
+      ))}
     </span>
   );
 }
 
-const sides = (px: number, r: string) => (
-  <>
-    <Pad style={{ left: 0, top: 0, bottom: 0, width: px, borderRadius: `${r} 0 0 ${r}` }} />
-    <Pad style={{ right: 0, top: 0, bottom: 0, width: px, borderRadius: `0 ${r} ${r} 0` }} />
-    <HLine style={{ left: 0, width: px, top: below() }} label={`${px}`} below />
-    <HLine style={{ right: 0, width: px, top: below() }} label={`${px}`} below />
-  </>
-);
-const height = (px: number) => <VLine style={{ left: below(), top: 0, height: "100%" }} label={`${px}`} />;
-
-export function ButtonSpec({ on }: { on: boolean }) {
+export function TimeChipSpec({ state }: P) {
+  const [at, setAt] = useState(state === "free" ? -1 : 0);
   return (
-    <M
-      on={on}
-      over={
-        <>
-          {sides(28, ROUND)}
-          {height(56)}
-          <Tag style={{ left: 0, bottom: below(6) }} label="Radius 999" />
-          <Tag
-            style={{ left: "50%", top: below(40), transform: "translateX(-50%)" }}
-            label="Hanken 17 · 600"
-          />
-        </>
-      }
-    >
-      <span
-        className="inline-flex items-center whitespace-nowrap rounded-full"
-        style={{ height: 56, padding: "0 28px", background: C.ink, color: C.cream, font: font(600) }}
-      >
-        Có, lưu
-      </span>
-    </M>
-  );
-}
-
-export function ChipSpec({ on }: { on: boolean }) {
-  return (
-    <M
-      on={on}
-      over={
-        <>
-          {sides(16, ROUND)}
-          <HLine style={{ left: 26, width: 8, top: -10 }} label="8" />
-          {height(52)}
-          <Tag
-            style={{ left: below(40), top: "50%", transform: "translateY(-50%)" }}
-            label="Stroke 2 · Line"
-          />
-        </>
-      }
-    >
-      <span
-        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full"
-        style={{
-          height: 52,
-          padding: "0 16px",
-          border: `2px solid ${C.line}`,
-          background: C.card,
-          font: font(600, 17, 1),
-        }}
-      >
-        <span className="size-2 rounded-full" style={{ background: C.june }} />
-        June
-      </span>
-    </M>
-  );
-}
-
-export function SegmentedSpec({ on }: { on: boolean }) {
-  const item = "inline-flex items-center gap-2 whitespace-nowrap rounded-full";
-  const icon = (d: string) => (
-    <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d={d} strokeLinecap="round" />
-    </svg>
-  );
-  return (
-    <M
-      on={on}
-      over={
-        <>
-          <Pad style={{ left: 0, right: 0, top: 0, height: 4, borderRadius: "999px 999px 0 0" }} />
-          <Pad style={{ left: 0, right: 0, bottom: 0, height: 4, borderRadius: "0 0 999px 999px" }} />
-          <VLine style={{ left: below(), top: 0, height: "100%" }} label="56" />
-          <VLine style={{ left: -12, top: 0, height: 4 }} label="4" left />
-          <HLine style={{ left: 4, width: 16, top: below() }} label="16" below />
-          <Tag style={{ right: 0, bottom: below(6) }} label="Item 48 · Radius 999" />
-        </>
-      }
-    >
-      <span className="inline-flex rounded-full p-1" style={{ background: C.alt, font: font(600, 17, 1) }}>
-        <span className={item} style={{ height: 48, padding: "0 16px", color: C.muted }}>
-          {icon("M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01")}
-          Danh sách
-        </span>
-        <span
-          className={item}
+    <span className="inline-flex gap-2" style={{ font: font(600, 17, 1) }}>
+      {["10:30", "10:45", "11:00"].map((time, i) => (
+        <button
+          key={time}
+          type="button"
+          aria-pressed={at === i}
+          disabled={state === "taken" && i === 2}
+          onClick={() => setAt(i)}
+          className={`inline-flex items-center justify-center rounded-full tabular-nums ${PRESS} disabled:line-through disabled:opacity-35`}
           style={{
-            height: 48,
-            padding: "0 16px",
-            background: C.card,
-            boxShadow: "0 1px 4px rgb(0 0 0 / 0.1)",
+            width: 88,
+            height: 52,
+            border: `2px solid ${at === i ? C.accent : C.line}`,
+            background: at === i ? C.accent : C.card,
+            color: at === i ? C.cream : C.ink,
           }}
         >
-          {icon("M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z")}
-          Theo thợ
-        </span>
-      </span>
-    </M>
+          {time}
+        </button>
+      ))}
+    </span>
   );
 }
 
-export function TimeChipSpec({ on }: { on: boolean }) {
-  const chip = "inline-flex items-center justify-center rounded-full tabular-nums";
-  return (
-    <M
-      on={on}
-      over={
-        <>
-          <HLine style={{ left: 0, width: 88, top: below() }} label="88" below />
-          <HLine style={{ left: 88, width: 8, top: -10 }} label="8" />
-          {height(52)}
-        </>
-      }
-    >
-      <span className="inline-flex gap-2" style={{ font: font(600, 17, 1) }}>
-        <span className={chip} style={{ width: 88, height: 52, background: C.accent, color: C.cream }}>
-          10:30
-        </span>
-        {["10:45", "11:00"].map((t) => (
-          <span
-            key={t}
-            className={chip}
-            style={{ width: 88, height: 52, border: `2px solid ${C.line}`, background: C.card }}
-          >
-            {t}
-          </span>
-        ))}
-      </span>
-    </M>
-  );
-}
-
-export function DaySpec({ on }: { on: boolean }) {
-  const days: [string, number][] = [
-    ["T2", 16],
-    ["T3", 17],
-    ["T4", 18],
+export function DaySpec({ state }: P) {
+  const t = useT();
+  const [at, setAt] = useState(state === "past" ? 2 : 1);
+  const days: [string, string, number][] = [
+    ["Mon", "T2", 16],
+    ["Tue", "T3", 17],
+    ["Wed", "T4", 18],
   ];
   return (
-    <M
-      on={on}
-      over={
-        <>
-          <Pad style={{ left: 64, width: 60, top: 0, height: 8, borderRadius: "12px 12px 0 0" }} />
-          <VLine style={{ left: -12, top: 0, height: 8 }} label="8" left />
-          <HLine style={{ left: 64, width: 60, top: below() }} label="60" below />
-          <HLine style={{ left: 60, width: 4, top: -10 }} label="4" />
-          <Tag style={{ left: below(12), top: "50%", transform: "translateY(-50%)" }} label="Radius 12" />
-        </>
-      }
-    >
-      <span className="inline-flex gap-1">
-        {days.map(([dow, n], i) => (
-          <span
-            key={n}
-            className="grid w-[60px] justify-items-center gap-1 rounded-[12px] py-2"
-            style={i === 1 ? { background: C.ink, color: "#fff" } : { color: C.ink }}
-          >
-            <span style={{ font: font(400, 14, 16 / 14), color: i === 1 ? "#ddd" : C.muted }}>{dow}</span>
-            <b style={{ font: font(700, 20, 24 / 20) }}>{n}</b>
+    <span className="inline-flex gap-1">
+      {days.map(([en, vi, n], i) => (
+        <button
+          key={n}
+          type="button"
+          aria-pressed={at === i}
+          onClick={() => setAt(i)}
+          className={`grid w-[60px] justify-items-center gap-1 rounded-[12px] py-2 ${PRESS}`}
+          style={{
+            background: at === i ? C.ink : "transparent",
+            color: at === i ? "#fff" : C.ink,
+            opacity: state === "past" && i === 0 ? 0.45 : 1,
+          }}
+        >
+          <span style={{ font: font(400, 14, 16 / 14), color: at === i ? "#ddd" : C.muted }}>
+            {t(en, vi)}
           </span>
-        ))}
-      </span>
-    </M>
+          <b style={{ font: font(700, 20, 24 / 20) }}>{n}</b>
+        </button>
+      ))}
+    </span>
   );
 }
 
-export function ServiceSpec({ on }: { on: boolean }) {
-  const tile = "flex w-[176px] items-center justify-between gap-2 rounded-[12px]";
+export function ServiceSpec({ state }: P) {
+  const t = useT();
+  const [on, setOn] = useState([state !== "none", state === "both"]);
+  const tiles: [string, string][] = [
+    ["Pedicure", t("45 min", "45 phút")],
+    ["Shellac", t("30 min", "30 phút")],
+  ];
   return (
-    <M
-      on={on}
-      over={
-        <>
-          <Pad style={{ left: 0, top: 0, bottom: 0, width: 12, borderRadius: "12px 0 0 12px" }} />
-          <HLine style={{ left: 0, width: 12, top: below() }} label="12" below />
-          <HLine style={{ left: 176, width: 8, top: -10 }} label="8" />
-          <VLine style={{ left: below(), top: 0, height: "100%" }} label="56" />
-          <Tag style={{ left: 0, bottom: below(6) }} label="Radius 12 · Stroke 2" />
-        </>
-      }
-    >
-      <span className="inline-flex gap-2" style={{ font: font(500, 17, 1.2) }}>
-        <span
-          className={tile}
-          style={{ minHeight: 56, padding: "8px 12px", border: `2px solid ${C.accent}`, background: C.soft }}
+    <span className="inline-flex gap-2" style={{ font: font(500, 17, 1.2) }}>
+      {tiles.map(([name, min], i) => (
+        <button
+          key={name}
+          type="button"
+          aria-pressed={on[i]}
+          onClick={() => setOn((v) => v.map((x, k) => (k === i ? !x : x)))}
+          className={`flex w-[176px] items-center justify-between gap-2 rounded-[12px] text-left ${PRESS}`}
+          style={{
+            minHeight: 56,
+            padding: "8px 12px",
+            border: `2px solid ${on[i] ? C.accent : C.line}`,
+            background: on[i] ? C.soft : C.card,
+          }}
         >
-          Pedicure <span style={{ color: C.muted }}>45 phút</span>
-        </span>
-        <span
-          className={tile}
-          style={{ minHeight: 56, padding: "8px 12px", border: `2px solid ${C.line}`, background: C.card }}
-        >
-          Shellac <span style={{ color: C.muted }}>30 phút</span>
-        </span>
-      </span>
-    </M>
+          {name} <span style={{ color: C.muted }}>{min}</span>
+        </button>
+      ))}
+    </span>
   );
 }
 
-export function FieldSpec({ on }: { on: boolean }) {
+export function FieldSpec({ state }: P) {
+  const t = useT();
+  const [v, setV] = useState(state === "filled" || state === "error" ? "Linh" : "");
+  const bad = state === "error";
   return (
-    <M
-      on={on}
-      over={
-        <>
-          <Pad style={{ left: 0, top: 0, bottom: 0, width: 16, borderRadius: "12px 0 0 12px" }} />
-          <HLine style={{ left: 0, width: 16, top: below() }} label="16" below />
-          {height(52)}
-          <Tag style={{ left: 0, bottom: below(6) }} label="Radius 12" />
-          <Tag style={{ right: 0, top: below(10) }} label="Stroke 2 · Field" />
-        </>
-      }
-    >
-      <span
-        className="inline-flex items-center whitespace-nowrap"
+    <span className="inline-grid gap-1" style={{ width: 224 }}>
+      <input
+        aria-label={t("Customer name", "Tên khách")}
+        aria-invalid={bad || undefined}
+        value={v}
+        onChange={(e) => setV(e.target.value)}
+        placeholder={t("Walk-in", "Khách walk-in")}
+        className="outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#5c5148] focus:border-[#0e0e0e] focus:shadow-[0_0_0_4px_rgb(135_19_62/0.18)]"
         style={{
           width: 224,
           height: 52,
           padding: "0 16px",
           borderRadius: 12,
-          border: `2px solid ${C.field}`,
-          background: C.card,
-          color: C.muted,
-          font: font(400, 17, 1.3),
-        }}
-      >
-        Khách walk-in
-      </span>
-    </M>
-  );
-}
-
-export function SwitchSpec({ on }: { on: boolean }) {
-  return (
-    <M
-      on={on}
-      over={
-        <>
-          <HLine style={{ right: 0, width: 48, top: below() }} label="48" below />
-          <VLine style={{ left: below(), top: 0, height: "100%" }} label="28" />
-          <HLine style={{ right: 4, width: 20, top: -10 }} label="20" />
-          <HLine style={{ right: 48, width: 16, top: -10 }} label="16" />
-        </>
-      }
-    >
-      <span className="inline-flex items-center gap-4" style={{ font: font(600, 17, 1.3) }}>
-        Thợ nào cũng được
-        <span data-spec="track" className="relative h-7 w-12 rounded-full" style={{ background: C.accent }}>
-          <span
-            data-spec="knob"
-            className="absolute top-1 left-1 size-5 translate-x-5 rounded-full"
-            style={{ background: C.card, boxShadow: "0 1px 4px rgb(0 0 0 / 0.25)" }}
-          />
-        </span>
-      </span>
-    </M>
-  );
-}
-
-export function WheelSpec({ on }: { on: boolean }) {
-  const rows = ["10:10", "10:15", "10:20", "10:25", "10:30"];
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <VLine style={{ left: below(), top: 112, height: 56 }} label="56" />
-          <VLine style={{ left: below(), top: 0, height: 112 }} label="2 rows" />
-          <Tag style={{ left: below(12), top: 216 }} label="Stroke 2 · Ink · Radius 12" />
-        </>
-      }
-    >
-      <span className="relative block w-[136px]">
-        <span
-          data-spec="selection"
-          className="absolute inset-x-0 top-[112px] h-14 rounded-[12px]"
-          style={{ border: `2px solid ${C.ink}`, background: C.card }}
-        />
-        <span
-          className="relative grid [mask-image:linear-gradient(transparent,#000_32%,#000_68%,transparent)]"
-          style={{ font: font(500, 20, 1), color: C.muted }}
-        >
-          {rows.map((r, i) => (
-            <span
-              key={r}
-              className="grid h-14 place-items-center tabular-nums"
-              style={i === 2 ? { color: C.ink, fontWeight: 700 } : {}}
-            >
-              {r}
-            </span>
-          ))}
-        </span>
-      </span>
-    </M>
-  );
-}
-
-export function CardSpec({ on }: { on: boolean }) {
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <Pad style={{ left: 0, top: 0, right: 0, height: 16, borderRadius: "12px 12px 0 0" }} />
-          <Pad style={{ left: 0, top: 16, bottom: 16, width: 16 }} />
-          <HLine style={{ left: 0, width: 16, top: below() }} label="16" below />
-          <HLine style={{ left: 17, width: 80, top: -10 }} label="80" />
-          <HLine style={{ left: 97, width: 16, top: below() }} label="16" below />
-          <HLine style={{ left: 113, width: 8, top: -10 }} label="8" />
-          <Tag style={{ right: 0, top: below(10) }} label="Stroke 1 · Line · Radius 12" />
-        </>
-      }
-    >
-      <span
-        className="grid min-h-[108px] w-[312px] rounded-[12px]"
-        style={{
-          gridTemplateColumns: "80px 8px 1fr",
-          gap: 16,
-          padding: 16,
-          border: `1px solid ${C.line}`,
+          border: `2px solid ${bad ? "#b42318" : C.field}`,
           background: C.card,
           color: C.ink,
           font: font(400, 17, 1.3),
         }}
-      >
-        <span className="grid content-start tabular-nums">
-          <b className="font-semibold">10:00am</b>
-          <span className="text-[16px]" style={{ color: C.muted }}>
-            10:45am
-          </span>
+      />
+      {bad && (
+        <span style={{ font: font(500, 14, 20 / 14), color: "#b42318" }}>
+          {t("Add a phone number too.", "Thêm số điện thoại.")}
         </span>
-        <span className="rounded-full" style={{ background: C.june }} />
-        <span className="grid content-start gap-1">
-          <b className="font-semibold">Linh Tran</b>
-          <span className="text-[16px]" style={{ color: C.muted }}>
-            Pedicure
-          </span>
-          <span className="text-[16px] font-semibold">June</span>
-        </span>
-      </span>
-    </M>
+      )}
+    </span>
   );
 }
 
-export function BlockSpec({ on }: { on: boolean }) {
+export function SwitchSpec({ state }: P) {
+  const t = useT();
+  const [on, setOn] = useState(state !== "off");
   return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <HLine style={{ left: 0, width: 4, top: -10 }} label="4" />
-          <Pad style={{ left: 4, top: 0, bottom: 0, width: 8 }} />
-          <HLine style={{ left: 4, width: 8, top: below() }} label="8" below />
-          <VLine style={{ left: below(), top: 0, height: 4 }} label="4" />
-          <Tag style={{ right: 0, top: below(10) }} label="Radius 8 · Fill 14%" />
-        </>
-      }
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      onClick={() => setOn((v) => !v)}
+      className="inline-flex items-center gap-4"
+      style={{ font: font(600, 17, 1.3), color: C.ink }}
     >
+      {t("Any staff", "Thợ nào cũng được")}
       <span
-        className="grid h-[72px] w-[176px] content-start overflow-hidden rounded-[8px]"
-        style={{
-          padding: "4px 8px",
-          borderLeft: `4px solid ${C.june}`,
-          background: `color-mix(in srgb, ${C.june} 14%, ${C.card})`,
-          font: font(400, 15, 1.2),
-        }}
+        data-spec="track"
+        className="relative h-7 w-12 rounded-full transition-colors duration-200"
+        style={{ background: on ? C.accent : C.field }}
       >
-        <b className="truncate font-semibold">10:00am Linh Tran</b>
-        <span className="truncate" style={{ color: C.muted }}>
-          Pedicure
-        </span>
-      </span>
-    </M>
-  );
-}
-
-export function NowSpec({ on }: { on: boolean }) {
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <HLine style={{ left: 0, width: 56, top: -10 }} label="56" />
-          <VLine style={{ left: -12, top: 34, height: 20 }} label="20" left />
-          <HLine style={{ left: 4, width: 8, top: below() }} label="8" below />
-          <Tag style={{ right: 0, top: 18 }} label="Line 1 · 55%" />
-        </>
-      }
-    >
-      <span className="relative grid h-[88px] w-[288px] grid-cols-[56px_1fr]">
-        <span />
-        <span className="relative border-l" style={{ borderColor: C.line }}>
-          <span
-            className="absolute top-2 right-2 left-1 z-10 h-[72px] rounded-[8px] px-2 py-1"
-            style={{
-              borderLeft: `4px solid ${C.kim}`,
-              background: `color-mix(in srgb, ${C.kim} 14%, ${C.card})`,
-              font: font(600, 15, 1.2),
-            }}
-          >
-            10:30am Priya Shah
-          </span>
-        </span>
         <span
-          className="absolute right-0 left-[56px] top-[44px] border-t"
-          style={{ borderColor: `color-mix(in srgb, ${C.accent} 55%, transparent)` }}
+          data-spec="knob"
+          className={`absolute top-1 left-1 size-5 rounded-full transition-transform duration-200 ease-out motion-reduce:transition-none ${on ? "translate-x-5" : ""}`}
+          style={{ background: C.card, boxShadow: "0 1px 4px rgb(0 0 0 / 0.25)" }}
         />
-        <span
-          className="absolute top-[34px] left-1 h-5 rounded-full px-2 tabular-nums"
-          style={{ background: C.accent, color: C.cream, font: font(600, 13, 20 / 13) }}
-        >
-          10:20
+      </span>
+    </button>
+  );
+}
+
+export function WheelSpec({ state }: P) {
+  const rows = ["10:00", "10:05", "10:10", "10:15", "10:20", "10:25", "10:30", "10:35"];
+  const [at, setAt] = useState(state === "early" ? 2 : 4);
+  const shown = [...Array(Math.max(0, 2 - at)).fill(""), ...rows.slice(Math.max(0, at - 2), at + 3)];
+  while (shown.length < 5) shown.push("");
+  return (
+    <span
+      className="relative block w-[136px]"
+      onWheel={(e) => setAt((v) => Math.min(rows.length - 1, Math.max(0, v + Math.sign(e.deltaY))))}
+    >
+      <span
+        data-spec="selection"
+        className="absolute inset-x-0 top-[112px] h-14 rounded-[12px]"
+        style={{ border: `2px solid ${C.ink}`, background: C.card }}
+      />
+      <span
+        role="listbox"
+        aria-label="Time"
+        className="relative grid [mask-image:linear-gradient(transparent,#000_32%,#000_68%,transparent)]"
+        style={{ font: font(500, 20, 1), color: C.muted }}
+      >
+        {shown.map((r, i) => (
+          <button
+            key={`${r}-${i}`}
+            type="button"
+            role="option"
+            aria-selected={i === 2}
+            disabled={!r}
+            onClick={() => setAt(rows.indexOf(r))}
+            className="grid h-14 place-items-center tabular-nums transition-colors duration-200"
+            style={i === 2 ? { color: C.ink, fontWeight: 700 } : {}}
+          >
+            {r}
+          </button>
+        ))}
+      </span>
+    </span>
+  );
+}
+
+export function CardSpec({ state }: P) {
+  const t = useT();
+  const done = state === "no-show";
+  return (
+    <button
+      type="button"
+      className={`grid min-h-[108px] w-[312px] rounded-[12px] text-left ${PRESS} hover:border-[#0e0e0e]`}
+      style={{
+        gridTemplateColumns: "80px 8px 1fr",
+        gap: 16,
+        padding: 16,
+        border: `1px solid ${C.line}`,
+        background: C.card,
+        color: C.ink,
+        font: font(400, 17, 1.3),
+        opacity: done ? 0.55 : 1,
+      }}
+    >
+      <span className="grid content-start tabular-nums">
+        <b className="font-semibold">10:00am</b>
+        <span className="text-[16px]" style={{ color: C.muted }}>
+          10:45am
         </span>
       </span>
-    </M>
-  );
-}
-
-export function NoticeSpec({ on }: { on: boolean }) {
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <Pad style={{ left: 0, top: 0, right: 0, height: 16, borderRadius: "12px 12px 0 0" }} />
-          <Pad style={{ left: 0, top: 16, bottom: 0, width: 16, borderRadius: "0 0 0 12px" }} />
-          <HLine style={{ left: 0, width: 16, top: below() }} label="16" below />
-          <VLine style={{ left: below(), top: 0, height: 16 }} label="16" />
-          <Tag style={{ right: 0, top: below(10) }} label="Radius 12 · no edge" />
-        </>
-      }
-    >
-      <span
-        className="block w-[288px] rounded-[12px] p-4"
-        style={{ background: "#fff4e5", color: "#7a4100", font: font(500, 16, 1.5) }}
-      >
-        Đóng cửa Chủ nhật. Chọn ngày khác.
+      <span className="rounded-full" style={{ background: C.june }} />
+      <span className="grid content-start gap-1">
+        <b className={`font-semibold ${done ? "line-through" : ""}`}>Linh Tran</b>
+        <span className="text-[16px]" style={{ color: C.muted }}>
+          {done ? t("No-show", "Không đến") : "Pedicure"}
+        </span>
+        <span className="text-[16px] font-semibold">June</span>
       </span>
-    </M>
+    </button>
   );
 }
 
-export function SheetSpec({ on }: { on: boolean }) {
+export function BlockSpec({ state }: P) {
+  const c = state === "kim" ? C.kim : C.june;
   return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <VLine style={{ left: -12, top: 0, height: 8 }} label="8" left />
-          <HLine style={{ left: 124, width: 40, top: below(-150) }} label="40" below />
-          <HLine style={{ left: 0, width: 20, top: below() }} label="20" below />
-          <VLine style={{ left: below(), top: 24, height: 52 }} label="52" />
-          <Tag style={{ right: 0, bottom: below(6) }} label="Radius 20, top corners" />
-        </>
-      }
+    <button
+      type="button"
+      className={`grid h-[72px] w-[176px] content-start overflow-hidden rounded-[8px] text-left ${PRESS} hover:brightness-95`}
+      style={{
+        padding: "4px 8px",
+        borderLeft: `4px solid ${c}`,
+        background: `color-mix(in srgb, ${c} 14%, ${C.card})`,
+        font: font(400, 15, 1.2),
+        color: C.ink,
+      }}
     >
+      <b className="truncate font-semibold">10:00am Linh Tran</b>
+      <span className="truncate" style={{ color: C.muted }}>
+        Pedicure
+      </span>
+    </button>
+  );
+}
+
+export function NowSpec({ state }: P) {
+  const [min, setMin] = useState(20);
+  const top = 24 + min;
+  return (
+    <span
+      className="relative grid h-[88px] w-[288px] grid-cols-[56px_1fr]"
+      onClick={() => !state && setMin((m) => (m >= 40 ? 0 : m + 5))}
+    >
+      <span />
+      <span className="relative border-l" style={{ borderColor: C.line }}>
+        <span
+          className="absolute top-2 right-2 left-1 z-10 h-[72px] rounded-[8px] px-2 py-1"
+          style={{
+            borderLeft: `4px solid ${C.kim}`,
+            background: `color-mix(in srgb, ${C.kim} 14%, ${C.card})`,
+            font: font(600, 15, 1.2),
+          }}
+        >
+          10:30am Priya Shah
+        </span>
+      </span>
       <span
-        className="grid w-[288px] overflow-hidden rounded-t-[20px]"
-        style={{
-          background: C.cream,
-          boxShadow: "0 -8px 32px rgb(14 14 14 / 0.12)",
-          font: font(400, 17, 1.3),
-        }}
+        className="absolute right-0 left-[56px] border-t transition-[top] duration-300"
+        style={{ top, borderColor: `color-mix(in srgb, ${C.accent} 55%, transparent)` }}
+      />
+      <span
+        className="absolute left-1 h-5 rounded-full px-2 tabular-nums transition-[top] duration-300"
+        style={{ top: top - 10, background: C.accent, color: C.cream, font: font(600, 13, 20 / 13) }}
       >
-        <span className="mx-auto mt-2 h-1 w-10 rounded-full" style={{ background: "#d9d4d1" }} />
-        <span className="flex items-center gap-3 pt-2 pr-3 pb-1 pl-5">
-          <b style={{ font: font(700, 20, 1.2) }}>Thêm lịch hẹn</b>
-          <span
-            className="ml-auto grid size-[52px] place-items-center rounded-full"
-            style={{ background: C.alt }}
-          >
-            <svg
-              aria-hidden
-              viewBox="0 0 24 24"
-              className="size-6"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+        10:{String(min).padStart(2, "0")}
+      </span>
+    </span>
+  );
+}
+
+const TONES = {
+  warn: ["#fff4e5", "#7a4100", "Closed on Sundays. Pick another day.", "Đóng cửa Chủ nhật. Chọn ngày khác."],
+  info: [
+    C.alt,
+    C.ink,
+    "You're offline. Bookings will save when you're back.",
+    "Đang mất mạng. Lịch sẽ lưu khi có mạng.",
+  ],
+  bad: ["#fdecea", "#8a1c12", "Couldn't save. Try again.", "Không lưu được. Thử lại."],
+  good: ["#e3f4ea", "#14532d", "Saved. We texted Linh.", "Đã lưu. Đã nhắn tin cho Linh."],
+} as const;
+
+export function NoticeSpec({ state }: P) {
+  const t = useT();
+  const keys = Object.keys(TONES) as (keyof typeof TONES)[];
+  const [at, setAt] = useState(0);
+  const k = (state as keyof typeof TONES) || keys[at]!;
+  const [bg, fg, en, vi] = TONES[k];
+  return (
+    <button
+      type="button"
+      aria-live="polite"
+      onClick={() => !state && setAt((v) => (v + 1) % keys.length)}
+      className="block w-[288px] rounded-[12px] p-4 text-left transition-colors duration-200"
+      style={{ background: bg, color: fg, font: font(500, 16, 1.5) }}
+    >
+      {t(en, vi)}
+    </button>
+  );
+}
+
+export function SheetSpec({ state }: P) {
+  const t = useT();
+  const [open, setOpen] = useState(state !== "closed");
+  if (!open)
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className={`inline-flex h-14 items-center rounded-full px-7 ${PRESS}`}
+        style={{ background: C.ink, color: C.cream, font: font(600) }}
+      >
+        {t("Add booking", "Thêm lịch hẹn")}
+      </button>
+    );
+  return (
+    <span
+      className="grid w-[288px] overflow-hidden rounded-t-[20px] motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0 transition-[translate,opacity] duration-300"
+      style={{ background: C.cream, boxShadow: "0 -8px 32px rgb(14 14 14 / 0.12)", font: font(400, 17, 1.3) }}
+    >
+      <span className="mx-auto mt-2 h-1 w-10 rounded-full" style={{ background: "#d9d4d1" }} />
+      <span className="flex items-center gap-3 pt-2 pr-3 pb-1 pl-5">
+        <b style={{ font: font(700, 20, 1.2) }}>{t("Add booking", "Thêm lịch hẹn")}</b>
+        <button
+          type="button"
+          aria-label={t("Close", "Đóng")}
+          onClick={() => !state && setOpen(false)}
+          className={`ml-auto grid size-[52px] place-items-center rounded-full ${PRESS}`}
+          style={{ background: C.alt }}
+        >
+          <Icon d="M6 6l12 12M18 6L6 18" size={24} />
+        </button>
+      </span>
+      <span className="grid gap-4 px-5 pt-2 pb-6">
+        <span
+          className="flex h-[52px] items-center rounded-[12px] px-4"
+          style={{ border: `2px solid ${C.field}`, background: C.card, color: C.muted }}
+        >
+          {t("Walk-in", "Khách walk-in")}
+        </span>
+      </span>
+    </span>
+  );
+}
+
+export function DialogSpec({ state }: P) {
+  const t = useT();
+  const [said, setSaid] = useState<string | null>(null);
+  const b = `inline-flex h-14 items-center justify-center rounded-full ${PRESS}`;
+  return (
+    <span
+      role="alertdialog"
+      aria-label={t("Are you sure?", "Chắc chắn chưa?")}
+      className="grid w-[320px] rounded-[16px] p-6"
+      style={{ background: C.cream, boxShadow: "0 16px 48px rgb(14 14 14 / 0.2)", font: font(400, 17, 1.4) }}
+    >
+      <b style={{ font: font(800, 20, 1.2) }}>{t("Are you sure?", "Chắc chắn chưa?")}</b>
+      <span className="mt-2">
+        {said ?? t("There may be a clash with this time:", "Giờ này có thể bị trùng:")}
+      </span>
+      <span className="mt-2 mb-4 pl-4 font-semibold">
+        {t("June already has a customer.", "June đã có khách.")}
+      </span>
+      <span className="grid grid-cols-2 gap-3" style={{ font: font(600) }}>
+        <button
+          type="button"
+          onClick={() => !state && setSaid(t("Nothing saved.", "Chưa lưu gì."))}
+          className={b}
+          style={{ border: `1px solid ${C.ink}` }}
+        >
+          {t("Back", "Quay lại")}
+        </button>
+        <button
+          type="button"
+          onClick={() => !state && setSaid(t("Saved anyway.", "Đã lưu."))}
+          className={b}
+          style={{ background: C.ink, color: C.cream }}
+        >
+          {t("Yes, save", "Có, lưu")}
+        </button>
+      </span>
+    </span>
+  );
+}
+
+export function TabBarSpec({ state }: P) {
+  const t = useT();
+  const [at, setAt] = useState(state === "settings" ? 2 : 0);
+  const tabs: [string, string][] = [
+    [
+      t("Schedule", "Lịch"),
+      "M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+    ],
+    [t("Add", "Thêm"), "M12 5v14M5 12h14"],
+    [
+      t("Settings", "Cài đặt"),
+      "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1",
+    ],
+  ];
+  return (
+    <nav
+      aria-label="Staff"
+      className="grid w-[288px] grid-cols-3"
+      style={{ boxShadow: `inset 0 1px ${C.line}`, background: C.cream, font: font(600, 14, 1.15) }}
+    >
+      {tabs.map(([label, d], i) => (
+        <button
+          key={d}
+          type="button"
+          aria-current={at === i ? "page" : undefined}
+          onClick={() => i !== 1 && setAt(i)}
+          className={`grid h-16 content-center justify-items-center gap-1 px-1 ${PRESS} ${i === 1 ? "font-extrabold" : ""}`}
+          style={{ color: i === 1 || at === i ? C.accent : C.muted }}
+        >
+          {i === 1 ? (
+            <span
+              className="grid h-8 w-10 place-items-center rounded-full text-white"
+              style={{ background: C.accent }}
             >
-              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
-            </svg>
-          </span>
-        </span>
-        <span className="grid gap-4 px-5 pt-2 pb-6">
-          <span
-            className="h-[52px] rounded-[12px]"
-            style={{ border: `2px solid ${C.field}`, background: C.card }}
-          />
-        </span>
-      </span>
-    </M>
-  );
-}
-
-export function DialogSpec({ on }: { on: boolean }) {
-  const b = "inline-flex h-14 items-center justify-center rounded-full";
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <Pad style={{ left: 0, top: 0, right: 0, height: 24, borderRadius: "16px 16px 0 0" }} />
-          <Pad style={{ left: 0, top: 24, bottom: 24, width: 24 }} />
-          <HLine style={{ left: 0, width: 24, top: below() }} label="24" below />
-          <HLine style={{ left: 154, width: 12, top: below(-44) }} label="12" below />
-          <Tag style={{ right: 0, top: below(10) }} label="Radius 16" />
-        </>
-      }
-    >
-      <span
-        className="grid w-[320px] rounded-[16px] p-6"
-        style={{
-          background: C.cream,
-          boxShadow: "0 16px 48px rgb(14 14 14 / 0.2)",
-          font: font(400, 17, 1.4),
-        }}
-      >
-        <b style={{ font: font(800, 20, 1.2) }}>Chắc chắn chưa?</b>
-        <span className="mt-2">Giờ này có thể bị trùng:</span>
-        <span className="mt-2 mb-4 pl-4 font-semibold">June đã có khách.</span>
-        <span className="grid grid-cols-2 gap-3" style={{ font: font(600) }}>
-          <span className={b} style={{ border: `1px solid ${C.ink}` }}>
-            Quay lại
-          </span>
-          <span className={b} style={{ background: C.ink, color: C.cream }}>
-            Có, lưu
-          </span>
-        </span>
-      </span>
-    </M>
-  );
-}
-
-export function TabBarSpec({ on }: { on: boolean }) {
-  const ic = (d: string) => (
-    <svg aria-hidden viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d={d} strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-  return (
-    <M
-      on={on}
-      block
-      over={
-        <>
-          <VLine style={{ left: below(), top: 0, height: "100%" }} label="64" />
-          <HLine style={{ left: 124, width: 40, top: -10 }} label="40" />
-          <Tag style={{ left: 0, top: below(10) }} label="Edge 1 · Line, top" />
-        </>
-      }
-    >
-      <span
-        className="grid w-[288px] grid-cols-3"
-        style={{ boxShadow: `inset 0 1px ${C.line}`, background: C.cream, font: font(600, 14, 1.15) }}
-      >
-        <span
-          className="grid h-16 content-center justify-items-center gap-1 px-1"
-          style={{ color: C.accent }}
-        >
-          {ic("M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z")}
-          Lịch
-        </span>
-        <span
-          className="grid h-16 content-center justify-items-center gap-1 px-1 font-extrabold"
-          style={{ color: C.accent }}
-        >
-          <span
-            className="grid h-8 w-10 place-items-center rounded-full text-white"
-            style={{ background: C.accent }}
-          >
-            {ic("M12 5v14M5 12h14")}
-          </span>
-          Thêm
-        </span>
-        <span className="grid h-16 content-center justify-items-center gap-1 px-1" style={{ color: C.muted }}>
-          {ic(
-            "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1",
+              <Icon d={d} size={24} />
+            </span>
+          ) : (
+            <Icon d={d} size={24} />
           )}
-          Cài đặt
-        </span>
-      </span>
-    </M>
+          {label}
+        </button>
+      ))}
+    </nav>
   );
 }
 
@@ -652,7 +616,9 @@ export type Spec = {
   /** Where it sits in the sidebar, the way Hack Canada groups its components. */
   kind: "Actions" | "Inputs" | "Data" | "Feedback" | "Navigation";
   lede: string;
-  Spec: (p: { on: boolean }) => ReactNode;
+  Spec: (p: P) => ReactNode;
+  /** States the Examples grid pins, by the label it shows. */
+  states?: [string, string][];
   /** Property, value, and the salon's token for it (blank when it isn't one). */
   rows: [string, string, string][];
   use: string[];
@@ -677,6 +643,11 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking, Are you sure?",
     lede: "Fully round, 56 px tall in the staff app, in sentence case so tone marks have room.",
     Spec: ButtonSpec,
+    states: [
+      ["Primary", "primary"],
+      ["Ghost", "ghost"],
+      ["Disabled", "disabled"],
+    ],
     rows: [
       ["Height", "56", ""],
       ["Sides", "28", ""],
@@ -698,6 +669,11 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Day, filters",
     lede: "A staff member with her colour dot, round because you tap it.",
     Spec: ChipSpec,
+    states: [
+      ["Free", "free"],
+      ["Picked", "picked"],
+      ["Disabled", "disabled"],
+    ],
     rows: [
       ["Height", "52", ""],
       ["Sides", "16", ""],
@@ -719,6 +695,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Day",
     lede: "Two views of the same day, List and By staff, on one cream track.",
     Spec: SegmentedSpec,
+    states: [
+      ["List", "list"],
+      ["By staff", "staff"],
+    ],
     rows: [
       ["Track padding", "4", ""],
       ["Item height", "48", ""],
@@ -740,6 +720,11 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Book, Add booking",
     lede: "One free time. Picked is burgundy, so it stands out from every other chip.",
     Spec: TimeChipSpec,
+    states: [
+      ["Picked", "picked"],
+      ["None picked", "free"],
+      ["Taken", "taken"],
+    ],
     rows: [
       ["Height", "52", ""],
       ["Min width", "88", ""],
@@ -761,6 +746,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Day",
     lede: "A strip of days you swipe. Today's date is ink, past days fade.",
     Spec: DaySpec,
+    states: [
+      ["Today", "today"],
+      ["Past days fade", "past"],
+    ],
     rows: [
       ["Width", "60", ""],
       ["Padding", "8 top and bottom", ""],
@@ -782,6 +771,11 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking",
     lede: "A service and how long it takes for that tech. You can pick more than one.",
     Spec: ServiceSpec,
+    states: [
+      ["One picked", "one"],
+      ["Two picked", "both"],
+      ["None", "none"],
+    ],
     rows: [
       ["Min height", "56", ""],
       ["Padding", "8 · 12", ""],
@@ -803,6 +797,11 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking",
     lede: "12 px corners, for controls too tall to be pills.",
     Spec: FieldSpec,
+    states: [
+      ["Empty", "empty"],
+      ["Filled", "filled"],
+      ["Error", "error"],
+    ],
     rows: [
       ["Height", "52", ""],
       ["Padding", "12 · 16", ""],
@@ -824,6 +823,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Book",
     lede: "One yes or no that takes effect straight away, like 'Any staff'.",
     Spec: SwitchSpec,
+    states: [
+      ["On", "on"],
+      ["Off", "off"],
+    ],
     rows: [
       ["Track", "48 × 28", ""],
       ["Knob", "20, 4 in", ""],
@@ -845,6 +848,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking, Move",
     lede: "Date and time on wheels that snap, like the phone's own clock.",
     Spec: WheelSpec,
+    states: [
+      ["10:20", "mid"],
+      ["10:10", "early"],
+    ],
     rows: [
       ["Row", "56", ""],
       ["Rows shown", "5", ""],
@@ -866,6 +873,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Day, List",
     lede: "One booking in the list: time first, then the tech's colour, then who and what.",
     Spec: CardSpec,
+    states: [
+      ["Booked", "booked"],
+      ["No-show", "no-show"],
+    ],
     rows: [
       ["Padding", "16", ""],
       ["Columns", "80 time · 8 colour", ""],
@@ -887,6 +898,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Day, By staff",
     lede: "A booking on the timeline, as tall as it is long, in its tech's colour.",
     Spec: BlockSpec,
+    states: [
+      ["June", "june"],
+      ["Kim", "kim"],
+    ],
     rows: [
       ["Edge", "4, the tech's colour", ""],
       ["Padding", "4 · 8", ""],
@@ -929,6 +944,12 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Book, Add booking, Day",
     lede: "One line about what's happening, tinted by what it means.",
     Spec: NoticeSpec,
+    states: [
+      ["Warn", "warn"],
+      ["Info", "info"],
+      ["Bad", "bad"],
+      ["Good", "good"],
+    ],
     rows: [
       ["Padding", "16", ""],
       ["Radius", "12", "--radius"],
@@ -950,6 +971,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking, Booking",
     lede: "Rises from the bottom for a task in the middle of the day, so the day stays behind it.",
     Spec: SheetSpec,
+    states: [
+      ["Open", "open"],
+      ["Closed", "closed"],
+    ],
     rows: [
       ["Radius", "20, top corners", ""],
       ["Grabber", "40 × 4, 8 from top", ""],
@@ -971,6 +996,7 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Add booking, Move",
     lede: "'Are you sure?' on top of the sheet, only when a save breaks a rule.",
     Spec: DialogSpec,
+    states: [["Clash", "clash"]],
     rows: [
       ["Width", "Up to 420", ""],
       ["Padding", "24", ""],
@@ -992,6 +1018,10 @@ export const COMPONENTS: Spec[] = [
     usedIn: "Every staff screen",
     lede: "Three tabs under the thumb. Sideways it becomes a rail on the phone's bottom edge.",
     Spec: TabBarSpec,
+    states: [
+      ["Schedule", "schedule"],
+      ["Settings", "settings"],
+    ],
     rows: [
       ["Tab height", "64", ""],
       ["Icon to label", "4", ""],

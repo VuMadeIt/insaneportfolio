@@ -43,7 +43,7 @@ export const flora: Pitch = {
       {
         title: "replay",
         text: "the canvas plays back in run order: the prompt, the branches, the pick, the final. 15 seconds, 9:16.",
-        why: "the timeline editor already renders mp4s. replay feeds it the canvas.",
+        why: "every node already keeps its generation history, and the timeline editor renders mp4s. replay connects the two.",
       },
       {
         title: "clone from the post",

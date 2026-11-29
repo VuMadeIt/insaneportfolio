@@ -135,13 +135,19 @@ const Bullets = ({ items }: { items: string[] }) => (
 
 /** Hack Canada's docs table: a hairline box with 16 px corners and a tinted header row. */
 function DocTable({ head, rows, mono = [] }: { head: string[]; rows: ReactNode[][]; mono?: number[] }) {
+  // On a phone, the Token column folds under its value, so each row keeps room to read.
+  const fold = head.length === 3 && head[2] === "Token";
   return (
     <div className="overflow-x-auto rounded-[16px] border border-ink/15">
       <table className="w-full text-left text-[14px] leading-6">
         <thead className="bg-[#ece0cf]/60">
           <tr>
             {head.map((h, k) => (
-              <th key={k} className="px-4 py-2 text-[12px] leading-4 font-semibold" style={{ color: MUTED }}>
+              <th
+                key={k}
+                className={`px-4 py-2 text-[12px] leading-4 font-semibold ${fold && k === 2 ? "hidden @lg:table-cell" : ""}`}
+                style={{ color: MUTED }}
+              >
                 {h}
               </th>
             ))}
@@ -153,9 +159,16 @@ function DocTable({ head, rows, mono = [] }: { head: string[]; rows: ReactNode[]
               {r.map((cell, k) => (
                 <td
                   key={k}
-                  className={`px-4 py-2 align-top ${mono.includes(k) ? "font-mono text-[12px] tabular-nums" : ""}`}
+                  className={`px-4 py-2 align-top ${mono.includes(k) ? "font-mono text-[12px] tabular-nums" : ""} ${
+                    fold && k === 2 ? "hidden @lg:table-cell" : ""
+                  }`}
                 >
                   {cell}
+                  {fold && k === 1 && r[2] ? (
+                    <span className="block @lg:hidden" style={{ color: MUTED }}>
+                      {r[2]}
+                    </span>
+                  ) : null}
                 </td>
               ))}
             </tr>
@@ -742,11 +755,8 @@ function Docs({
           <Table
             head={["Corner", "Value"]}
             rows={[
-              ["Site cards", "0"],
-              ["Timeline bookings", "8"],
-              ["Fields, tiles, cards", "12"],
-              ["Dialogs", "16"],
-              ["Sheet top", "20"],
+              ["Cards, sheets, dialogs", "0"],
+              ["Fields, tiles, days", "12"],
               ["Buttons, chips", "Pill"],
             ]}
           />
@@ -960,7 +970,7 @@ function Docs({
 
   return (
     <div
-      className={`@container relative overflow-hidden rounded-[16px] border border-ink/15 bg-[#f4ebdf] text-[16px] leading-6 text-ink [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#87133e] ${
+      className={`@container relative overflow-hidden border-ink/15 bg-[#f4ebdf] ${big ? "md:rounded-[16px] md:border" : "rounded-[16px] border"} text-[16px] leading-6 text-ink [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-2 [&_:focus-visible]:outline-[#87133e] ${
         big ? "h-full" : "shadow-[0_32px_64px_-32px_rgb(14_14_14/0.35)]"
       }`}
       style={{ fontFamily: FACE.text }}
@@ -1033,7 +1043,13 @@ function Docs({
           ref={main}
           className={`min-w-0 px-4 pt-6 pb-8 @xl:px-8 @3xl:pt-10 ${big ? "overflow-y-auto overscroll-contain" : ""}`}
         >
-          <label className={`mb-6 block @3xl:hidden ${big ? "mr-28" : "md:mr-32"}`}>
+          <label
+            className={`mb-6 block @3xl:hidden ${
+              big
+                ? "sticky top-0 z-[5] -mx-4 -mt-6 border-b border-ink/15 bg-[#f4ebdf] pt-4 pr-28 pb-3 pl-4 @xl:-mx-8 @xl:pl-8"
+                : "md:mr-32"
+            }`}
+          >
             <span className="sr-only">Page</span>
             <select
               value={current.id}
@@ -1148,7 +1164,7 @@ export function System({ v }: { v: Of }) {
         ref={ref}
         aria-label="Passion Nails design system"
         onClose={() => setBig(false)}
-        className="m-auto h-[calc(100dvh-48px)] max-h-none w-[calc(100vw-48px)] max-w-[1440px] overflow-hidden rounded-[16px] bg-transparent p-0 backdrop:bg-ink/60"
+        className="m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 backdrop:bg-ink/60 md:m-auto md:h-[calc(100dvh-48px)] md:w-[calc(100vw-48px)] md:max-w-[1440px] md:rounded-[16px]"
       >
         {big && <Docs v={v} at={at} setAt={setAt} big live onSize={() => setBig(false)} />}
       </dialog>

@@ -363,12 +363,12 @@ export function CardSpec({ state }: P) {
   return (
     <button
       type="button"
-      className={`grid min-h-[108px] w-[312px] rounded-[12px] text-left ${PRESS} hover:border-[#0e0e0e]`}
+      className={`grid min-h-[108px] w-[312px] text-left ${PRESS} hover:border-[#0e0e0e]`}
       style={{
         gridTemplateColumns: "80px 8px 1fr",
         gap: 16,
         padding: 16,
-        border: `1px solid ${C.line}`,
+        border: `1px solid ${C.ink}`,
         background: C.card,
         color: C.ink,
         font: font(400, 17, 1.3),
@@ -398,7 +398,7 @@ export function BlockSpec({ state }: P) {
   return (
     <button
       type="button"
-      className={`grid h-[72px] w-[176px] content-start overflow-hidden rounded-[8px] text-left ${PRESS} hover:brightness-95`}
+      className={`grid h-[72px] w-[176px] content-start overflow-hidden text-left ${PRESS} hover:brightness-95`}
       style={{
         padding: "4px 8px",
         borderLeft: `4px solid ${c}`,
@@ -473,7 +473,7 @@ export function NoticeSpec({ state }: P) {
       type="button"
       aria-live="polite"
       onClick={() => !state && setAt((v) => (v + 1) % keys.length)}
-      className="block w-[288px] rounded-[12px] p-4 text-left transition-colors duration-200"
+      className="block w-[288px] p-4 text-left transition-colors duration-200"
       style={{ background: bg, color: fg, font: font(500, 16, 1.5) }}
     >
       {t(en, vi)}
@@ -497,7 +497,7 @@ export function SheetSpec({ state }: P) {
     );
   return (
     <span
-      className="grid w-[288px] overflow-hidden rounded-t-[20px] motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0 transition-[translate,opacity] duration-300"
+      className="grid w-[288px] overflow-hidden motion-safe:starting:translate-y-4 motion-safe:starting:opacity-0 transition-[translate,opacity] duration-300"
       style={{ background: C.cream, boxShadow: "0 -8px 32px rgb(14 14 14 / 0.12)", font: font(400, 17, 1.3) }}
     >
       <span className="mx-auto mt-2 h-1 w-10 rounded-full" style={{ background: "#d9d4d1" }} />
@@ -533,8 +533,13 @@ export function DialogSpec({ state }: P) {
     <span
       role="alertdialog"
       aria-label={t("Are you sure?", "Chắc chắn chưa?")}
-      className="grid w-[320px] rounded-[16px] p-6"
-      style={{ background: C.cream, boxShadow: "0 16px 48px rgb(14 14 14 / 0.2)", font: font(400, 17, 1.4) }}
+      className="grid w-[320px] p-6"
+      style={{
+        border: `1px solid ${C.ink}`,
+        background: C.cream,
+        boxShadow: "0 16px 48px rgb(14 14 14 / 0.2)",
+        font: font(400, 17, 1.4),
+      }}
     >
       <b style={{ font: font(800, 20, 1.2) }}>{t("Are you sure?", "Chắc chắn chưa?")}</b>
       <span className="mt-2">
@@ -576,14 +581,14 @@ export function TabBarSpec({ state }: P) {
     [t("Add", "Thêm"), "M12 5v14M5 12h14"],
     [
       t("Settings", "Cài đặt"),
-      "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1",
+      "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
     ],
   ];
   return (
     <nav
       aria-label="Staff"
       className="grid w-[288px] grid-cols-3"
-      style={{ boxShadow: `inset 0 1px ${C.line}`, background: C.cream, font: font(600, 14, 1.15) }}
+      style={{ boxShadow: `inset 0 1px ${C.line}`, background: C.card, font: font(600, 14, 1.15) }}
     >
       {tabs.map(([label, d], i) => (
         <button
@@ -602,7 +607,12 @@ export function TabBarSpec({ state }: P) {
               <Icon d={d} size={24} />
             </span>
           ) : (
-            <Icon d={d} size={24} />
+            <span
+              className="grid h-8 w-14 place-items-center rounded-full transition-colors duration-150"
+              style={{ background: at === i ? C.soft : "transparent" }}
+            >
+              <Icon d={d} size={24} />
+            </span>
           )}
           {label}
         </button>
@@ -660,7 +670,7 @@ export const COMPONENTS: Spec[] = [
     parts: ["Label", "Fill", "Side padding"],
     doText: "One ink button per screen, with a ghost one beside it for the way back.",
     dontText: "Two ink buttons side by side. Nobody can tell which one saves.",
-    code: `min-height: 56px;\npadding: 0 28px;\nborder-radius: 999px;\nbackground: var(--ink);\ncolor: var(--bg);\nfont: 600 1rem/1.15 var(--font-ui);`,
+    code: `min-height: 56px;\npadding: 0 28px;\nborder-radius: 999px;\nbackground: var(--ink);\ncolor: var(--bg);\nfont: 600 1rem/1.15 var(--font-body);`,
     a11y: "56 px tall, over the 48 px minimum for anything you tap. Presses scale to 0.98 so a tap is felt.",
   },
   {
@@ -881,15 +891,15 @@ export const COMPONENTS: Spec[] = [
       ["Padding", "16", ""],
       ["Columns", "80 time · 8 colour", ""],
       ["Gap", "16", ""],
-      ["Stroke", "1 · Line", "--line"],
-      ["Radius", "12", "--radius"],
+      ["Stroke", "1 · Ink", "--hair"],
+      ["Radius", "0, square", ""],
     ],
     use: ["To show one booking in the List view."],
     skip: ["For something you pick. Use a chip or a tile."],
     parts: ["Time", "Staff colour", "Customer, service and tech", "Hairline"],
     doText: "Put the time first, so a glance down the column reads the day.",
     dontText: "Squeeze the time column. '12:35pm' needs about 70 px at 17 px.",
-    code: `display: grid;\ngrid-template-columns: 80px 8px 1fr;\ngap: 16px;\npadding: 16px;\nborder: 1px solid var(--line);\nborder-radius: 12px;`,
+    code: `display: grid;\ngrid-template-columns: 80px 8px 1fr;\ngap: 16px;\npadding: 16px;\nborder: 1px solid var(--hair);\nbackground: var(--surface);`,
     a11y: "The whole card is one button that opens the booking, and the tech's name is written, not just coloured.",
   },
   {
@@ -906,7 +916,7 @@ export const COMPONENTS: Spec[] = [
       ["Edge", "4, the tech's colour", ""],
       ["Padding", "4 · 8", ""],
       ["Inset", "4 each side", ""],
-      ["Radius", "8", ""],
+      ["Radius", "0, square", ""],
       ["Fill", "Tech colour at 14%", ""],
     ],
     use: ["To show a booking in the By staff view."],
@@ -914,7 +924,7 @@ export const COMPONENTS: Spec[] = [
     parts: ["Colour edge", "Time and name", "Service"],
     doText: "Cut long names with an ellipsis, and keep the time.",
     dontText: "Wrap text out of the block. It covers the next booking.",
-    code: `position: absolute;\nleft: 4px; right: 4px;\npadding: 4px 8px;\nborder-left: 4px solid var(--c);\nborder-radius: 8px;\nbackground: color-mix(in srgb, var(--c) 14%, var(--surface));`,
+    code: `position: absolute;\nleft: 4px; right: 4px;\npadding: 4px 8px;\nborder-left: 4px solid var(--c);\nbackground: color-mix(in srgb, var(--c) 14%, var(--surface));`,
     a11y: "Each block is a button named with its time, customer and service. No-shows also fade and say so.",
   },
   {
@@ -952,7 +962,7 @@ export const COMPONENTS: Spec[] = [
     ],
     rows: [
       ["Padding", "16", ""],
-      ["Radius", "12", "--radius"],
+      ["Radius", "0, square", ""],
       ["Info", "Cream Alt fill", "--bg-alt"],
       ["Warn", "#fff4e5 · #7a4100", ""],
       ["Bad · Good", "#fdecea · #e3f4ea", "--danger, --ok"],
@@ -962,7 +972,7 @@ export const COMPONENTS: Spec[] = [
     parts: ["Tint", "Text"],
     doText: "Say what to do next in the same notice.",
     dontText: "Stack two notices. Merge them into one.",
-    code: `.notice { padding: 16px; border-radius: 12px; background: var(--bg-alt); }\n.notice.warn { background: #fff4e5; color: #7a4100; }`,
+    code: `.notice { padding: 16px; background: var(--bg-alt); }\n.notice.warn { background: #fff4e5; color: #7a4100; }`,
     a11y: "Text, not just tint, carries the meaning, and every tint passes 4.5:1 with its text colour.",
   },
   {
@@ -976,7 +986,7 @@ export const COMPONENTS: Spec[] = [
       ["Closed", "closed"],
     ],
     rows: [
-      ["Radius", "20, top corners", ""],
+      ["Radius", "0, square", ""],
       ["Grabber", "40 × 4, 8 from top", ""],
       ["Close", "52, round", ""],
       ["Body", "8 · 20 · 24, gap 16", ""],
@@ -987,7 +997,7 @@ export const COMPONENTS: Spec[] = [
     parts: ["Grabber", "Title", "Close", "Body"],
     doText: "Keep the close button at the top right, 52 px, every time.",
     dontText: "Hide close behind a swipe only.",
-    code: `.sheet { border-radius: 20px 20px 0 0; max-height: 92dvh; }\n.grab { width: 40px; height: 4px; margin: 8px auto 0; }\n.x { width: 52px; height: 52px; }\n.body { padding: 8px 20px 24px; gap: 16px; }`,
+    code: `.sheet { max-height: 92dvh; background: var(--surface); }\n.grab { width: 40px; height: 4px; margin: 8px auto 0; }\n.x { width: 52px; height: 52px; }\n.body { padding: 8px 20px 24px; gap: 16px; }`,
     a11y: "A modal dialog: focus moves in, stays in, and Escape closes it.",
   },
   {
@@ -1000,7 +1010,7 @@ export const COMPONENTS: Spec[] = [
     rows: [
       ["Width", "Up to 420", ""],
       ["Padding", "24", ""],
-      ["Radius", "16", ""],
+      ["Radius", "0, ink hairline", "--hair"],
       ["Buttons", "Two equal columns, gap 12", ""],
       ["Motion", "Pops in 200 ms", "--ease"],
     ],
@@ -1009,7 +1019,7 @@ export const COMPONENTS: Spec[] = [
     parts: ["Title", "What clashes", "Back", "Yes, save"],
     doText: "List exactly what clashes, so the answer is easy.",
     dontText: "Ask 'Are you sure?' with nothing under it.",
-    code: `dialog { width: min(92vw, 420px); padding: 24px; border-radius: 16px; }\n.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }`,
+    code: `dialog { width: min(92vw, 420px); padding: 24px; border: 1px solid var(--hair); }\n.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }`,
     a11y: "Focus starts on the dialog, Escape is Back, and both buttons are 56 px.",
   },
   {
@@ -1026,6 +1036,7 @@ export const COMPONENTS: Spec[] = [
       ["Tab height", "64", ""],
       ["Icon to label", "4", ""],
       ["Add pill", "40 × 32", ""],
+      ["Current", "Pink pill, 56 × 32", "--accent-soft"],
       ["Edge", "1 · Line, top", "--line"],
       ["Sideways", "64 rail, on the bottom edge", ""],
     ],

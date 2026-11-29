@@ -26,7 +26,7 @@ export const stanley: Pitch = {
     evidence: [
       'getstanley.ai/how-it-works: "saw your last reel. the hook was great. want me to draft two more like it?"',
       'the faq says "text posts remain the core of what stanley does." 11 of the last 12 posts on @stanleybystan are reels',
-      "studio already takes clips from your phone, but only through a qr code in an editor open on a computer. neither site links to the other",
+      "studio is a separate site with its own sign up, and its iphone app is a testflight beta. neither site links to the other",
     ],
     media: {
       src: "/media/for/stanley-reel-text.webp",
@@ -42,7 +42,7 @@ export const stanley: Pitch = {
     steps: [
       {
         title: "the upload link, by text",
-        text: "stanley texts a phone upload link for a new studio project, so clips go from the camera roll to studio with no computer open and no qr code.",
+        text: "stanley texts a phone upload link for a new studio project, so clips go from the camera roll to studio with no computer, no qr code and no beta app.",
         why: "the clips are on the phone, and so is stanley.",
       },
       {
@@ -58,7 +58,7 @@ export const stanley: Pitch = {
     ],
     mockup: {
       src: "/media/for/stanley-reel-mock.webp",
-      alt: "Lofi wireframe: today Stanley in iMessage drafts text and Studio is a separate site with a QR code, next to a thread where Stanley offers to turn a top post into a reel, sends a phone upload link and returns a finished 28 second cut to post",
+      alt: "Lofi wireframe: today Stanley in iMessage drafts text and Studio is a separate site with an iPhone beta, next to a thread where Stanley offers to turn a top post into a reel, sends a phone upload link and returns a finished 28 second cut to post",
       width: 1440,
       height: 900,
       caption: "lofi mock: your best post, as a reel. tap to open full size.",

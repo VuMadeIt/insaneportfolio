@@ -32,7 +32,7 @@ export const flora: Pitch = {
       src: "/media/for/flora-tiktok.webp",
       alt: "The FLORA TikTok profile with 91 followers",
       width: 1000,
-      height: 500,
+      height: 333,
       caption: "@florafaunaai on tiktok, nov 29",
     },
   },

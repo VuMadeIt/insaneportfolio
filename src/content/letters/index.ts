@@ -4,6 +4,7 @@ import { letter as flick } from "./flick/letter";
 import { letter as howbout } from "./howbout/letter";
 import { letter as kindred } from "./kindred/letter";
 import { letter as locket } from "./locket/letter";
+import { letter as mochi } from "./mochi/letter";
 import { letter as pifyi } from "./pifyi/letter";
 import { letter as shelf } from "./shelf/letter";
 import { letter as status } from "./status/letter";
@@ -32,6 +33,17 @@ export type Letter = {
   work: [WorkKey, WorkKey];
 };
 
-export const letters: Letter[] = [retro, pifyi, shelf, status, tunesimo, locket, kindred, howbout, flick];
+export const letters: Letter[] = [
+  retro,
+  pifyi,
+  shelf,
+  status,
+  tunesimo,
+  locket,
+  kindred,
+  howbout,
+  flick,
+  mochi,
+];
 
 export const letterBySlug = (slug: string) => letters.find((l) => l.slug === slug);

@@ -30,6 +30,7 @@ import { audit as podiums } from "./podiums/letter";
 import { audit as goodrec } from "./goodrec/letter";
 import { audit as waffle } from "./waffle/letter";
 import { audit as once } from "./once/letter";
+import { audit as pickle } from "./pickle/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -116,6 +117,7 @@ export const letters: (Letter | Audit)[] = [
   goodrec,
   waffle,
   once,
+  pickle,
   crowdvolt,
   doji,
 ];

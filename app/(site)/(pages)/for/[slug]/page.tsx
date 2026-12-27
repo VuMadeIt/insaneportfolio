@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Letter } from "@/components/letter/Letter";
 import { CONTACT } from "@/content/contact";
+import { letterBySlug, letters } from "@/content/letters";
 import { type Media, numbers, pitchBySlug, pitches } from "@/content/pitches";
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return pitches.map((p) => ({ slug: p.slug }));
+  return [...letters, ...pitches].map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const pitch = pitchBySlug((await params).slug);
+  const { slug } = await params;
+  const pitch = letterBySlug(slug) ?? pitchBySlug(slug);
   if (!pitch) return {};
   return { title: `For ${pitch.company}`, description: pitch.title, robots: { index: false, follow: false } };
 }
@@ -55,9 +58,12 @@ function Shot({ media, priority, zoom }: { media: Media; priority?: boolean; zoo
   );
 }
 
-/** A six-slide pitch to one startup (src/content/pitches/), unlisted and not indexed. */
+/** A page for one startup, unlisted and not indexed: a letter, or one of the older six-slide pitches. */
 export default async function PitchPage({ params }: { params: Promise<{ slug: string }> }) {
-  const pitch = pitchBySlug((await params).slug);
+  const { slug } = await params;
+  const letter = letterBySlug(slug);
+  if (letter) return <Letter letter={letter} />;
+  const pitch = pitchBySlug(slug);
   if (!pitch) notFound();
 
   return (

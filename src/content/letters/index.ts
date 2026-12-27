@@ -42,6 +42,7 @@ import { audit as finch } from "./finch/letter";
 import { audit as matic } from "./matic/letter";
 import { audit as engramme } from "./engramme/letter";
 import { audit as gofundme } from "./gofundme/letter";
+import { audit as sublime } from "./sublime/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -140,6 +141,7 @@ export const letters: (Letter | Audit)[] = [
   matic,
   engramme,
   gofundme,
+  sublime,
   crowdvolt,
   doji,
 ];

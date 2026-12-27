@@ -14,17 +14,25 @@ function Line({ label, children }: { label: string; children: React.ReactNode })
 }
 
 /** Their own screen, cropped from a public page. */
-export function Today(p: { src: string; alt: string; width: number; height: number; label: string }) {
+export function Today(p: {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  label: string;
+  /** A web page, not a phone: takes both columns. */
+  wide?: boolean;
+}) {
   return (
-    <figure className="w-full max-w-[320px]">
+    <figure className={p.wide ? "w-full sm:col-span-2" : "w-full max-w-[320px]"}>
       <figcaption className="mb-3 text-[15px] leading-[1.4] text-muted">{p.label}</figcaption>
       <Image
         src={p.src}
         alt={p.alt}
         width={p.width}
         height={p.height}
-        sizes="320px"
-        className="h-auto w-full rounded-b-[26px] rounded-t-[52px]"
+        sizes={p.wide ? "(min-width: 640px) 680px, 100vw" : "320px"}
+        className={`h-auto w-full ${p.wide ? "rounded-[14px]" : "rounded-b-[26px] rounded-t-[52px]"}`}
       />
     </figure>
   );

@@ -17,6 +17,7 @@ import { audit as luma } from "./luma/letter";
 import { audit as doomlingo } from "./doomlingo/letter";
 import { audit as anywhere } from "./anywhere/letter";
 import { audit as heyclicky } from "./heyclicky/letter";
+import { audit as quippy } from "./quippy/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -90,6 +91,7 @@ export const letters: (Letter | Audit)[] = [
   doomlingo,
   anywhere,
   heyclicky,
+  quippy,
   crowdvolt,
   doji,
 ];

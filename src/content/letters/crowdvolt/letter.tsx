@@ -1,61 +1,167 @@
-import { A, Quote } from "@/components/letter/Letter";
-import type { Letter } from "@/content/letters";
-import { Sketch } from "./Sketch";
+import { Today } from "@/components/letter/Audit";
+import { A } from "@/components/letter/Letter";
+import { Photo, Row, Screen, Small, Steps } from "@/components/letter/lofi";
+import type { Audit } from "@/content/letters";
+import { LateOffer } from "./LateOffer";
 
-export const letter: Letter = {
+const store = "https://apps.apple.com/us/app/id6784803198";
+
+export const audit: Audit = {
   slug: "crowdvolt",
   company: "CrowdVolt",
-  title: "the best time to make an offer is after doors",
+  title: "three things i'd fix first in crowdvolt",
   intro: (
     <>
       <p>
-        two people left you a review this fall about the same thing. you can buy and sell all night on
-        crowdvolt, but once the show starts you can&apos;t make an offer.
+        i&apos;m lucas, a systems design student at waterloo. i&apos;d like to be your product design or
+        design engineering intern in new york, summer 2027.
       </p>
-      <p>
-        i get why it might be off. an offer from 10 pm that somebody accepts at 2 am is a terrible surprise.
-        so this offer gets smaller through the night, and then it goes to bed.
-      </p>
-    </>
-  ),
-  body: (
-    <>
-      <Quote from="app store, 1 star, dec 3">
-        &quot;so you can buy and sell tickets the entire time but you can&apos;t make offers once it&apos;s
-        started? who designs this type of stuff?&quot;
-      </Quote>
-      <p>
-        a ticket is worth less at midnight than at ten, and everyone involved knows it. the person on the
-        couch would take $40 now. the person outside would pay $40 now. neither of them wants to keep
-        reopening the app to type a new number, so the line does it for them.
-      </p>
-      <p>
-        the end of the line matters more than the start. it&apos;s where you say &quot;after 2 i&apos;m not
-        coming&quot;, and it means a seller can trust that every offer they see is from someone still up.
-      </p>
-      <p>
-        what i&apos;d worry about is sellers just waiting for the bottom. so i wouldn&apos;t show them the
-        line, only what you&apos;d pay this minute. and it can&apos;t run past last entry, which you&apos;d
-        need from the venue. for a festival i&apos;d draw one line per day, because the other review was about
-        you only tracking the first one.
-      </p>
-      <p>
-        i&apos;m lucas, i study systems design at waterloo. last summer i was a design engineer at parrot (yc
-        f25) and shipped their onboarding. before that i designed pages for warframe that 1.4 million people
-        saw in two weeks. my own site has a newton&apos;s cradle on it with physics i wrote.
-      </p>
-      <p>
-        i read your{" "}
-        <A href="https://www.ycombinator.com/companies/crowdvolt/jobs/l6vrtC3-design-engineer">
-          design engineer
-        </A>{" "}
-        post, and the part about going from a sketch to a working prototype in hours is my favourite kind of
-        day. i&apos;m still in school, so could i do it as an internship in new york, summer 2027?
+      <p className="text-muted">
+        this is an outside view, from your <A href={store}>app store page</A> and all 39 written reviews on
+        it. 30 of those are 5 stars, so i went looking in the other nine.
       </p>
     </>
   ),
-  Sketch,
-  frame: "phone",
-  note: "theo never found the shoe.",
-  work: ["parrot", "passion-nails"],
+  findings: [
+    {
+      title: "offers close when the show starts",
+      today: (
+        <>
+          you can buy and sell all night, but not make an offer. two of the nine reviews are about this.
+          &quot;you can&apos;t make offers once it&apos;s started? who designs this type of stuff?&quot; (dec
+          3)
+        </>
+      ),
+      change:
+        "let offers run after doors, but make them shrink and expire. the buyer sets a start, a floor and a stop time. the seller only sees what each person would pay this minute.",
+      risk: "sellers could wait for the price to fall. so they never see the slope, just the current number. the stop time also can't go past last entry, which you'd need from the venue.",
+      measure: "tickets sold between doors and last entry, and how many accepted offers get refused.",
+      mock: <LateOffer />,
+    },
+    {
+      title: "sellers can't see when they'll be paid",
+      today: (
+        <>
+          one seller waited five days after the event and kept hearing &quot;we&apos;ll escalate this&quot;.
+          another sold through dice and was still asked for proof. a third gave you 3 stars because the payout
+          asked for too much.
+        </>
+      ),
+      change:
+        "one payout screen with a date on it from the moment the ticket sells. if it's held, say why, who has to act, and when the next update is.",
+      risk: "a date you miss is worse than no date. start with the ones you control, like dice transfers, and show a range for the rest.",
+      measure:
+        "support tickets per 100 sales that ask where the money is, and how many people sell a second time.",
+      mock: (
+        <>
+          <Screen label="right after the sale">
+            <div>
+              <Small>1 GA ticket, sold for $75</Small>
+              <p className="mt-1 text-[24px] font-bold leading-[1.15] tracking-[-0.02em]">
+                Paid by Tue, Dec 8
+              </p>
+            </div>
+            <Steps
+              items={[
+                { text: "Sold", when: "Fri 9:12 PM", done: true },
+                { text: "Buyer has the ticket", when: "Fri 9:13 PM, confirmed by DICE", done: true },
+                { text: "Show ends", when: "Sun 4:00 AM", now: true },
+                { text: "We send the money", when: "Mon, Dec 7" },
+                { text: "It's in your bank", when: "Tue, Dec 8" },
+              ]}
+            />
+            <div className="rounded-[14px] bg-[#f1f1f1] p-3">Nothing needed from you.</div>
+          </Screen>
+          <Screen label="when something's held">
+            <div>
+              <Small>1 GA ticket, sold for $75</Small>
+              <p className="mt-1 text-[24px] font-bold leading-[1.15] tracking-[-0.02em]">
+                On hold until Dec 10
+              </p>
+            </div>
+            <Steps
+              items={[
+                { text: "Sold", when: "Fri 9:12 PM", done: true },
+                { text: "Buyer says it didn't scan", when: "Sat 11:40 PM", done: true },
+                { text: "We're checking with the venue", when: "Next update Mon, 6 PM", now: true },
+                { text: "We send the money", when: "Wed, Dec 9 at the latest" },
+              ]}
+            />
+            <div className="rounded-[14px] bg-[#f1f1f1] p-3">
+              <b>Waiting on us.</b> A screenshot of the transfer would speed it up.
+            </div>
+          </Screen>
+        </>
+      ),
+    },
+    {
+      title: "the two prices don't say what they are",
+      today: (
+        <>
+          your own store screenshot reads buy $48, sell $75. if i could buy at 48 and sell at 75 i&apos;d do
+          it all day, so one of them means something else, and i can&apos;t tell which. ticket type only comes
+          up after you tap.
+        </>
+      ),
+      change:
+        'name the price, not just the action: cheapest ticket, best offer. list them by ticket type before the tap, since "before 11 pm" and vip aren\'t the same thing.',
+      risk: "it's a taller block on a screen that's mostly photo. i'd give up some photo for it on the event page and leave the feed cards alone.",
+      measure: "taps on buy or sell that end in a backed-out sheet.",
+      mock: (
+        <>
+          <Today
+            label="today, from your app store page"
+            src="/media/for/crowdvolt-listing.webp"
+            alt="CrowdVolt event page for John Summit with Buy $48 and Sell $75 buttons"
+            width={640}
+            height={906}
+          />
+          <Screen label="proposed">
+            <Photo label="artist photo" className="h-36" />
+            <div>
+              <p className="text-[20px] font-bold tracking-[-0.02em]">John Summit</p>
+              <Small>Sat, July 6, 3 PM, Island Pavilion</Small>
+            </div>
+            <div>
+              <div className="flex justify-between pb-2 text-[13px] text-[#5c5c5c]">
+                <span>Ticket</span>
+                <span className="flex gap-3 text-right">
+                  <span className="w-[72px]">Cheapest</span>
+                  <span className="w-[72px]">Best offer</span>
+                </span>
+              </div>
+              {[
+                ["GA before 11", "$48", "$39"],
+                ["GA", "$75", "$45"],
+                ["Backstage VIP", "$120", "$90"],
+              ].map(([name, buy, sell]) => (
+                <Row key={name}>
+                  <span>{name}</span>
+                  <span className="flex gap-3">
+                    <span className="grid h-9 w-[72px] place-items-center rounded-full bg-[#111] font-bold text-white">
+                      {buy}
+                    </span>
+                    <span className="grid h-9 w-[72px] place-items-center rounded-full border-[1.5px] border-[#111] font-bold">
+                      {sell}
+                    </span>
+                  </span>
+                </Row>
+              ))}
+            </div>
+          </Screen>
+        </>
+      ),
+    },
+  ],
+  smaller: [
+    'festivals: "why are they only tracking the first day?" (oct 2). a three-day festival should end three times, once per day.',
+    'buyers can "stall accepting the ticket, and then cancel without punishment" (nov 5). a 15 minute accept window that both sides can see would fix most of it.',
+    'a 5 star review asks for all-time sales history and a price graph (sept 24). it\'s also the best answer to "what should i offer?"',
+  ],
+  me: [
+    "parrot (yc f25), summer 2026: designed and built their onboarding, and shipped it to production.",
+    "digital extremes: product designer on warframe pages that 1.4 million people visited in two weeks.",
+    "my mom's nail salon: designed and built the booking site and the staff app.",
+  ],
+  work: ["passion-nails", "parrot"],
 };

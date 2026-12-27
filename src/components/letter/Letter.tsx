@@ -46,7 +46,7 @@ export function Shot(p: { src: string; alt: string; width: number; height: numbe
   );
 }
 
-const WORK = {
+export const WORK = {
   parrot: {
     href: "https://parrotapp.com",
     text: "onboarding for polly, at parrot (yc f25)",

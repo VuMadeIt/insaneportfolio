@@ -1,6 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import type { WorkKey } from "@/components/letter/Letter";
-import { letter as crowdvolt } from "./crowdvolt/letter";
+import { audit as crowdvolt } from "./crowdvolt/letter";
 import { letter as doji } from "./doji/letter";
 import { letter as flick } from "./flick/letter";
 import { letter as howbout } from "./howbout/letter";
@@ -36,7 +36,31 @@ export type Letter = {
   work: [WorkKey, WorkKey];
 };
 
-export const letters: Letter[] = [
+/**
+ * The format that replaces the letter (Dec 27): a short product audit with lo-fi mockups. Say only what
+ * can be seen from outside, and where.
+ */
+export type Audit = {
+  slug: string;
+  company: string;
+  title: string;
+  intro: ReactNode;
+  findings: {
+    title: string;
+    /** What happens now, with the evidence. */
+    today: ReactNode;
+    change: ReactNode;
+    risk: ReactNode;
+    measure: ReactNode;
+    /** One or two lo-fi screens, or their screen beside the changed one. */
+    mock: ReactNode;
+  }[];
+  smaller: ReactNode[];
+  me: ReactNode[];
+  work: [WorkKey, WorkKey];
+};
+
+export const letters: (Letter | Audit)[] = [
   retro,
   pifyi,
   shelf,

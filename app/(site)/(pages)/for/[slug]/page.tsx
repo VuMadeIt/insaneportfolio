@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { Audit } from "@/components/letter/Audit";
 import { Letter } from "@/components/letter/Letter";
 import { CONTACT } from "@/content/contact";
 import { letterBySlug, letters } from "@/content/letters";
@@ -62,7 +63,7 @@ function Shot({ media, priority, zoom }: { media: Media; priority?: boolean; zoo
 export default async function PitchPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const letter = letterBySlug(slug);
-  if (letter) return <Letter letter={letter} />;
+  if (letter) return "findings" in letter ? <Audit audit={letter} /> : <Letter letter={letter} />;
   const pitch = pitchBySlug(slug);
   if (!pitch) notFound();
 

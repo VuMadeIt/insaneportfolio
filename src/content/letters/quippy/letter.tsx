@@ -18,9 +18,8 @@ export const audit: Audit = {
         full time yet, but i&apos;d like to be your product design or design engineering intern, summer 2027.
       </p>
       <p className="text-muted">
-        this is an outside view, on december 27: your site, your mission page, your store page and the
-        designer post. nobody has written a review in the us store yet, so there are no user quotes, and some
-        of this may already be in the app.
+        this is an outside view, on december 27: your site, your mission page, the designer post, your store
+        page and the six written reviews on it. some of this may already be in the app.
       </p>
     </>
   ),
@@ -31,7 +30,8 @@ export const audit: Audit = {
         <>
           a session is a scene, a talk with an ai partner, a replay and a drill. then the next scene asks a
           little more. your site promises a first new friend by week 9, but it doesn&apos;t show a step where
-          you talk to anybody.
+          you talk to anybody. one reviewer who moved to sf says quippy helped, and &quot;now i have a new
+          friend group&quot; (aug 12). the part in between is the part to design.
         </>
       ),
       change:
@@ -127,7 +127,7 @@ export const audit: Audit = {
   smaller: [
     'your timeline ends in "a full social life" at week 12. someone at week 12 without one will blame themselves. promise the reps, not the friends.',
     "the scene card tells you your goal before you start. sometimes hide it, and ask after what they think the other person wanted.",
-    '"say nothing" is a real choice in the kai scene, and it\'s a good one. let it win sometimes.',
+    'a dec 1 review says scene dialogue was "buggy, repetitive" and asks for human writers. you\'re hiring a conversation designer, so put their name on every scene they write.',
   ],
   me: [
     "i film reels with strangers: chess, soccer, climbing. my first youtube video comes out the first week of january.",

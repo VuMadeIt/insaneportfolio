@@ -3,6 +3,7 @@ import { A } from "@/components/letter/Letter";
 import { Mock, Row, Screen, Small } from "@/components/letter/lofi";
 import type { Audit } from "@/content/letters";
 import { Ask } from "./Ask";
+import { Door } from "./Door";
 import { Fog } from "./Fog";
 
 export const audit: Audit = {
@@ -17,8 +18,8 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is an outside view, on december 27: <A href="https://anywhere.place">your site</A>, your store
-        page, your launch post and your privacy policy. nobody has written a review yet, so there are no user
-        quotes here. some of this may already be in the app.
+        page, your launch post, your privacy policy and 11 written app store reviews (10 us, 1 uk). most like
+        how the map looks. some of this may already be in the app.
       </p>
     </>
   ),
@@ -93,59 +94,27 @@ export const audit: Audit = {
       ),
     },
     {
-      title: "the plan had times, the map has pins",
+      title: "the door asks for a number before there's a map",
       today: (
         <>
-          in your demo chatgpt plans shibuya by the hour: hachikō at 14:00, a rooftop at 17:00 for the sunset.
-          in the store screenshot the trip is seven places, and a pin says who added it. i can&apos;t see the
-          times, or the reason for each stop.
+          four of the 11 reviews are about this. &quot;i don&apos;t want to give my phone number&quot; (nov
+          7). &quot;app shouldn&apos;t require this for use&quot; (nov 10). your replies explain it: the
+          number is the login, and it&apos;s how friends find you. that&apos;s a good reason, but people read
+          it after they&apos;ve already left.
         </>
       ),
       change:
-        "keep the one thing that can't move, the sunset, and let the rest bend around it. when they're late, say what to drop.",
-      risk: "a map that nags ruins a trip. so it speaks once, only when the fixed thing is in danger, and never about anything else.",
-      measure: "trips where people reach the stop they marked as fixed.",
-      mock: (
-        <>
-          <Screen label="proposed: the trip, with a reason to hurry">
-            <Small>Shibuya, this afternoon</Small>
-            <div>
-              <Row>
-                <span>Hachikō</span>
-                <span>any time</span>
-              </Row>
-              <Row>
-                <span>The crossing</span>
-                <span>any time</span>
-              </Row>
-              <Row>
-                <span>Coffee</span>
-                <span>if there&apos;s time</span>
-              </Row>
-              <Row strong>
-                <span>Rooftop, for sunset</span>
-                <span>by 17:00</span>
-              </Row>
-            </div>
-            <Small>Hold a stop to make it the one that can&apos;t move.</Small>
-          </Screen>
-          <Screen label="at 16:20, still at the crossing">
-            <p className="text-[24px] font-bold leading-[1.15] tracking-[-0.02em]">
-              Skip coffee and you&apos;ll see the sunset
-            </p>
-            <span>The rooftop is a 6 minute walk. There&apos;s usually a line.</span>
-            <Mock>Go to the rooftop</Mock>
-            <Mock quiet>We&apos;d rather have coffee</Mock>
-            <Small>It won&apos;t ask again today.</Small>
-          </Screen>
-        </>
-      ),
+        "make their own map first, from their photos, with nothing to sign up for. ask for the number when they want to see a friend, and say there what it's for.",
+      risk: "some people will stay alone on their map and never add a friend. and a map that only lives on one phone can get lost, so offer the number again as a way to keep it.",
+      measure:
+        "people who get to a map in the first minute, and how many of them add a number within a week.",
+      mock: <Door />,
     },
   ],
   smaller: [
     "your policy says becoming friends can start sharing location. start with the city only, and let people move closer when they want to.",
     "a connected ai can read messages, history and calendar, and send messages. if it isn't there yet, start each one with saved places only and a switch for the rest.",
-    "3.8 stars from 23 ratings, and nobody wrote why. after someone finds a saved place again, ask what's missing and send it to charly, not the store.",
+    "a nov 3 review says only some cities get the special drawings. where a city is still plain, say it's coming and let people ask for theirs.",
   ],
   me: [
     "my portfolio opens on a newton's cradle you can grab. i wrote the physics for it.",

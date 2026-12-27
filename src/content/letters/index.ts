@@ -37,6 +37,7 @@ import { audit as born } from "./born/letter";
 import { audit as candle } from "./candle/letter";
 import { audit as streamable } from "./streamable/letter";
 import { audit as boldvoice } from "./boldvoice/letter";
+import { audit as tolan } from "./tolan/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -130,6 +131,7 @@ export const letters: (Letter | Audit)[] = [
   candle,
   streamable,
   boldvoice,
+  tolan,
   crowdvolt,
   doji,
 ];

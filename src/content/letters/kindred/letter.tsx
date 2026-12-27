@@ -44,8 +44,8 @@ export const letter: Letter = {
       </p>
       <p>
         i&apos;m lucas, a systems design student at waterloo. i built onboarding at parrot (yc f25) last
-        summer, and a booking site for my mom&apos;s nail salon, where i learned how much people hate waiting
-        to hear back. i also make videos with people i&apos;ve just met.
+        summer, and the booking site and staff app for my mom&apos;s nail salon. i also make videos with
+        people i&apos;ve just met.
       </p>
       <p>
         your <A href="https://jobs.ashbyhq.com/kindred">open roles</A> are remote in the us or canada, and

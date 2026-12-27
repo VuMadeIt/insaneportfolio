@@ -120,3 +120,14 @@ export function Steps({ items }: { items: { text: string; when: string; done?: b
     </ol>
   );
 }
+
+/** Looks like a button, isn't one: for screens that only show a state. */
+export function Mock({ children, quiet }: { children: React.ReactNode; quiet?: boolean }) {
+  return (
+    <span
+      className={`grid h-11 place-items-center rounded-full px-4 text-[15px] font-bold ${quiet ? "border-[1.5px] border-[#111]" : "bg-[#111] text-white"}`}
+    >
+      {children}
+    </span>
+  );
+}

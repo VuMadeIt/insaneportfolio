@@ -3,15 +3,15 @@ import type { WorkKey } from "@/components/letter/Letter";
 import { audit as crowdvolt } from "./crowdvolt/letter";
 import { letter as doji } from "./doji/letter";
 import { letter as flick } from "./flick/letter";
-import { letter as howbout } from "./howbout/letter";
-import { letter as kindred } from "./kindred/letter";
+import { audit as howbout } from "./howbout/letter";
+import { audit as kindred } from "./kindred/letter";
 import { letter as locket } from "./locket/letter";
 import { letter as mochi } from "./mochi/letter";
 import { letter as wavedash } from "./wavedash/letter";
 import { letter as pifyi } from "./pifyi/letter";
-import { letter as shelf } from "./shelf/letter";
+import { audit as shelf } from "./shelf/letter";
 import { letter as status } from "./status/letter";
-import { letter as tunesimo } from "./tunesimo/letter";
+import { audit as tunesimo } from "./tunesimo/letter";
 import { letter as retro } from "./retro/letter";
 
 /**

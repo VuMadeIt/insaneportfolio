@@ -24,7 +24,7 @@ export const audit: Audit = {
         this is an outside view, from your{" "}
         <A href="https://apps.apple.com/us/app/id1638906106">app store page</A>, your help pages and the 177
         written reviews since november (us, uk and canada). more than half mention airbuds or the new name.
-        you&apos;ve read enough of those, so i looked at what else is in there.
+        you&apos;ve read enough of those, so this is about what else is in there.
       </p>
     </>
   ),

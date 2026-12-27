@@ -17,9 +17,8 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is an outside view, from your{" "}
-        <A href="https://apps.apple.com/us/app/id6482482498">app store page</A> and all 46 written reviews i
-        could find (us, uk and canada). 33 of them are 5 stars. the newest one is 1 star, and it&apos;s the
-        second thing here.
+        <A href="https://apps.apple.com/us/app/id6482482498">app store page</A> and 46 written reviews (us, uk
+        and canada). 33 of them are 5 stars. the newest one is 1 star, and it&apos;s the second thing here.
       </p>
     </>
   ),

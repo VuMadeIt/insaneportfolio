@@ -54,9 +54,9 @@ export const audit: Audit = {
       title: "a like looks like a vote, and isn't one",
       today: (
         <>
-          under a festival film i see like, tip, share and workflow. the $2,000 audience choice goes to the
-          most votes, and voting is only in february, for signed-in people, one vote per film. i couldn&apos;t
-          find any of that on the film page.
+          under a festival film there&apos;s like, tip, share and workflow. the $2,000 audience choice goes to
+          the most votes, and voting is only in february, for signed-in people, one vote per film. none of
+          that is on the film page.
         </>
       ),
       change:
@@ -103,7 +103,7 @@ export const audit: Audit = {
       today: (
         <>
           people can open how a film was made and that&apos;s the thing nobody else has. but it&apos;s a grey
-          button between share and the supporters, with a number i had to guess the meaning of.
+          button between share and the supporters, with a number nobody explains.
         </>
       ),
       change:

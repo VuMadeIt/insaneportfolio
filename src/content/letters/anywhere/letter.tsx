@@ -29,7 +29,7 @@ export const audit: Audit = {
         <>
           &quot;tell me when maya leaves work&quot; is on your site and your store page. your policy says an
           ai you connect can read what friends share with you, and what it does with that is up to its
-          provider. so maya said yes to a friend, and now an ai can watch her. i couldn&apos;t find a screen
+          provider. so maya said yes to a friend, and now an ai can watch her. neither page shows a screen
           where she finds out.
         </>
       ),

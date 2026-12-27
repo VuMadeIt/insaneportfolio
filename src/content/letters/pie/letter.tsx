@@ -17,9 +17,9 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is an outside view, on december 27: your website signed out, your{" "}
-        <A href="https://apps.apple.com/us/app/id1509667820">app store page</A> and all 162 written reviews i
-        could find (us, uk and canada). 105 of them are 5 stars. i live in toronto, so i couldn&apos;t go to
-        anything. that&apos;s the first one.
+        <A href="https://apps.apple.com/us/app/id1509667820">app store page</A> and 162 written reviews (us,
+        uk and canada). 105 of them are 5 stars. i live in toronto, where there&apos;s nothing to go to.
+        that&apos;s the first one.
       </p>
     </>
   ),
@@ -57,7 +57,7 @@ export const audit: Audit = {
         <>
           <Today
             wide
-            label="today, a plan on getpie.app. i blurred the people"
+            label="today, a plan on getpie.app, people blurred"
             src="/media/for/pie-plan-page.webp"
             alt="A Pie plan page showing five people going and a view on partiful button"
             width={1280}

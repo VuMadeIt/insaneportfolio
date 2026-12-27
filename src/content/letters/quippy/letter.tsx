@@ -30,8 +30,8 @@ export const audit: Audit = {
       today: (
         <>
           a session is a scene, a talk with an ai partner, a replay and a drill. then the next scene asks a
-          little more. your site promises a first new friend by week 9, but i couldn&apos;t find the step
-          where you talk to anybody.
+          little more. your site promises a first new friend by week 9, but it doesn&apos;t show a step where
+          you talk to anybody.
         </>
       ),
       change:
@@ -127,7 +127,7 @@ export const audit: Audit = {
   smaller: [
     'your timeline ends in "a full social life" at week 12. someone at week 12 without one will blame themselves. promise the reps, not the friends.',
     "the scene card tells you your goal before you start. sometimes hide it, and ask after what they think the other person wanted.",
-    '"say nothing" is a real choice in the kai scene, and i love that. let it win sometimes.',
+    '"say nothing" is a real choice in the kai scene, and it\'s a good one. let it win sometimes.',
   ],
   me: [
     "i film reels with strangers: chess, soccer, climbing. my first youtube video comes out the first week of january.",

@@ -15,8 +15,8 @@ export const audit: Audit = {
         build product. i&apos;d like to be your product design or design engineering intern, summer 2027.
       </p>
       <p className="text-muted">
-        this is an outside view, on december 27: your store page, your site, and all 61 written app store
-        reviews i could find. 43 of them are 4 or 5 stars, and a lot of the others still like the idea.
+        this is an outside view, on december 27: your store page, your site, and 61 written app store reviews.
+        43 of them are 4 or 5 stars, and a lot of the others still like the idea.
       </p>
     </>
   ),

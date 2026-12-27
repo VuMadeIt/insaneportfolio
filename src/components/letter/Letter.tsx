@@ -89,8 +89,8 @@ export function Letter({ letter }: { letter: LetterData }) {
         </div>
       </article>
 
-      <section aria-label="other things i've made" className="px-[var(--gutter)] pb-[clamp(72px,12vh,140px)]">
-        <p className="mb-6 text-muted">other things i&apos;ve made</p>
+      <section aria-label="things i've made" className="px-[var(--gutter)] pb-[clamp(72px,12vh,140px)]">
+        <p className="mb-6 text-muted">things i&apos;ve made</p>
         <ul className="grid gap-8 md:grid-cols-2">
           {letter.work.map((key) => {
             const w = WORK[key];

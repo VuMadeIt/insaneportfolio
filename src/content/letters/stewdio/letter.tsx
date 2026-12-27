@@ -18,8 +18,7 @@ export const audit: Audit = {
       <p className="text-muted">
         this is an outside view, signed out, on december 27: your site, your{" "}
         <A href="https://www.stewdio.ai/community">community page</A> and your{" "}
-        <A href="https://docs.stewdio.ai/">docs</A>. i haven&apos;t been inside the editor, so i stayed out of
-        it.
+        <A href="https://docs.stewdio.ai/">docs</A>. nothing here is about the inside of the editor.
       </p>
     </>
   ),
@@ -84,7 +83,7 @@ export const audit: Audit = {
       title: "the community is blake",
       today: (
         <>
-          the page says blocks are &quot;published by people using stewdio&quot;. all 24 i could see are by
+          the page says blocks are &quot;published by people using stewdio&quot;. all 24 on the page are by
           @blake. they&apos;re good, which makes it a hard room to post your first one in.
         </>
       ),
@@ -130,7 +129,7 @@ export const audit: Audit = {
   ],
   smaller: [
     'a lot of names start with "abstract geometry", and the cards cut them off right after it. put the part that\'s different first.',
-    'every block i saw is typed "composition". sort them by what you bring: photos, words, or nothing.',
+    'every block on the page is typed "composition". sort them by what you bring: photos, words, or nothing.',
     'the setup check asks people to paste read_documentation({ topic: "overview" }). "list my stewdio files" would tell them the same thing.',
   ],
   me: [

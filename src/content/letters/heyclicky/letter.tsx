@@ -16,8 +16,7 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is from your site and your <A href="https://www.heyclicky.com/changelog">whole changelog</A>, on
-        december 27. i looked for each of these in it and didn&apos;t find them. if one already shipped, tell
-        me.
+        december 27. none of these three were in it. if one already shipped, tell me.
       </p>
     </>
   ),
@@ -27,8 +26,8 @@ export const audit: Audit = {
       today: (
         <>
           your changelog calls it an ai teacher, and learning is one of the biggest things people use it for.
-          a walkthrough rings the button, waits for the click and moves on, for up to 15 steps. i
-          couldn&apos;t find anything about what happens when you ask for the same thing again next week.
+          a walkthrough rings the button, waits for the click and moves on, for up to 15 steps. the changelog
+          doesn&apos;t say what happens when you ask for the same thing again next week.
         </>
       ),
       change:
@@ -116,7 +115,7 @@ export const audit: Audit = {
       today: (
         <>
           agents type, click, upload files and work through two weeks of email. the changelog has retry, stop,
-          steer and not now. i couldn&apos;t find undo, or a list of what a finished job changed.
+          steer and not now. it doesn&apos;t mention undo, or a list of what a finished job changed.
         </>
       ),
       change:

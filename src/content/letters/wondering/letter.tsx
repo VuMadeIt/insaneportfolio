@@ -18,7 +18,7 @@ export const audit: Audit = {
       <p className="text-muted">
         this is an outside view, signed out, on december 27: the free preview of lesson one in{" "}
         <A href="https://wondering.app/learn/the-design-of-everyday-things">the design of everyday things</A>,
-        and all 19 written app store reviews i could find. 17 of them are 5 stars.
+        and 19 written app store reviews. 17 of them are 5 stars.
       </p>
     </>
   ),
@@ -68,8 +68,8 @@ export const audit: Audit = {
       today: (
         <>
           the only 1 star review saw &quot;people with three arms&quot;, then decided the parts they
-          hadn&apos;t understood &quot;straight up don&apos;t make sense&quot; (oct 20). i didn&apos;t find a
-          way to say so from inside the lesson.
+          hadn&apos;t understood &quot;straight up don&apos;t make sense&quot; (oct 20). the free preview has
+          no way to say so from inside the lesson.
         </>
       ),
       change:

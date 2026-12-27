@@ -18,8 +18,8 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is an outside view, from your{" "}
-        <A href="https://apps.apple.com/us/app/id6737292650">app store page</A> and all 54 written reviews i
-        could find (us, uk and canada). 23 of them are 5 stars.
+        <A href="https://apps.apple.com/us/app/id6737292650">app store page</A> and 54 written reviews (us, uk
+        and canada). 23 of them are 5 stars.
       </p>
     </>
   ),
@@ -57,8 +57,8 @@ export const audit: Audit = {
       today: (
         <>
           that&apos;s one screen on your store page. someone asked for a max price per category this month
-          (dec 12), and two older reviews wish more of it was in reach. the price filter i can see is further
-          down, under &quot;shop similar&quot;.
+          (dec 12), and two older reviews wish more of it was in reach. the price filter is further down,
+          under &quot;shop similar&quot;.
         </>
       ),
       change:

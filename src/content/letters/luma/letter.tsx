@@ -17,9 +17,8 @@ export const audit: Audit = {
       </p>
       <p className="text-muted">
         this is an outside view, signed out, on december 27: four events on{" "}
-        <A href="https://luma.com/toronto">luma.com/toronto</A> and the 302 written app store reviews i could
-        find. 240 of them are 4 or 5 stars. people love how it looks, so this is about the waiting and the
-        guessing.
+        <A href="https://luma.com/toronto">luma.com/toronto</A> and 302 written app store reviews. 240 of them
+        are 4 or 5 stars. people love how it looks, so this is about the waiting and the guessing.
       </p>
     </>
   ),
@@ -93,7 +92,8 @@ export const audit: Audit = {
         <>
           two recent 1 star reviews. one left to copy the sign in code, and the app had gone &quot;back to
           registration start&quot; (nov 29). the other tapped an event in an email and landed on the
-          app&apos;s home page, with a browser open too (dec 10). i haven&apos;t reproduced either one.
+          app&apos;s home page, with a browser open too (dec 10). both are the reviewers&apos; words, not
+          something tested here.
         </>
       ),
       change:

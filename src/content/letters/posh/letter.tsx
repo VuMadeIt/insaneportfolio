@@ -17,8 +17,8 @@ export const audit: Audit = {
       <p className="text-muted">
         this is an outside view, on december 27: your{" "}
         <A href="https://apps.apple.com/us/app/id1556928106">app store page</A>, your{" "}
-        <A href="https://support.posh.vip/en/">help center</A> and the last 301 written reviews i could find
-        (us, uk and canada). 145 are 5 stars and 119 are 1 star. 31 of the unhappy ones mention a refund.
+        <A href="https://support.posh.vip/en/">help center</A> and 301 recent written reviews (us, uk and
+        canada). 145 are 5 stars and 119 are 1 star. 31 of the unhappy ones mention a refund.
       </p>
     </>
   ),

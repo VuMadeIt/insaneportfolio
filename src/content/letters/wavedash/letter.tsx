@@ -147,7 +147,7 @@ export const audit: Audit = {
       title: "when a game won't start, the page gives up",
       today: (
         <>
-          i loaded sumbasurf in an automated edge browser, which is a weird visitor. it said it couldn&apos;t
+          opened in an automated edge browser, which is a weird visitor, sumbasurf said it couldn&apos;t
           initialize the session, and to reload, disable privacy extensions or try another browser. real
           people with old laptops will see that box too.
         </>
@@ -215,7 +215,7 @@ export const audit: Audit = {
   me: [
     "digital extremes: product designer on warframe pages that 1.4 million people visited in two weeks.",
     "parrot (yc f25), summer 2026: designed and built their onboarding, and shipped it to production.",
-    "my portfolio opens on a newton's cradle you can grab. i wrote the physics for it, and for the little skate game up there.",
+    "my portfolio opens on a newton's cradle you can grab. i wrote the physics for it.",
   ],
   work: ["parrot", "sweaterify"],
 };

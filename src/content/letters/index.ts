@@ -34,6 +34,7 @@ import { audit as pickle } from "./pickle/letter";
 import { audit as yope } from "./yope/letter";
 import { audit as palmier } from "./palmier/letter";
 import { audit as born } from "./born/letter";
+import { audit as candle } from "./candle/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -124,6 +125,7 @@ export const letters: (Letter | Audit)[] = [
   yope,
   palmier,
   born,
+  candle,
   crowdvolt,
   doji,
 ];

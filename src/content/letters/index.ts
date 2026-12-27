@@ -19,6 +19,7 @@ import { audit as anywhere } from "./anywhere/letter";
 import { audit as heyclicky } from "./heyclicky/letter";
 import { audit as quippy } from "./quippy/letter";
 import { audit as onestop } from "./onestop/letter";
+import { audit as mixy } from "./mixy/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -94,6 +95,7 @@ export const letters: (Letter | Audit)[] = [
   heyclicky,
   quippy,
   onestop,
+  mixy,
   crowdvolt,
   doji,
 ];

@@ -5,12 +5,12 @@ import { audit as doji } from "./doji/letter";
 import { letter as flick } from "./flick/letter";
 import { audit as howbout } from "./howbout/letter";
 import { audit as kindred } from "./kindred/letter";
-import { letter as locket } from "./locket/letter";
+import { audit as locket } from "./locket/letter";
 import { letter as mochi } from "./mochi/letter";
 import { letter as wavedash } from "./wavedash/letter";
-import { letter as pifyi } from "./pifyi/letter";
+import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
-import { letter as status } from "./status/letter";
+import { audit as status } from "./status/letter";
 import { audit as tunesimo } from "./tunesimo/letter";
 import { audit as retro } from "./retro/letter";
 

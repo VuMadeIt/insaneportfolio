@@ -24,6 +24,7 @@ import { audit as audora } from "./audora/letter";
 import { audit as kaya } from "./kaya/letter";
 import { audit as timeleft } from "./timeleft/letter";
 import { audit as stompers } from "./stompers/letter";
+import { audit as sweatpals } from "./sweatpals/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -104,6 +105,7 @@ export const letters: (Letter | Audit)[] = [
   kaya,
   timeleft,
   stompers,
+  sweatpals,
   crowdvolt,
   doji,
 ];

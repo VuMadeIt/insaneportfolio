@@ -1,0 +1,29 @@
+import type { ComponentType, ReactNode } from "react";
+import type { WorkKey } from "@/components/letter/Letter";
+import { letter as retro } from "./retro/letter";
+
+/**
+ * Letters at /for/<slug>, one folder per startup: what Lucas noticed and a small working sketch of
+ * the fix. They replace the six-slide pitches (src/content/pitches) for new startups. Lowercase on
+ * purpose. Every number is public, or from his own work.
+ */
+export type Letter = {
+  slug: string;
+  company: string;
+  /** The idea in one plain line. Page heading and link preview. */
+  title: string;
+  /** Beside the sketch, above the fold: what was seen and what the sketch does. */
+  intro: ReactNode;
+  /** The rest of the letter, ending with the ask. */
+  body: ReactNode;
+  Sketch: ComponentType;
+  frame: "phone" | "web";
+  /** One line under the sketch: what to try. */
+  note: string;
+  /** Two pieces of his work that suit this startup. */
+  work: [WorkKey, WorkKey];
+};
+
+export const letters: Letter[] = [retro];
+
+export const letterBySlug = (slug: string) => letters.find((l) => l.slug === slug);

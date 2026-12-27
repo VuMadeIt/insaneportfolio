@@ -26,6 +26,7 @@ import { audit as timeleft } from "./timeleft/letter";
 import { audit as stompers } from "./stompers/letter";
 import { audit as sweatpals } from "./sweatpals/letter";
 import { audit as rodeo } from "./rodeo/letter";
+import { audit as podiums } from "./podiums/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -108,6 +109,7 @@ export const letters: (Letter | Audit)[] = [
   stompers,
   sweatpals,
   rodeo,
+  podiums,
   crowdvolt,
   doji,
 ];

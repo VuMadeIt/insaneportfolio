@@ -10,6 +10,7 @@ import { audit as mochi } from "./mochi/letter";
 import { audit as wavedash } from "./wavedash/letter";
 import { audit as stewdio } from "./stewdio/letter";
 import { audit as mozi } from "./mozi/letter";
+import { audit as pie } from "./pie/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -76,6 +77,7 @@ export const letters: (Letter | Audit)[] = [
   wavedash,
   stewdio,
   mozi,
+  pie,
   crowdvolt,
   doji,
 ];

@@ -9,7 +9,7 @@ export const letter: Letter = {
   intro: (
     <>
       <p>
-        since october, 33 of the 75 written reviews i could find for howbout are about colour. (us, uk and
+        since october, 33 of the 75 written reviews i could find for howbout mention colour. (us, uk and
         canada app stores.) some are about paying. the saddest ones are about opening the app and finding
         everything grey.
       </p>
@@ -42,9 +42,9 @@ export const letter: Letter = {
         than people who got moved.
       </p>
       <p>
-        i&apos;m lucas. i study systems design at waterloo in canada, and my last two jobs were building
-        onboarding at parrot (yc f25) and designing pages for warframe, where 1.4 million people showed up in
-        two weeks. i&apos;m also the friend with the camera.
+        i&apos;m lucas. i study systems design at waterloo in canada, and i&apos;ve built onboarding at parrot
+        (yc f25) and designed pages for warframe, where 1.4 million people showed up in two weeks. i&apos;m
+        also the friend with the camera.
       </p>
       <p>
         do you ever take interns from this far away? i&apos;d love to do summer 2027 with you as a design

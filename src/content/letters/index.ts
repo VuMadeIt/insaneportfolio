@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import type { WorkKey } from "@/components/letter/Letter";
+import { letter as flick } from "./flick/letter";
 import { letter as howbout } from "./howbout/letter";
 import { letter as kindred } from "./kindred/letter";
 import { letter as locket } from "./locket/letter";
@@ -31,6 +32,6 @@ export type Letter = {
   work: [WorkKey, WorkKey];
 };
 
-export const letters: Letter[] = [retro, pifyi, shelf, status, tunesimo, locket, kindred, howbout];
+export const letters: Letter[] = [retro, pifyi, shelf, status, tunesimo, locket, kindred, howbout, flick];
 
 export const letterBySlug = (slug: string) => letters.find((l) => l.slug === slug);

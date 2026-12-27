@@ -12,6 +12,7 @@ import { audit as stewdio } from "./stewdio/letter";
 import { audit as mozi } from "./mozi/letter";
 import { audit as pie } from "./pie/letter";
 import { audit as posh } from "./posh/letter";
+import { audit as wondering } from "./wondering/letter";
 import { audit as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { audit as status } from "./status/letter";
@@ -80,6 +81,7 @@ export const letters: (Letter | Audit)[] = [
   mozi,
   pie,
   posh,
+  wondering,
   crowdvolt,
   doji,
 ];

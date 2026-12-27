@@ -1,6 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { WorkKey } from "@/components/letter/Letter";
 import { letter as crowdvolt } from "./crowdvolt/letter";
+import { letter as doji } from "./doji/letter";
 import { letter as flick } from "./flick/letter";
 import { letter as howbout } from "./howbout/letter";
 import { letter as kindred } from "./kindred/letter";
@@ -48,6 +49,7 @@ export const letters: Letter[] = [
   mochi,
   wavedash,
   crowdvolt,
+  doji,
 ];
 
 export const letterBySlug = (slug: string) => letters.find((l) => l.slug === slug);

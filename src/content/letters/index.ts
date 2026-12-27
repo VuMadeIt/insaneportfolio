@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { WorkKey } from "@/components/letter/Letter";
 import { audit as crowdvolt } from "./crowdvolt/letter";
-import { letter as doji } from "./doji/letter";
+import { audit as doji } from "./doji/letter";
 import { letter as flick } from "./flick/letter";
 import { audit as howbout } from "./howbout/letter";
 import { audit as kindred } from "./kindred/letter";
@@ -12,7 +12,7 @@ import { letter as pifyi } from "./pifyi/letter";
 import { audit as shelf } from "./shelf/letter";
 import { letter as status } from "./status/letter";
 import { audit as tunesimo } from "./tunesimo/letter";
-import { letter as retro } from "./retro/letter";
+import { audit as retro } from "./retro/letter";
 
 /**
  * Letters at /for/<slug>, one folder per startup: what Lucas noticed and a small working sketch of

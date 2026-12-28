@@ -383,6 +383,52 @@ export const passionNails: CaseStudy = {
       caption: "A returning customer books a pedicure.",
     },
     {
+      id: "switch",
+      label: "Design decision",
+      headline: "Customers didn't have to change overnight.",
+      body: [
+        "Regulars still call. My mom adds them in the app, and they get a text with a link to change or cancel, which is how they find out the site exists. The staff app installs on a phone or tablet, so it opens like any other app.",
+      ],
+      visual: {
+        kind: "diagram",
+        cols: 4,
+        minWidth: 960,
+        nodes: [
+          { id: "call", text: "A regular calls, like always", col: 0, row: 0, tone: "white" },
+          {
+            id: "add",
+            text: "My mom adds them in the app",
+            sub: "day, time and phone number",
+            col: 1,
+            row: 0,
+            tone: "white",
+          },
+          {
+            id: "text",
+            text: "They get a text that they're booked",
+            sub: "with a link to their booking",
+            col: 2,
+            row: 0,
+            tone: "accent",
+          },
+          {
+            id: "site",
+            text: "They change or cancel on the site",
+            sub: "and can book there next time",
+            col: 3,
+            row: 0,
+            tone: "white",
+          },
+        ],
+        edges: [
+          { from: "call", to: "add" },
+          { from: "add", to: "text" },
+          { from: "text", to: "site", tone: "accent" },
+        ],
+      },
+      caption: "From a phone call to the site.",
+    },
+    {
       id: "texts",
       label: "Design decision",
       headline: "Every text fits in one SMS.",

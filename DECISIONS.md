@@ -905,3 +905,19 @@ Lucas's notes after revision 4, with his Q&A answers. PLAN.md Part 14 is the spe
   Films get a full-screen button (the video element itself on iPhone, the only thing iOS allows).
 - **Wrapped pills** found by `scripts/pills.mjs`: Shufflr's and Ripple's diagram chips wrapped on
   phones and bulged; a wrapping chip now has a fixed 16 px corner and 14 px text.
+
+### Revision 11: the /work list and its covers, judged as a recruiter would (2026-12-30)
+- **Added Woolworld**, the strongest build that wasn't on the site: a whole 3D game world made in code.
+- **Removed Creators Collective** (no work to show yet; the role stays on About) and **Google song search**
+  (one near-empty screen). A short list where everything holds up reads better than a long one.
+- **Order of selected projects:** shipped work and companies first (Passion Nails, Hack Canada, Maple Leaf,
+  Parrot, Warframe), then things I made for the joy of it, then the hackathon project without a prize.
+- **SolarScore** opens on the product and ends on the report's own numbers (92 / 100, $4,925 a month, 12.7
+  years) over its own roof outline.
+- **A cover has about 340 px and two seconds**, so each one shows one idea, large: Japan is the pet rotting
+  and reviving (the showcase's real demo, laid out wide), Asper is the question, the draft and the approval
+  (the real app on its sample data), Sweaterify pulls back from the fibres to the pattern, Frictionless
+  keeps its two readable screens. Maple Leaf's screens are confidential and blurred, so its cover is an
+  illustration of what changed: the emails and row labels are made up, the $14M+ is not.
+- Filmed frame by frame on a fake clock from local copies of each repository, 1600x900, tagged BT.709. New posters
+  got new names (`*-cover.webp`), since Next's image cache keeps the old file for an unchanged name.

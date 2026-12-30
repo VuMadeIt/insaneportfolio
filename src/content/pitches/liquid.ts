@@ -14,7 +14,7 @@ export const liquid: Pitch = {
       "i film reels every week, so my camera roll is full of liquid material",
     ],
     media: {
-      src: "/media/work/japan.webp",
+      src: "/media/work/japan-cover.webp",
       alt: "Lucas's Japan trip project",
       width: 1920,
       height: 1080,

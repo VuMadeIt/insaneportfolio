@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ExhibitMedia } from "@/components/ExhibitMedia";
 import { CONTACT } from "@/content/contact";
 import type { Letter as LetterData } from "@/content/letters";
+import { projects } from "@/content/projects";
 import { Stage } from "./Stage";
 
 /** A small heading inside a letter. */
@@ -101,7 +102,7 @@ export function Letter({ letter }: { letter: LetterData }) {
                   <ExhibitMedia
                     media={{
                       video: `/media/work/${key}.mp4`,
-                      poster: `/media/work/${key}.webp`,
+                      poster: projects.find((p) => p.slug === key)!.media.poster,
                       alt: w.text,
                       width: 1920,
                       height: 1080,

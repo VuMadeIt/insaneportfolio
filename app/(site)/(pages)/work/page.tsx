@@ -19,7 +19,7 @@ export default function WorkPage() {
       {(
         [
           ["Hackathon wins", wins],
-          ["All Work", selected],
+          ["Selected projects", selected],
         ] as const
       ).map(([heading, list]) => (
         <div key={heading} className="mt-[clamp(64px,10vh,120px)]">
